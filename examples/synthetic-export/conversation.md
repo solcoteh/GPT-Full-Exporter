@@ -5,7 +5,7 @@
 - **Model:** synthetic-model
 - **Created:** 1700000000.0
 - **Updated:** 1700000100.0
-- **Rendered:** 2026-12-31T15:35:09.161Z
+- **Rendered:** 2026-12-31T21:06:07.586Z
 - **Nodes:** 13 total / 12 on current path / 1 off-path / 1 branch(es)
 
 > This file contains the visible conversation followed by all other accessible nodes (thinking/reasoning summaries, tool calls/outputs, hidden messages, code, branches, unknown content) in collapsible sections. Exact raw data lives in `raw/share-response.json` and normalized `conversation.json`; signed URLs are redacted.
@@ -187,7 +187,7 @@ Alternative branch answer
 
 ## References and links (unique)
 
-- <http://127.0.0.1:38796/media/pic.png> — text_url (1 occurrence(s))
+- <http://127.0.0.1:56393/media/pic.png> — text_url (1 occurrence(s))
 - <https://example.com/page> — text_url (1 occurrence(s))
 - <https://example.com/result> — search_result (1 occurrence(s))
 - <https://example.org/article> — webpage:grouped_webpages (1 occurrence(s))

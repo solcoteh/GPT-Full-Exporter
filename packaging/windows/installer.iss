@@ -1,9 +1,11 @@
-; Inno Setup 6 installer script for GPT-Full-Exporter (Windows)
-; Build after packaging\windows\build_windows.ps1 has produced the executables.
+; Inno Setup 6 installer script for GPT-Full-Exporter (Windows) - optional, future phase.
+; NOTE: 0.4.0 ships the portable build only (per owner request). This script is kept for a later phase;
+; packaging\windows\build_windows.ps1 does NOT invoke Inno Setup and produces no installer.
+; Build later after build_windows.ps1 has produced the signed executables, then sign the setup EXE separately.
 ; Example:
-;   iscc /DMyAppVersion=0.3.0 /DMyDistDir=.private\dist /DMyOutputDir=.private\dist packaging\windows\installer.iss
+;   iscc /DMyAppVersion=0.4.0 /DMyDistDir=.private\dist /DMyOutputDir=.private\dist packaging\windows\installer.iss
 #ifndef MyAppVersion
-  #define MyAppVersion "0.3.0"
+  #define MyAppVersion "0.4.0"
 #endif
 #ifndef MyDistDir
   #define MyDistDir "..\..\.private\dist"

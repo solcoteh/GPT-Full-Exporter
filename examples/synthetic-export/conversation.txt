@@ -19,7 +19,7 @@ missing.png — unavailable (file_not_found)
 [Assistant]
 Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)
 
-![web shot](http://127.0.0.1:38796/media/pic.png)
+![web shot](http://127.0.0.1:56393/media/pic.png)
 
 Inline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)
 

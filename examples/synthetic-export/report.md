@@ -5,8 +5,8 @@
 - **Source:** https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
 - **Share ID:** `11111111-2222-3333-4444-555555555555`
 - **Acquisition method:** `structured_public_api`
-- **Raw snapshot:** 6927 bytes, sha256 `0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a`, exact server bytes: True
-- **Run:** `6683e2c23ca843ee` — started 2026-12-31T15:35:08.976Z — completed 2026-12-31T15:35:09.168Z
+- **Raw snapshot:** 6927 bytes, sha256 `4cc8e184478f0bedc3d55574f246f01def299c5ca89be83bb45e1e6826094068`, exact server bytes: True
+- **Run:** `1e0bb46e3d274f02` — started 2026-12-31T21:06:07.403Z — completed 2026-12-31T21:06:07.591Z
 - **Archive:** `synthetic-export` — `examples/synthetic-export`
 
 ## What the status means
@@ -61,8 +61,8 @@
 | asset-0018 | other.bin | generated | unknown | reference_only | sandbox_path_without_file_id: Sandbox link found but no unique file identity is exposed in the share snapshot | False |
 
 ## Acquisition methods
-- `structured_public_api` → **success** (http 200, 6927 bytes, 8 ms)
-- `html_page_snapshot` → **success** (http 200, 47 bytes, 3 ms)
+- `structured_public_api` → **success** (http 200, 6927 bytes, 5 ms)
+- `html_page_snapshot` → **success** (http 200, 47 bytes, 24 ms)
 
 ## Next steps
 - Review the limitations table; for retryable failures run `gpt-full-exporter resume <export-dir>/.state/state.json --retry-failed` (or re-export).

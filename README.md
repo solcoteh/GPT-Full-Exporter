@@ -2,7 +2,7 @@
 
 Local-first archival exporter for **public ChatGPT Share** conversations. It discovers the full public snapshot, downloads every resolvable file and displayed web-media variant, preserves unknown and unavailable items, renders readable offline views, verifies the archive independently, and packages a portable ZIP.
 
-> **Status:** Version 0.3.0 ? Phase 1 core + Phase 2 modern desktop GUI, English-only UI/docs. Verified on Windows 10 Pro (build 19045) with Python 3.14.7 and on Linux (WSL Kali) with Python 3.14.7. No browser extension, account login, telemetry, or cloud service is included.
+> **Status:** Version 0.4.0 — Phase 1 core + Phase 2 modern desktop GUI, English-only UI/docs, code-signed portable Windows bundle. Verified on Windows 10 Pro (build 19045) with Python 3.14.7 and on Linux (WSL Kali) with Python 3.14.7. No browser extension, account login, telemetry, or cloud service is included.
 >
 > **Not affiliated with OpenAI.** ChatGPT and OpenAI are trademarks of their respective owner. This tool only processes public Share data that the service exposes to a normal guest, within the scope the owner is authorized to archive. It does not bypass access controls or recover deleted/private content.
 
@@ -17,11 +17,12 @@ Local-first archival exporter for **public ChatGPT Share** conversations. It dis
   - inline `data:` images;
   - ordinary links recorded in `links.json` (never crawled).
 - Streams every asset to disk with a bounded buffer, SHA-256 while streaming, magic-byte/content-type validation, HTML-error-page detection, bounded retries with exponential backoff/jitter, `Retry-After`, HTTP Range resume with ETag/Last-Modified checks, and atomic promotion from `.work/*.part`.
+- **`Other` option for unrecognized files/programs**: assets whose type/format cannot be recognized (`kind=unknown/other` or `category=other`) are downloaded and verified byte-for-byte. In the GUI choose the **Other** category filter (and click `Sel` to select/unselect them); on the CLI use `--include-type other` or `--exclude-type other`. Default selection remains all assets, so unknown files are never silently dropped.
 - Preserves failures honestly: `verified`, `unavailable` (with reason code such as `source_safety_check_failed`, `source_internal_error`, `file_not_found`), `reference_only` (for example a `sandbox:` link with no exposed file id), `failed`, `partial`, `excluded_by_user`.
 - Produces raw JSON snapshot, lossless-oriented normalized JSON, visible and full Markdown, safe offline HTML, TXT, verified ZIP, and optional PDF. Rendering can optionally be narrowed to selected messages/branches (`--include-node`/`--include-branch`, `--exclude-node`/`--exclude-branch`); raw JSON, `conversation.json`, manifest inventory and archived files always remain complete.
 - Optional local derived extraction (`--extract-contents`) into `extracted/`: safe **ZIP, 7z, RAR, TAR, TAR.GZ/TGZ, TAR.BZ2/TBZ2, TAR.XZ/TXZ and single-file GZ/BZ2/XZ** archives (zip-slip, symlink, encryption, size/depth/ratio limits), bounded recursive extraction of nested archives, PDF text (`pypdf`), DOCX text, text files, **local OCR** for images and **PDF pages** via Tesseract (`--ocr`), and **local audio/video transcription** via a cached `faster-whisper` model (`--transcribe-media`). No cloud/OCR/AI API is used.
 - Includes a modern dark-themed desktop GUI (`python -m gpt_full_exporter gui` / `gpt-full-exporter-gui`, optional `customtkinter`): multi-link scan, inventory table with search/filter/checkbox selection, formats/options/SOCKS5 proxy fields, live progress with pause/cancel/resume, verify and open-folder/report/ZIP.
-- Runs offline unit/integration tests against a local mock Share server; the live differential audit tool is separate and does not import the exporter.
+- Runs offline unit/integration tests against a local mock Share server; the independent live verification tools (`tools/live_audit.py`, `tools/manual_reference.py`) are separate and do not import the exporter.
 
 ## Requirements
 
@@ -67,22 +68,24 @@ python -m pip install --no-deps -e .
 gpt-full-exporter --help
 ```
 
-### Standalone Windows build / installer
+### Standalone Windows portable build (code-signed)
 
-A reproducible build script bundles the CLI and modern GUI as standalone Windows executables, a portable ZIP, and (when Inno Setup is installed) an installer:
+A reproducible build script bundles the CLI and modern GUI as standalone Windows executables and a portable ZIP. The portable bundle is the current shipping form; **no installer is built in 0.4.0** (owner request — `installer.iss` is kept only for a later phase):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 0.3.0
+powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 0.4.0
 ```
 
 Outputs under `.private\dist\` (Git-ignored):
 
-- `gpt-full-exporter.exe` ? standalone console CLI
-- `gpt-full-exporter-gui.exe` ? standalone windowed GUI
-- `GPT-Full-Exporter-portable.zip` ? portable bundle with `README.txt`
-- `GPT-Full-Exporter-Setup-0.3.0.exe` ? Inno Setup installer when `ISCC.exe` is available
+- `gpt-full-exporter.exe` — standalone console CLI
+- `gpt-full-exporter-gui.exe` — standalone windowed GUI
+- `GPT-Full-Exporter-portable.zip` — portable bundle with both EXEs, `README.txt` and the public signing certificate
+- `GPTFullExporter-CodeSigning.cer` — public certificate of the local code-signing identity
 
-The lightweight standalone exes bundle the core, GUI, `requests`, `PySocks`, `pypdf`, `py7zr` and `customtkinter`. Optional Playwright/PDF rendering, faster-whisper transcription and PyMuPDF PDF OCR are **not** bundled in the standalone exe; use a Python install with extras for those (or install extras alongside). Binaries are currently unsigned.
+**Authenticode code signing:** both EXEs are signed during the build by `packaging\windows\sign_portable.ps1` using a local self-signed code-signing certificate (`CN=GPT-Full-Exporter Local Code Signing`, SHA-256, RSA-3072, timestamped) and verified with `Get-AuthenticodeSignature` (`Status=Valid`). The script installs the certificate into the current user's `Root` and `TrustedPublisher` stores on this machine and exports only the public `.cer`. On another machine, import `GPTFullExporter-CodeSigning.cer` into `Root` + `TrustedPublisher` to make the signature trusted, or rebuild with a CA-issued certificate via `-CertThumbprint <thumbprint>`/`-CertSubject <subject>` for universal trust. A self-signed signature proves integrity and publisher name but does not by itself remove SmartScreen warnings on machines that do not trust the certificate.
+
+The lightweight standalone exes bundle the core, GUI, `requests`, `PySocks`, `pypdf`, `py7zr` and `customtkinter`. Optional Playwright/PDF rendering, faster-whisper transcription and PyMuPDF PDF OCR are **not** bundled in the standalone exe; use a Python install with extras for those (or install extras alongside).
 
 Offline/unit tests need no network and no optional browser:
 
@@ -113,6 +116,10 @@ python -m gpt_full_exporter export "https://chatgpt.com/share/<share-id>" `
   --output .\exports --include-type image
 python -m gpt_full_exporter export "https://chatgpt.com/share/<share-id>" `
   --output .\exports --exclude-type web_media --exclude-id asset-0003,blocked.txt
+
+# Download only unrecognized/Other files or programs (unknown kind/category)
+python -m gpt_full_exporter export "https://chatgpt.com/share/<share-id>" `
+  --output .\exports --include-type other
 
 # Batch: one Share URL per line; blank lines and # comments ignored; duplicates skipped
 python -m gpt_full_exporter batch --input .\authorized-share-links.txt --output .\exports `
@@ -228,7 +235,7 @@ The denominator is always the discovered public snapshot, never the private acco
 
 ## Selection
 
-- `--include-type` / `--exclude-type`: kind or category names, singular or plural, comma-separated and repeatable. Examples: `image`, `video`, `audio`, `document`, `archive`, `text`, `code`, `uploaded`, `generated`, `web_media`, `inline`, `file`, `media`, `web`.
+- `--include-type` / `--exclude-type`: kind or category names, singular or plural, comma-separated and repeatable. Examples: `image`, `video`, `audio`, `document`, `archive`, `text`, `code`, `uploaded`, `generated`, `web_media`, `inline`, `file`, `media`, `web`, and **`other`** (unrecognized files/programs: `kind=unknown/other` or `category=other`, downloaded byte-for-byte).
 - `--include-id` / `--exclude-id`: asset ids (`asset-0003`), source file ids, original names, or sandbox basenames; comma-separated and repeatable.
 - Include filters are OR-ed; exclude filters win. Unknown id tokens produce `selection_id_not_found` warnings.
 - Every excluded asset remains in `manifest.json` with `status=excluded_by_user` and is not downloaded. No hidden download of excluded originals occurs.
@@ -278,6 +285,7 @@ Render selection (messages/branches) is implemented via `--include-node` / `--ex
 | PDF OCR skipped/partial | `--ocr` on PDFs needs `pymupdf` (`.[pdf-ocr]`, AGPL/commercial) plus local Tesseract. Pages beyond `GFE_PDF_OCR_MAX_PAGES` (default 200) are skipped and `ocrTruncated` is set. |
 | Resume says state directory missing | State stores absolute paths for reference, but a moved archive can be resumed from its new `.state/state.json`; the state file's own folder is authoritative. |
 | Antivirus/browser warns about `conversation.html` | The viewer is static and script-free, but downloaded files/links may be dangerous. Original uploaded HTML/EXE/etc. are archived only and never opened automatically. |
+| Windows SmartScreen warns about the EXE | The portable EXEs are Authenticode-signed with a local self-signed certificate (`CN=GPT-Full-Exporter Local Code Signing`); this machine trusts it, other machines need `GPTFullExporter-CodeSigning.cer` imported into `Root`/`TrustedPublisher`, or rebuild with a CA-issued certificate. |
 
 ## Documentation
 
@@ -289,7 +297,7 @@ Render selection (messages/branches) is implemented via `--include-node` / `--ex
 - [Testing and independent live audit](docs/testing.md)
 - [Security and privacy](docs/security-privacy.md)
 - [Known issues and limitations](docs/known-issues.md)
-- [Windows packaging and installer](packaging/windows/build_windows.ps1)
+- [Windows portable build and code signing](packaging/windows/build_windows.ps1) / [signing script](packaging/windows/sign_portable.ps1)
 - [Phase 2 / Phase 3 roadmap and Core API contract](docs/phased-roadmap.md)
 - [Requirements matrix](docs/requirements-matrix.md)
 - [Dependency and license inventory](docs/dependency-inventory.md) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

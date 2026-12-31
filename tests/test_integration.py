@@ -237,6 +237,16 @@ class ScanAndExportTests(IntegrationBase):
         self.assertEqual(res["counts"]["assetsVerified"], 15)
         self.assertTrue(verify_archive(res["exportDir"])["ok"])
         self.assertTrue(verify_archive(res["zipPath"])["ok"])
+        # Explicit "Other" selection downloads only unrecognized/unknown files (and is complete for that scope).
+        res_other = export_share(SHARE_URL, self.cfg(archive_name="other-only", formats=("json", "md", "zip")), selection=SelectionSpec(include_types=("other",), exclude_ids=("other.bin",)))
+        manifest_other = json.loads((Path(res_other["exportDir"]) / "manifest.json").read_text(encoding="utf-8"))
+        selected = [a for a in manifest_other["assets"] if a["status"] != "excluded_by_user"]
+        self.assertEqual([a["sourceId"] for a in selected], ["file_zero_unknown"])
+        self.assertEqual(selected[0]["status"], "verified")
+        self.assertEqual(res_other["status"], "complete_within_discovered_scope")
+        self.assertEqual(res_other["exitCode"], 0)
+        self.assertEqual(res_other["counts"]["assetsExcludedByUser"], 18)
+        self.assertTrue(verify_archive(res_other["exportDir"])["ok"])
 
     def test_html_embedded_state_fallback(self):
         embedded = {"loaderData": {"routes/share.$shareId.($action)": {"serverResponse": {"data": self.raw}}}}

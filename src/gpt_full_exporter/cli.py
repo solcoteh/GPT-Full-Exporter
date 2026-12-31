@@ -64,7 +64,7 @@ def _add_network_options(p: argparse.ArgumentParser) -> None:
 
 
 def _add_selection_options(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--include-type", action="append", default=[], help="Include only these asset types/categories (comma-separated, repeatable). Example: image,video or uploaded,generated")
+    p.add_argument("--include-type", action="append", default=[], help="Include only these asset types/categories (comma-separated, repeatable). Examples: image,video,uploaded,generated,other (other = unrecognized files/programs)")
     p.add_argument("--exclude-type", action="append", default=[], help="Exclude these asset types/categories (comma-separated, repeatable)")
     p.add_argument("--include-id", action="append", default=[], help="Include only these asset ids/source ids/names (comma-separated, repeatable)")
     p.add_argument("--exclude-id", action="append", default=[], help="Exclude these asset ids/source ids/names (comma-separated, repeatable)")
@@ -229,7 +229,7 @@ def build_parser() -> argparse.ArgumentParser:
     vp.add_argument("--json", action="store_true", help="Write verification JSON to stdout")
 
     # gui
-    gp = sub.add_parser("gui", help="Launch the Phase 2 desktop GUI (Tkinter; thin layer over Core API)")
+    gp = sub.add_parser("gui", help="Launch the Phase 2 desktop GUI (CustomTkinter dark dashboard; English-only; thin layer over Core API)")
     gp.add_argument("--output", "-o", default="exports", help="Initial output folder (default: ./exports)")
     gp.add_argument("links", nargs="*", metavar="share_url", help="Optional initial Share URL(s) to prefill")
 

@@ -1,5 +1,5 @@
-__version__ = "0.3.0"
-EXPORT_VERSION = "0.3.0"
+__version__ = "0.4.0"
+EXPORT_VERSION = "0.4.0"
 
 # Machine-readable schema identifiers. Bump these when a breaking change is made.
 SCHEMA_VERSION = "gpt-full-exporter.conversation.v1"

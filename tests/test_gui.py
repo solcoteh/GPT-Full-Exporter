@@ -51,7 +51,16 @@ class GuiControllerTests(unittest.TestCase):
         self.assertEqual([a["assetId"] for a in c.filtered_assets("report", "")], ["asset-0001"])
         self.assertEqual([a["assetId"] for a in c.filtered_assets("", "web_media")], ["asset-0002"])
         self.assertEqual([a["assetId"] for a in c.filtered_assets("", "image")], ["asset-0002"])
-        self.assertEqual(set(c.categories()), {"uploaded", "web_media", "generated", "document", "image", "archive"})
+        # Unrecognized/other files are grouped under the always-present "Other" option.
+        inv = {"source": {"title": "x"}, "assets": SAMPLE_INVENTORY["assets"] + [
+            {"assetId": "asset-0004", "category": "uploaded", "kind": "unknown", "originalName": "mystery.exe", "status": "discovered", "sizeDeclared": 10, "references": []},
+            {"assetId": "asset-0005", "category": "other", "kind": "other", "originalName": "blob.bin", "status": "discovered", "sizeDeclared": None, "references": []},
+        ]}
+        c.add_scan("https://example.invalid/2", inv)
+        c.active_index = 1
+        self.assertEqual([a["assetId"] for a in c.filtered_assets("", "Other")], ["asset-0004", "asset-0005"])
+        self.assertIn("Other", c.categories())
+        self.assertEqual(set(c.categories()), {"Other", "uploaded", "web_media", "generated", "document", "image", "archive"})
         v = c.view_spec("u1, alt1", "a2")
         self.assertEqual(v, ViewSpec(include_nodes=("u1", "alt1"), exclude_nodes=("a2",)))
 

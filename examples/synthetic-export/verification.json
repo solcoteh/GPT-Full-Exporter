@@ -1,20 +1,20 @@
 {
   "schemaVersion": "gpt-full-exporter.verification.v1",
   "ok": true,
-  "target": "examples/synthetic-export",
+  "target": "examples\\synthetic-export",
   "mode": "folder",
-  "checkedAt": "2026-12-31T15:35:09.335Z",
+  "checkedAt": "2026-12-31T21:06:41.679Z",
   "errors": [],
   "warnings": [],
   "stats": {
-    "filesChecked": 29,
+    "filesChecked": 30,
     "assetsChecked": 18,
     "assetsVerified": 14,
     "rawChecked": true,
-    "checksumsChecked": 28,
+    "checksumsChecked": 29,
     "localLinksChecked": 59,
     "zipEntries": null,
-    "totalBytes": 1161083
+    "totalBytes": 1161702
   },
   "zip": null
 }

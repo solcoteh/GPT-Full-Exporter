@@ -1,21 +1,29 @@
 #requires -Version 5.1
 <#
-Build standalone Windows executables and (when Inno Setup is installed) an installer.
+Build standalone Windows executables + portable ZIP and Authenticode-sign the EXEs.
 
 Usage (from repository root):
-  powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1
+  powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 0.4.0
 
 Outputs under .private\dist\:
   gpt-full-exporter.exe          standalone CLI (console)
   gpt-full-exporter-gui.exe      standalone modern GUI (windowed)
-  GPT-Full-Exporter-portable.zip portable bundle of both executables + README
-  GPT-Full-Exporter-Setup-<version>.exe   only if ISCC.exe (Inno Setup) is available
+  GPT-Full-Exporter-portable.zip portable bundle (both EXEs + README.txt)
+  GPTFullExporter-CodeSigning.cer public certificate for the local self-signed signature
 
-The build is intentionally kept out of Git via .gitignore (.private/, dist/, build/).
+By default the two EXEs are signed with a local self-signed Authenticode certificate
+trusted in the current Windows user profile (Status=Valid on this machine). For public
+distribution on other machines, pass -CertSubject/-CertThumbprint of a CA-issued
+code-signing certificate installed in the certificate store.
+
+An Inno Setup installer script (installer.iss) is kept for a later phase; this build
+intentionally produces only the portable bundle.
 #>
 param(
-    [string]$Version = "0.3.0",
-    [switch]$SkipInstaller
+    [string]$Version = "0.4.0",
+    [string]$CertSubject = "CN=GPT-Full-Exporter Local Code Signing",
+    [string]$CertThumbprint = "",
+    [switch]$SkipSign
 )
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
@@ -56,22 +64,50 @@ Write-Host "[3/4] Building standalone GUI executable..."
 python -m PyInstaller @common --windowed --name "gpt-full-exporter-gui" (Join-Path $PSScriptRoot "gui_entry.py")
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller GUI build failed" }
 
+if (-not $SkipSign) {
+    Write-Host "[4/4] Signing executables with Authenticode..."
+    $signScript = Join-Path $PSScriptRoot "sign_portable.ps1"
+    $signParams = @{
+        Files = @((Join-Path $distRoot "gpt-full-exporter.exe"), (Join-Path $distRoot "gpt-full-exporter-gui.exe"))
+        PublicCertOut = (Join-Path $distRoot "GPTFullExporter-CodeSigning.cer")
+        CertSubject = $CertSubject
+    }
+    if ($CertThumbprint) { $signParams["CertThumbprint"] = $CertThumbprint }
+    & $signScript @signParams
+    if ($LASTEXITCODE -ne 0) { throw "Code signing failed" }
+} else {
+    Write-Host "[4/4] Code signing skipped (-SkipSign)."
+}
+
 # Portable ZIP
 $portableDir = Join-Path $distRoot "GPT-Full-Exporter-portable"
 if (Test-Path $portableDir) { Remove-Item -Recurse -Force $portableDir }
 New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
 Copy-Item (Join-Path $distRoot "gpt-full-exporter.exe") $portableDir
 Copy-Item (Join-Path $distRoot "gpt-full-exporter-gui.exe") $portableDir
+if (Test-Path (Join-Path $distRoot "GPTFullExporter-CodeSigning.cer")) {
+    Copy-Item (Join-Path $distRoot "GPTFullExporter-CodeSigning.cer") $portableDir
+}
 @"
 GPT-Full-Exporter $Version - Portable Windows bundle
 ===================================================
 - gpt-full-exporter.exe      : command-line exporter (scan, export, batch, resume, verify)
 - gpt-full-exporter-gui.exe  : modern desktop GUI (English, dark theme)
+- GPTFullExporter-CodeSigning.cer : public certificate of the local self-signed signature
 
 Quick start (PowerShell):
   .\gpt-full-exporter.exe --help
   .\gpt-full-exporter.exe export "https://chatgpt.com/share/<id>" --output .\exports --formats json,md,html,txt,zip,pdf
   .\gpt-full-exporter-gui.exe
+
+Code signing:
+- Both EXEs carry an Authenticode signature from "GPT-Full-Exporter Local Code Signing".
+- This build uses a local self-signed certificate (valid Status=Valid only on machines
+  that trust GPTFullExporter-CodeSigning.cer). To trust it on another Windows machine:
+    certutil -user -addstore Root GPTFullExporter-CodeSigning.cer
+    certutil -user -addstore TrustedPublisher GPTFullExporter-CodeSigning.cer
+- For universal trust without importing a certificate, rebuild with a CA-issued
+  code-signing certificate: packaging\windows\build_windows.ps1 -CertThumbprint <thumbprint>.
 
 Notes:
 - Bundled core: requests, PySocks, pypdf, py7zr, customtkinter. Optional Playwright/PDF
@@ -85,20 +121,4 @@ $zipPath = Join-Path $distRoot "GPT-Full-Exporter-portable.zip"
 if (Test-Path $zipPath) { Remove-Item -Force $zipPath }
 Compress-Archive -Path (Join-Path $portableDir "*") -DestinationPath $zipPath
 Write-Host "Portable bundle: $zipPath"
-
-$iscc = $null
-foreach ($cand in @("iscc", "ISCC.exe", "C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe")) {
-    $c = Get-Command $cand -ErrorAction SilentlyContinue
-    if ($c) { $iscc = $c.Source; break }
-    if (Test-Path $cand) { $iscc = $cand; break }
-}
-if (-not $SkipInstaller -and $iscc) {
-    Write-Host "[4/4] Compiling Inno Setup installer with $iscc ..."
-    $iss = Join-Path $PSScriptRoot "installer.iss"
-    & $iscc "/DMyAppVersion=$Version" "/DMyDistDir=$distRoot" "/DMyOutputDir=$distRoot" $iss
-    if ($LASTEXITCODE -ne 0) { throw "Inno Setup compile failed" }
-    Write-Host "Installer written under $distRoot"
-} else {
-    Write-Host "[4/4] Inno Setup (ISCC.exe) not found or skipped; installer not compiled. Portable ZIP is ready."
-}
 Write-Host "Done. Outputs in $distRoot"

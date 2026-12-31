@@ -214,15 +214,23 @@ class GuiController:
     def categories(self) -> list[str]:
         vals = {str(a.get("category") or "") for a in self.active_assets()}
         vals.update(str(a.get("kind") or "") for a in self.active_assets())
-        return sorted(v for v in vals if v)
+        vals.discard("")
+        # "Other" is always offered so unrecognized files/programs can be selected on their own.
+        return ["Other"] + sorted(v for v in vals if v.lower() not in ("other", "unknown"))
 
     def filtered_assets(self, search: str = "", category: str = "") -> list[dict[str, Any]]:
         q = (search or "").strip().lower()
         cat = (category or "").strip().lower()
         out: list[dict[str, Any]] = []
         for a in self.active_assets():
-            if cat and cat != "all" and cat not in (str(a.get("category") or "").lower(), str(a.get("kind") or "").lower()):
-                continue
+            if cat and cat != "all":
+                kind = str(a.get("kind") or "").lower()
+                acat = str(a.get("category") or "").lower()
+                if cat in ("other", "others", "unknown", "unrecognized"):
+                    if not (kind in ("other", "unknown") or acat == "other"):
+                        continue
+                elif cat not in (acat, kind):
+                    continue
             if q:
                 hay = " ".join([
                     str(a.get("assetId") or ""), str(a.get("category") or ""), str(a.get("kind") or ""),
@@ -778,7 +786,9 @@ class ExporterApp:
             node = str(refs[0].get("nodeId") or "") if refs else ""
             checked = "☑" if (sh and aid in sh.selected) else "☐"
             size = a.get("sizeActual") if a.get("sizeActual") is not None else a.get("sizeDeclared")
-            vals = (checked, aid, a.get("category") or "", a.get("kind") or "", a.get("variantRole") or "", a.get("originalName") or "", a.get("status") or "", "—" if size is None else size, a.get("reasonCode") or "", node)
+            values_kind = str(a.get("kind") or "")
+            kind_display = "Other" if values_kind.lower() in ("unknown", "other") else values_kind
+            vals = (checked, aid, a.get("category") or "", kind_display, a.get("variantRole") or "", a.get("originalName") or "", a.get("status") or "", "—" if size is None else size, a.get("reasonCode") or "", node)
             status = str(a.get("status") or "")
             tag = "odd" if i % 2 else "even"
             if status in ("unavailable", "reference_only", "partial"):

@@ -139,9 +139,11 @@ class FilenameAndSelectionTests(unittest.TestCase):
             Asset(asset_id="asset-0002", identity="file:b", source_id="file_b", category="generated", kind="document", original_name="b.pdf", status="verified"),
             Asset(asset_id="asset-0003", identity="url:c", category="web_media", kind="image", variant_role="full", source_url="https://x/y", status="verified"),
             Asset(asset_id="asset-0004", identity="file:d", source_id="file_d", category="uploaded", kind="video", original_name="d.mp4", status="unavailable"),
+            Asset(asset_id="asset-0005", identity="file:e", source_id="file_e", category="uploaded", kind="unknown", original_name="mystery.bin", status="verified"),
+            Asset(asset_id="asset-0006", identity="file:f", source_id="file_f", category="other", kind="other", original_name="program.exe", status="verified"),
         ]
         r = apply_selection(assets, SelectionSpec(exclude_types=("web_media",), exclude_ids=("asset-0004",)))
-        self.assertEqual(r.selected, {"asset-0001", "asset-0002"})
+        self.assertEqual(r.selected, {"asset-0001", "asset-0002", "asset-0005", "asset-0006"})
         self.assertEqual(r.excluded, {"asset-0003", "asset-0004"})
         self.assertEqual(r.reasons["asset-0004"], "exclude_id")
         r2 = apply_selection(assets, SelectionSpec(include_types=("image",)))
@@ -149,8 +151,14 @@ class FilenameAndSelectionTests(unittest.TestCase):
         r3 = apply_selection(assets, SelectionSpec(include_ids=("b.pdf",)))
         self.assertEqual(r3.selected, {"asset-0002"})
         r4 = apply_selection(assets, SelectionSpec(exclude_ids=("nonexistent",)))
-        self.assertEqual(len(r4.selected), 4)
+        self.assertEqual(len(r4.selected), 6)
         self.assertTrue(any(w["code"] == "selection_id_not_found" for w in r4.warnings))
+        # "Other" explicitly selects unrecognized/other files/programs so they can be downloaded.
+        r5 = apply_selection(assets, SelectionSpec(include_types=("other",)))
+        self.assertEqual(r5.selected, {"asset-0005", "asset-0006"})
+        r6 = apply_selection(assets, SelectionSpec(exclude_types=("other",)))
+        self.assertEqual(r6.excluded, {"asset-0005", "asset-0006"})
+        self.assertIn("asset-0001", r6.selected)
 
 
 class MarkdownSafeTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "gpt-full-exporter.links.v1",
-  "exportVersion": "0.3.0",
-  "generatedAt": "2026-12-31T15:35:09.156Z",
+  "exportVersion": "0.4.0",
+  "generatedAt": "2026-12-31T21:06:07.580Z",
   "source": {
     "shareId": "11111111-2222-3333-4444-555555555555",
     "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
@@ -22,7 +22,7 @@
       "nodeId": "a1",
       "messageId": "m-a1",
       "kind": "text_url",
-      "url": "http://127.0.0.1:38796/media/pic.png",
+      "url": "http://127.0.0.1:56393/media/pic.png",
       "sensitive": false,
       "hidden": false,
       "source": "message_text"
@@ -69,7 +69,7 @@
   ],
   "uniqueLinks": [
     {
-      "url": "http://127.0.0.1:38796/media/pic.png",
+      "url": "http://127.0.0.1:56393/media/pic.png",
       "sensitive": false,
       "kinds": [
         "text_url"

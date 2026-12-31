@@ -5,7 +5,7 @@
 - **Conversation ID:** 11111111-2222-3333-4444-555555555555
 - **Created:** 1700000000.0
 - **Updated:** 1700000100.0
-- **Rendered:** 2026-12-31T15:35:09.161Z
+- **Rendered:** 2026-12-31T21:06:07.585Z
 
 > Offline readable view. File references point to local files only when they were verified and archived. See `conversation.md` for extended/internal data, `manifest.json` for the full inventory, `links.json` for all references, and `report.json` for coverage and limitations.
 

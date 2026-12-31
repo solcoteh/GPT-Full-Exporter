@@ -1,6 +1,6 @@
-# Roadmap and Core API contract (0.3.0)
+# Roadmap and Core API contract (0.4.0)
 
-The core package + CLI are Phase 1; the modern desktop GUI is Phase 2 and is implemented in 0.2.0+. Version 0.3.0 adds deep local extraction, English-only cleanup and Windows packaging. Browser extensions (Phase 3), installer/commercial packaging and cloud/account features are not implemented. The Core API below is real Python today, not pseudo-code.
+The core package + CLI are Phase 1; the modern desktop GUI is Phase 2 and is implemented in 0.2.0+. Version 0.3.0 added deep local extraction, English-only cleanup and Windows packaging; version 0.4.0 adds the code-signed portable bundle and the `Other` selection option for unrecognized files/programs. Browser extensions (Phase 3), an installer, cloud/account features and CA-trusted signing are not implemented in 0.4.0. The Core API below is real Python today, not pseudo-code.
 
 ## 1. Core API (available now)
 
@@ -54,12 +54,12 @@ The modern CustomTkinter dashboard is in `src/gpt_full_exporter/gui.py` (see `do
 7. **Language**: English-only UI (LTR); no RTL/Persian localization in this release. Source conversation text in any language is archived verbatim.
 8. **Security**: local-only, no telemetry, no credentials stored, Core API redaction rules honored.
 
-### Remaining Phase 2 polish (not done)
+### Phase 2 status and remaining polish
 
-- Installer/standalone bundle is produced by `packaging\windows\build_windows.ps1` (PyInstaller + optional Inno Setup); code signing and auto-update remain future work.
+- Done in 0.4.0: standalone portable bundle is produced and Authenticode-signed (local self-signed certificate) by `packaging\windows\build_windows.ps1` + `sign_portable.ps1`; no installer is built in 0.4.0. CA-issued/universal code signing and auto-update remain future work.
 - Drag-and-drop links, per-asset group tree, accessibility audit with screen reader.
 - Pause currently holds downloads only (not scan/render phases).
-- Packaging `customtkinter`, Playwright/Edge, Tesseract, UnRAR and optional Python ML wheels into one installer.
+- Packaging `customtkinter`, Playwright/Edge, Tesseract, UnRAR and optional Python ML wheels into one installer (deferred).
 
 ## 3. Phase 3 — Chrome / Firefox extensions and commercialization readiness (contract only)
 
@@ -76,14 +76,14 @@ Browsers cannot import Python/Node modules directly (Manifest V3 service workers
 
 - Product is **Free to use**; no pricing/paywall/account/DRM/license enforcement is added. A later paid edition or formal open-source license would be a separate owner decision.
 - Branding must not use OpenAI logos/trade dress or imply official affiliation (README states non-affiliation).
-- Signed Windows builds, support bundles and installer packaging are future work.
+- Portable Windows builds are signed since 0.4.0 (local self-signed certificate); CA-trusted signing, support bundles and installer packaging are future work.
 
 ## 4. Backlog (priority order)
 
-1. Code signing/auto-update for the Windows installer; accessibility polish (bundled portable build already produced).
+1. CA-issued/universal code signing, auto-update and installer when requested; accessibility polish (signed portable bundle already produced).
 2. Offline/import adapter: re-render/normalize from an existing raw snapshot without network.
 3. egress-firewall/pinned-IP hardening for the documented DNS-rebinding residual risk.
-4. More archive formats in safe extraction (TAR/GZ/BZ2/XZ), OCR of PDF pages, optional nested 7z/RAR recursion, progress for OCR/transcription.
-5. Linux/macOS CI matrix and packaged builds (Linux WSL already verified; macOS low priority per owner).
+4. Progress reporting for OCR/transcription and additional edge-case coverage for nested/extracted archives.
+5. CI matrix and packaged builds (Linux WSL already verified; macOS low priority per owner).
 6. Phase 3 extension bridge + minimal-permission Chrome/Firefox UI.
 7. Optional future provider adapters (only with authorization and scope).

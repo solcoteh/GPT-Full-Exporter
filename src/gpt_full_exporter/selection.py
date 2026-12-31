@@ -186,6 +186,11 @@ def _type_matches(asset: Asset, token: str) -> bool:
         return True
     if t == "none":
         return False
+    if t in ("other", "others", "other_files", "unknown", "unrecognized"):
+        # "Other" selection option: files/programs whose type could not be recognized
+        # (kind=unknown/other) or assets in the generic 'other' category. They are still
+        # downloaded and archived byte-for-byte when selected (default: all).
+        return asset.kind in ("other", "unknown") or asset.category == "other"
     if t in ("documents", "document"):
         return asset.kind == "document"
     if t in ("images", "image"):

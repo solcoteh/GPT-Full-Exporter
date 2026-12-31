@@ -1,4 +1,4 @@
-# Known issues, limitations and explicit non-claims (0.3.0)
+# Known issues, limitations and explicit non-claims (0.4.0)
 
 This list is intentionally conservative. Anything not verified is marked as such.
 
@@ -10,13 +10,14 @@ This list is intentionally conservative. Anything not verified is marked as such
 - **Sandbox links without file ids**: two generated `sandbox:` files in one live Share had no downloadable identity in the public snapshot; they are preserved as `reference_only` with `sandbox_path_without_file_id`.
 - **Share snapshot ≠ private account**: deleted, private, redacted or never-published messages/files are outside the accessible dataset and are never claimed.
 
-## Product / implementation limitations (0.3.0)
+## Product / implementation limitations (0.4.0)
 
 | Area | Status / limitation |
 |---|---|
 | Language / RTL | **English-only** application UI, CLI, docs and archive README. No Persian/RTL UI or `--locale` option. Source conversation text in any language (including Persian) is still preserved verbatim as lossless data; the offline HTML uses `lang="en" dir="ltr"`. |
 | Offline/import adapter (arbitrary external JSON) | Not implemented. Resume works from an archive's own `.state/state.json` + raw snapshot. |
 | Message/branch render selection | Implemented as render-only (`--include-node/--include-branch`, `--exclude-node/--exclude-branch`); raw/normalized JSON, manifest inventory and archived files stay complete. |
+| "Other" selection for unrecognized files/programs | **Implemented (0.4.0)**: `--include-type other` / `--exclude-type other` and the GUI category filter **Other** select assets with `kind=unknown/other` or `category=other`; unknown kinds display as `Other` in the GUI table. Such files are still downloaded and verified byte-for-byte when selected (default = all assets, never silently dropped). Covered by unit, GUI and zero-byte unknown-extension end-to-end tests. |
 | Live branch/unknown-type coverage in Phase 1 samples | All four supplied live Shares and the Network+ regression had 0 off-path branches and 0 unknown content types; those paths are verified by synthetic fixtures only. |
 | Browser fallback acquisition | **Verified live** (`--browser-fallback-only`, Edge + SOCKS5): `method=browser_state`, 115 nodes / 11 assets. |
 | DOM fallback | **Verified live** (`--dom-fallback-only`, Edge + SOCKS5) after scrolling lazy-rendered `<li data-message-role>` turns: `method=dom_fallback`, 43 nodes (42 turns, empty text for image-only turns), 0 assets, `rawExactServerBytes=false`, warning `dom_fallback_used`. Limited to visible DOM text; no structured metadata/files/web-media and no attachment extraction. |
@@ -29,7 +30,8 @@ This list is intentionally conservative. Anything not verified is marked as such
 | Optional archive extraction | ZIP, **TAR/TAR.GZ/TGZ/TAR.BZ2/TBZ2/TAR.XZ/TXZ**, **single-file GZ/BZ2/XZ**, DOCX, PDF text + PDF-page OCR, text, images OCR, audio/video transcription, **7z via py7zr**, **RAR via UnRAR**. Bounded recursive extraction of nested archives (`.zip/.7z/.rar/.tar*/.gz/.bz2/.xz`) up to `--max-extract-depth` (default 3). Not implemented: 7z/RAR creation, OCR of embedded PDF images beyond page rendering, macro/executable analysis, ZIP nesting beyond depth budget. |
 | RAR extraction | Requires local `UnRAR.exe`/`unrar` (WinRAR default path auto-detected, or `GFE_UNRAR`). Verified on Windows; skipped on Linux WSL (no unrar installed there). Encrypted/unsafe RARs are blocked. |
 | GUI (Phase 2) | Modern CustomTkinter dark dashboard, English-only/LTR, implemented and live-tested (scan + export via actual UI on Windows). Requires optional `customtkinter`; standalone GUI exe built via PyInstaller. No drag-and-drop, per-asset grouping tree, or screen-reader accessibility audit yet. |
-| Windows packaging | `packaging\windows\build_windows.ps1` builds standalone `gpt-full-exporter.exe`, `gpt-full-exporter-gui.exe`, portable ZIP, and — with Inno Setup installed — `GPT-Full-Exporter-Setup-0.3.0.exe`. Standalone exes bundle core + GUI + pypdf/py7zr/PySocks; Playwright/PDF and faster-whisper transcription are NOT bundled in the lightweight exe (use Python install with extras for those). Binaries are unsigned (no code-signing certificate). Installer/uninstaller tested by building; automated silent install/uninstall not run. |
+| Windows packaging | `packaging\windows\build_windows.ps1` builds standalone `gpt-full-exporter.exe`, `gpt-full-exporter-gui.exe`, portable ZIP and the public signing certificate. **No installer is built in 0.4.0** (portable only, per owner request); `installer.iss` is retained for a later phase. Standalone exes bundle core + GUI + requests/PySocks/pypdf/py7zr/customtkinter; Playwright/PDF rendering, faster-whisper transcription and PyMuPDF PDF OCR are NOT bundled in the lightweight exe (use a Python install with extras). |
+| Code signing (portable EXEs) | **Implemented (0.4.0)**: both portable EXEs are Authenticode-signed with a local self-signed certificate (`CN=GPT-Full-Exporter Local Code Signing`, RSA-3072/SHA-256, timestamped; public `.cer` in the portable ZIP). `Get-AuthenticodeSignature` reports `Valid` on this machine where the certificate is trusted. Limitation: other machines do not trust a self-signed certificate automatically (SmartScreen may still warn) unless `GPTFullExporter-CodeSigning.cer` is imported into `Root` + `TrustedPublisher`, or the build is repeated with a CA-issued certificate via `-CertThumbprint`/`-CertSubject`. |
 | Pause/Resume/Cancel | Cooperative pause inside downloads (chunk/attempt boundaries), resume clears pause, cancel preserves state for `resume_export`. Pause does not freeze scan/render phases. |
 | Linux/macOS | Linux verified via WSL Kali (offline suite passed; 7z, TAR/GZ/BZ2/XZ, OCR passed; RAR/Whisper/GUI smoke skipped per environment). macOS not tested (low priority per owner). |
 | Disk-full handling | Preflight free-space check exists; real disk-full condition not fault-injected. |
@@ -46,5 +48,6 @@ This list is intentionally conservative. Anything not verified is marked as such
 ## Audit / evidence notes
 
 - Independent live differential audit (Phase 1, version 0.1.0): 5/5 pass, 0 mismatches, preserved privately in `.private/audit-final/` and `.private/final-report/`.
-- Version 0.3.0 keeps default export behavior and adds the features above; verification evidence includes the expanded offline suite on Windows + WSL, live browser/DOM fallback, live OCR/extraction, live GUI run, and clean `pip-audit`.
+- Version 0.3.0 added deep extraction, English-only cleanup, TAR/PDF OCR/nested archives and live DOM fallback; version 0.4.0 adds the code-signed portable build and the `Other` selection option.
+- Independent 0.4.0 manual reference audit: 7 supplied public Shares exported with all formats (`json,md,html,txt,zip,pdf`) and compared with a separate reference extractor (`tools/manual_reference.py`, which does not import the exporter): **7/7 pass, 0 mismatches**. Totals: 1,119 nodes, 373 visible messages, 52 file identities (17 verified and byte/SHA-256 matched, 35 unavailable at source), 68 web-media variants verified and byte/SHA-256 matched, 2 sandbox reference-only items, report counts, checksums and ZIP integrity. The signed portable EXEs re-exported 2 Shares through the same comparison with 0 mismatches.
 - Web-media URLs may be ephemeral/CDN-personalized; the independent audit re-downloads at audit time and compares SHA-256.

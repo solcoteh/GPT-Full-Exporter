@@ -2,6 +2,26 @@
 
 All notable changes to GPT-Full-Exporter are documented here. The project follows a pragmatic SemVer for the Phase 1 line; schema identifiers are versioned separately (`gpt-full-exporter.*.v1`).
 
+## [0.4.0] — 2027-01-01 — Code-signed portable build, Other selection, full Share verification
+
+### Added
+
+- **`Other` option for unrecognized files/programs**: `--include-type other` / `--exclude-type other` selects assets whose type could not be recognized (`kind=unknown/other`) or that live in the generic `other` category. The GUI category filter always offers **Other** and displays unknown kinds as `Other`; every matching asset is still downloaded and verified byte-for-byte when selected. Default selection stays all assets, so unknown files are never dropped silently. Added unit/integration/GUI coverage (including zero-byte unknown-extension end-to-end download).
+- **Authenticode code signing for the portable Windows EXEs**: new `packaging/windows/sign_portable.ps1` creates/uses a local self-signed code-signing certificate (`CN=GPT-Full-Exporter Local Code Signing`, RSA-3072/SHA-256, timestamped), trusts it for the current Windows user, signs both EXEs, exports only the public `.cer`, and verifies `Get-AuthenticodeSignature` = `Valid`. `build_windows.ps1` now signs `gpt-full-exporter.exe` and `gpt-full-exporter-gui.exe` and includes `GPTFullExporter-CodeSigning.cer` in the portable ZIP. CA-issued certificates are supported via `-CertSubject`/`-CertThumbprint` for universal trust.
+- **Independent manual reference tool**: `tools/manual_reference.py` fetches public Shares, walks the graph, resolves/downloads files and web media, extracts inline/sandbox items, and compares a real export row-by-row against that independent reference (raw snapshot semantics, messages, nodes, file/web SHA-256, inline hashes, sandbox reference-only, report counts, checksums, ZIP integrity). It does not import the exporter.
+
+### Changed
+
+- **Portable bundle only in 0.4.0**: `packaging/windows/build_windows.ps1` no longer invokes Inno Setup and produces no installer (per owner request). `installer.iss` is retained for a later phase and is not built.
+- **Selection help/docs**: documented `other` in CLI help, README selection section, GUI docs, requirements matrix and known issues.
+- Version bumped to 0.4.0; schema IDs remain v1 (no format changes).
+
+### Verification
+
+- 7 supplied public Shares exported with the 0.4.0 exporter (all formats json/md/html/txt/zip/pdf) and compared against the independent manual reference: **7/7 pass, 0 mismatches** (nodes/path, visible + full message text, raw snapshot semantics, 17 verified files + 68 verified web-media variants byte/SHA-256 matched, 2 sandbox reference-only items, report counts, checksums, ZIP).
+- The signed portable EXEs extracted from `GPT-Full-Exporter-portable.zip` report `Valid` Authenticode signatures, `gpt-full-exporter.exe --version` = 0.4.0, GUI launches, and portable-EXE re-exports of live Shares also match the manual reference with 0 mismatches.
+- Offline suite: 74 tests OK on Windows; 74 tests OK with 4 environment skips on WSL Kali; `pip-audit -r requirements.lock`: no known vulnerabilities found.
+
 ## [0.3.0] — 2026-12-31 — English-only, deep extraction, live DOM fallback, Windows packaging
 
 ### Added

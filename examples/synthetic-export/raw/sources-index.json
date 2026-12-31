@@ -1,7 +1,7 @@
 {
   "schemaVersion": "gpt-full-exporter.sources.v1",
-  "exportVersion": "0.3.0",
-  "generatedAt": "2026-12-31T15:35:09.158Z",
+  "exportVersion": "0.4.0",
+  "generatedAt": "2026-12-31T21:06:07.582Z",
   "source": {
     "provider": "chatgpt_share",
     "shareId": "11111111-2222-3333-4444-555555555555",
@@ -13,21 +13,21 @@
   "attempts": [
     {
       "method": "structured_public_api",
-      "attemptedAt": "2026-12-31T15:35:08.986Z",
-      "durationMs": 8,
+      "attemptedAt": "2026-12-31T21:06:07.410Z",
+      "durationMs": 5,
       "status": "success",
       "httpStatus": 200,
       "errorCode": null,
       "error": null,
       "bytes": 6927,
-      "sha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
+      "sha256": "4cc8e184478f0bedc3d55574f246f01def299c5ca89be83bb45e1e6826094068",
       "parserVersion": "chatgpt-share-parser/1",
       "acquisitionVersion": "chatgpt-share-acquisition/1"
     },
     {
       "method": "html_page_snapshot",
-      "attemptedAt": "2026-12-31T15:35:08.989Z",
-      "durationMs": 3,
+      "attemptedAt": "2026-12-31T21:06:07.434Z",
+      "durationMs": 24,
       "status": "success",
       "httpStatus": 200,
       "errorCode": null,
@@ -45,10 +45,10 @@
       "kind": "structured_share_payload",
       "acquisitionMethod": "structured_public_api",
       "bytes": 6927,
-      "sha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
+      "sha256": "4cc8e184478f0bedc3d55574f246f01def299c5ca89be83bb45e1e6826094068",
       "exactServerBytes": true,
       "parserVersion": "chatgpt-share-parser/1",
-      "acquiredAt": "2026-12-31T15:35:09.158Z"
+      "acquiredAt": "2026-12-31T21:06:07.582Z"
     },
     {
       "id": "page-html",
