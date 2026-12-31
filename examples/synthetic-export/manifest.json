@@ -1,14 +1,14 @@
 {
   "schemaVersion": "gpt-full-exporter.manifest.v1",
-  "exportVersion": "0.2.0",
-  "generatedAt": "2026-12-31T14:22:11.016Z",
-  "runId": "40d8fab97f524393",
+  "exportVersion": "0.3.0",
+  "generatedAt": "2026-12-31T15:35:09.170Z",
+  "runId": "6683e2c23ca843ee",
   "source": {
     "provider": "chatgpt_share",
     "shareId": "11111111-2222-3333-4444-555555555555",
     "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
     "originalInputUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
-    "title": "آزمون مصنوعی Share",
+    "title": "Synthetic Share test",
     "model": "synthetic-model",
     "createTime": 1700000000.0,
     "updateTime": 1700000100.0,
@@ -28,7 +28,6 @@
       "zip"
     ],
     "outputs": [
-      "README.fa.md",
       "README.md",
       "conversation.html",
       "conversation.json",
@@ -40,8 +39,8 @@
       "report.json",
       "report.md"
     ],
-    "createdAt": "2026-12-31T14:22:10.767Z",
-    "completedAt": "2026-12-31T14:22:11.016Z",
+    "createdAt": "2026-12-31T15:35:08.976Z",
+    "completedAt": "2026-12-31T15:35:09.170Z",
     "resultStatus": "partial",
     "resultReasons": [
       "selected_assets_unavailable_at_source",
@@ -249,9 +248,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_pdf?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.803Z",
-        "completedAt": "2026-12-31T14:22:10.833Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_pdf?REDACTED",
+        "startedAt": "2026-12-31T15:35:08.998Z",
+        "completedAt": "2026-12-31T15:35:09.031Z",
         "etag": "\"etag-file_up_pdf\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "application/pdf"
@@ -335,9 +334,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_img?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.805Z",
-        "completedAt": "2026-12-31T14:22:10.825Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_img?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.002Z",
+        "completedAt": "2026-12-31T15:35:09.018Z",
         "etag": "\"etag-file_up_img\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "image/webp"
@@ -400,9 +399,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_doc1?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.827Z",
-        "completedAt": "2026-12-31T14:22:10.893Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_doc1?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.020Z",
+        "completedAt": "2026-12-31T15:35:09.047Z",
         "etag": "\"etag-file_up_doc1\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "application/pdf"
@@ -464,9 +463,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_doc2?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.835Z",
-        "completedAt": "2026-12-31T14:22:10.894Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_doc2?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.033Z",
+        "completedAt": "2026-12-31T15:35:09.061Z",
         "etag": "\"etag-file_up_doc2\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "application/pdf"
@@ -523,7 +522,7 @@
       "sourceUrl": null,
       "download": {
         "httpStatus": 200,
-        "completedAt": "2026-12-31T14:22:10.902Z",
+        "completedAt": "2026-12-31T15:35:09.054Z",
         "errorCode": "source_safety_check_failed",
         "error": "Source refused to provide a download URL (safety_check_failed)"
       },
@@ -574,7 +573,7 @@
       "sourceUrl": null,
       "download": {
         "httpStatus": 404,
-        "completedAt": "2026-12-31T14:22:10.919Z",
+        "completedAt": "2026-12-31T15:35:09.060Z",
         "errorCode": "file_not_found",
         "error": "File resource not found in this share (HTTP 404)"
       },
@@ -630,9 +629,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_weird?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.905Z",
-        "completedAt": "2026-12-31T14:22:10.917Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_weird?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.064Z",
+        "completedAt": "2026-12-31T15:35:09.088Z",
         "etag": "\"etag-file_up_weird\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "text/plain"
@@ -694,9 +693,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_reserved?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.920Z",
-        "completedAt": "2026-12-31T14:22:10.937Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_up_reserved?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.068Z",
+        "completedAt": "2026-12-31T15:35:09.080Z",
         "etag": "\"etag-file_up_reserved\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "text/plain"
@@ -761,9 +760,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_exec_img?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.925Z",
-        "completedAt": "2026-12-31T14:22:10.942Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_exec_img?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.084Z",
+        "completedAt": "2026-12-31T15:35:09.098Z",
         "etag": "\"etag-file_exec_img\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "image/png"
@@ -804,7 +803,7 @@
       "retryable": false,
       "storagePath": "files/generated/proposal.docx",
       "expectedSha256": null,
-      "sha256": "93f15f3e9ae995e125f8915da99c4c1de5f937ce6aa20cd55fac8d0376c8f4ed",
+      "sha256": "a1876db2351bdc7102b07fbf6a75379b8fa552fcbfbf7d3528960ed88882caa2",
       "sizeVerified": true,
       "hashVerified": null,
       "references": [
@@ -832,9 +831,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_gen_docx?REDACTED",
-        "startedAt": "2026-12-31T14:22:10.940Z",
-        "completedAt": "2026-12-31T14:22:10.965Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/cdn/file_gen_docx?REDACTED",
+        "startedAt": "2026-12-31T15:35:09.091Z",
+        "completedAt": "2026-12-31T15:35:09.113Z",
         "etag": "\"etag-file_gen_docx\"",
         "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
         "contentTypeHeader": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -860,7 +859,7 @@
     },
     {
       "assetId": "asset-0011",
-      "identity": "url:a57bfbd4e1026ec8804df5aa",
+      "identity": "url:68475cc6947ffbf30241f366",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -894,7 +893,7 @@
         }
       ],
       "variants": [],
-      "sourceUrl": "http://127.0.0.1:31995/media/thumb.webp",
+      "sourceUrl": "http://127.0.0.1:38796/media/thumb.webp",
       "download": {
         "attempts": 1,
         "httpStatus": 200,
@@ -902,9 +901,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/thumb.webp",
-        "startedAt": "2026-12-31T14:22:10.947Z",
-        "completedAt": "2026-12-31T14:22:10.959Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/media/thumb.webp",
+        "startedAt": "2026-12-31T15:35:09.102Z",
+        "completedAt": "2026-12-31T15:35:09.120Z",
         "etag": "\"media-thumb.webp\"",
         "contentTypeHeader": "image/webp"
       },
@@ -928,7 +927,7 @@
     },
     {
       "assetId": "asset-0012",
-      "identity": "url:c52797ac50a0ce411a2f52cc",
+      "identity": "url:7a3be61bfdeaee1adc7f689a",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -962,7 +961,7 @@
         }
       ],
       "variants": [],
-      "sourceUrl": "http://127.0.0.1:31995/media/pic.png",
+      "sourceUrl": "http://127.0.0.1:38796/media/pic.png",
       "download": {
         "attempts": 1,
         "httpStatus": 200,
@@ -970,9 +969,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/pic.png",
-        "startedAt": "2026-12-31T14:22:10.963Z",
-        "completedAt": "2026-12-31T14:22:10.973Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/media/pic.png",
+        "startedAt": "2026-12-31T15:35:09.116Z",
+        "completedAt": "2026-12-31T15:35:09.126Z",
         "etag": "\"media-pic.png\"",
         "contentTypeHeader": "image/png"
       },
@@ -1041,8 +1040,8 @@
         "bytesDownloaded": 68,
         "resumed": false,
         "source": "inline",
-        "completedAt": "2026-12-31T14:22:10.972Z",
-        "startedAt": "2026-12-31T14:22:10.972Z"
+        "completedAt": "2026-12-31T15:35:09.126Z",
+        "startedAt": "2026-12-31T15:35:09.126Z"
       },
       "discovery": {
         "firstSeenAt": null,
@@ -1065,7 +1064,7 @@
     },
     {
       "assetId": "asset-0014",
-      "identity": "url:11fb60560431d35d0cde8d8b",
+      "identity": "url:8336391b8bc4f3424dacec8e",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1099,7 +1098,7 @@
         }
       ],
       "variants": [],
-      "sourceUrl": "http://127.0.0.1:31995/media/search.png",
+      "sourceUrl": "http://127.0.0.1:38796/media/search.png",
       "download": {
         "attempts": 1,
         "httpStatus": 200,
@@ -1107,9 +1106,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/search.png",
-        "startedAt": "2026-12-31T14:22:10.975Z",
-        "completedAt": "2026-12-31T14:22:10.986Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/media/search.png",
+        "startedAt": "2026-12-31T15:35:09.129Z",
+        "completedAt": "2026-12-31T15:35:09.141Z",
         "etag": "\"media-search.png\"",
         "contentTypeHeader": "image/png"
       },
@@ -1135,7 +1134,7 @@
     },
     {
       "assetId": "asset-0015",
-      "identity": "url:a6d72b3c837e364563b16e06",
+      "identity": "url:579f3df22626c1a2d737d23d",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1169,7 +1168,7 @@
         }
       ],
       "variants": [],
-      "sourceUrl": "http://127.0.0.1:31995/media/full.jpg",
+      "sourceUrl": "http://127.0.0.1:38796/media/full.jpg",
       "download": {
         "attempts": 1,
         "httpStatus": 200,
@@ -1177,9 +1176,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/full.jpg",
-        "startedAt": "2026-12-31T14:22:10.980Z",
-        "completedAt": "2026-12-31T14:22:10.989Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/media/full.jpg",
+        "startedAt": "2026-12-31T15:35:09.131Z",
+        "completedAt": "2026-12-31T15:35:09.140Z",
         "etag": "\"media-full.jpg\"",
         "contentTypeHeader": "image/jpeg"
       },
@@ -1210,7 +1209,7 @@
     },
     {
       "assetId": "asset-0016",
-      "identity": "url:dddd66bd146c310c739bfb58",
+      "identity": "url:d1fd7cb66d414f225a652a9b",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1244,7 +1243,7 @@
         }
       ],
       "variants": [],
-      "sourceUrl": "http://127.0.0.1:31995/media/thumb.jpg",
+      "sourceUrl": "http://127.0.0.1:38796/media/thumb.jpg",
       "download": {
         "attempts": 1,
         "httpStatus": 200,
@@ -1252,9 +1251,9 @@
         "resumed": false,
         "rangeSupported": null,
         "resolvedHost": "127.0.0.1",
-        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/thumb.jpg",
-        "startedAt": "2026-12-31T14:22:10.990Z",
-        "completedAt": "2026-12-31T14:22:11.000Z",
+        "resolvedUrlRedacted": "http://127.0.0.1:38796/media/thumb.jpg",
+        "startedAt": "2026-12-31T15:35:09.143Z",
+        "completedAt": "2026-12-31T15:35:09.152Z",
         "etag": "\"media-thumb.jpg\"",
         "contentTypeHeader": "image/jpeg"
       },
@@ -1413,8 +1412,8 @@
   },
   "raw": {
     "path": "raw/share-response.json",
-    "bytes": 6942,
-    "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "bytes": 6927,
+    "sha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
     "exactServerBytes": true,
     "acquisitionMethod": "structured_public_api",
     "parserVersion": "chatgpt-share-parser/1",

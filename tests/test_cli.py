@@ -94,7 +94,7 @@ class CliContractTests(unittest.TestCase):
         self.assertEqual(rc, 3)
         self.assertIn("--interactive requires a TTY", err)
 
-    def test_verify_cli_folder_zip_and_locale(self):
+    def test_verify_cli_folder_and_zip(self):
         rc, out, _ = run_cli(["verify", str(self.export_dir), "--json"])
         self.assertEqual(rc, 0, out)
         v = json.loads(out)
@@ -106,9 +106,9 @@ class CliContractTests(unittest.TestCase):
         vz = json.loads(out)
         self.assertTrue(vz["ok"])
         self.assertGreater(vz["stats"]["zipEntries"], 15)
-        rc, out, _ = run_cli(["verify", str(self.export_dir), "--locale", "fa"])
-        self.assertEqual(rc, 0)
-        self.assertIn("بررسی سلامت موفق بود", out)
+        # English-only product: --locale is no longer a CLI option.
+        rc, out, err = run_cli(["verify", str(self.export_dir), "--locale", "fa"])
+        self.assertEqual(rc, 3)
 
     def test_verify_cli_detects_tampering(self):
         with tempfile.TemporaryDirectory() as td:

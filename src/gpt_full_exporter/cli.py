@@ -34,7 +34,7 @@ from .errors import (
     SourceUnavailableError,
 )
 from .events import EventEmitter
-from .i18n import SUPPORTED_LOCALES, t
+from .i18n import t
 from .pipeline import (
     batch_export,
     export_share,
@@ -60,6 +60,7 @@ def _add_network_options(p: argparse.ArgumentParser) -> None:
     p.add_argument("--request-delay", type=float, default=0.0, help="Minimum delay between provider API requests in seconds (default: 0)")
     p.add_argument("--no-browser-fallback", action="store_true", help="Disable optional Playwright browser fallback acquisition")
     p.add_argument("--browser-fallback-only", action="store_true", help="Diagnostic: skip structured API and HTML state and acquire via the isolated browser fallback (requires Playwright)")
+    p.add_argument("--dom-fallback-only", action="store_true", help="Diagnostic: force browser fallback and use only visible DOM text (limited; no structured JSON)")
 
 
 def _add_selection_options(p: argparse.ArgumentParser) -> None:
@@ -79,7 +80,6 @@ def _add_extract_options(p: argparse.ArgumentParser) -> None:
 
 
 def _add_common_options(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--locale", choices=list(SUPPORTED_LOCALES), default="en", help="CLI message language (en or fa; default: en)")
     p.add_argument("--json", action="store_true", help="Write machine-readable JSON to stdout; logs/progress go to stderr")
     p.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"], help="Log level (default: INFO)")
     p.add_argument("--max-extract-bytes", type=int, default=200 * 1024 * 1024, help=argparse.SUPPRESS)
@@ -132,7 +132,7 @@ def _config_from_args(args: argparse.Namespace, *, for_export: bool = False) -> 
         "concurrency": getattr(args, "concurrency", 4),
         "retries": getattr(args, "retries", 3),
         "request_delay": getattr(args, "request_delay", 0.0),
-        "locale": getattr(args, "locale", "en"),
+        "locale": "en",
         "json_output": bool(getattr(args, "json", False)),
         "non_interactive": not bool(getattr(args, "interactive", False)),
         "log_level": getattr(args, "log_level", "INFO"),
@@ -143,7 +143,8 @@ def _config_from_args(args: argparse.Namespace, *, for_export: bool = False) -> 
         "strict_verify": bool(getattr(args, "strict_verify", True)),
         "retry_failed_on_resume": bool(getattr(args, "retry_failed", False)),
         "browser_fallback": not bool(getattr(args, "no_browser_fallback", False)),
-        "force_browser_fallback": bool(getattr(args, "browser_fallback_only", False)),
+        "force_browser_fallback": bool(getattr(args, "browser_fallback_only", False) or getattr(args, "dom_fallback_only", False)),
+        "force_dom_fallback": bool(getattr(args, "dom_fallback_only", False)),
         "pdf_engine": getattr(args, "pdf_engine", None),
         "max_extract_bytes": getattr(args, "max_extract_bytes", 200 * 1024 * 1024),
         "max_extract_files": getattr(args, "max_extract_files", 5000),
@@ -225,13 +226,11 @@ def build_parser() -> argparse.ArgumentParser:
     vp = sub.add_parser("verify", help="Independently verify an export folder or ZIP (checksums, manifest, local links, HTML safety, ZIP)")
     vp.add_argument("target")
     vp.add_argument("--strict", action="store_true", help="Strict verification mode")
-    vp.add_argument("--locale", choices=list(SUPPORTED_LOCALES), default="en")
     vp.add_argument("--json", action="store_true", help="Write verification JSON to stdout")
 
     # gui
     gp = sub.add_parser("gui", help="Launch the Phase 2 desktop GUI (Tkinter; thin layer over Core API)")
     gp.add_argument("--output", "-o", default="exports", help="Initial output folder (default: ./exports)")
-    gp.add_argument("--locale", choices=list(SUPPORTED_LOCALES), default="en", help="GUI language (en or fa)")
     gp.add_argument("links", nargs="*", metavar="share_url", help="Optional initial Share URL(s) to prefill")
 
     return p
@@ -315,7 +314,7 @@ def _human_verify(result: dict[str, Any], locale: str) -> None:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    # Windows redirected pipes/consoles may default to a legacy code page that cannot encode Persian text.
+    # Windows redirected pipes/consoles may default to a legacy code page that cannot encode UTF-8 text.
     for _stream in (sys.stdout, sys.stderr):
         try:
             _stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
@@ -329,13 +328,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         return EXIT_INVALID
     except SystemExit as exc:  # --help/--version
         return int(exc.code) if isinstance(exc.code, int) else 0
-    locale = getattr(args, "locale", "en") or "en"
+    locale = "en"
     json_mode = bool(getattr(args, "json", False))
     try:
         _setup_logging(getattr(args, "log_level", "INFO"))
         if args.command == "gui":
             from .gui import main as gui_main
-            return int(gui_main(list(getattr(args, "links", []) or []), initial_output=getattr(args, "output", "exports"), locale=getattr(args, "locale", "en")))
+            return int(gui_main(list(getattr(args, "links", []) or []), initial_output=getattr(args, "output", "exports")))
         if args.command == "scan":
             cfg = _config_from_args(args, for_export=False)
             outcome = scan_share(args.share_url, cfg)
@@ -405,7 +404,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.command == "resume":
             overrides = ExportConfig(
                 proxy=args.proxy,
-                locale=args.locale,
+                locale="en",
                 json_output=json_mode,
                 strict_verify=True if args.strict_verify is None else bool(args.strict_verify),
                 retry_failed_on_resume=bool(args.retry_failed),

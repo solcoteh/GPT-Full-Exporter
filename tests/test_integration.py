@@ -157,7 +157,7 @@ class ScanAndExportTests(IntegrationBase):
         vis = (export_dir / "conversation.visible.md").read_text(encoding="utf-8")
         full = (export_dir / "conversation.md").read_text(encoding="utf-8")
         html = (export_dir / "conversation.html").read_text(encoding="utf-8")
-        self.assertIn("سلام دنیا", vis)
+        self.assertIn("Hello world", vis)
         self.assertIn("files/generated/proposal.docx", vis)
         self.assertIn("![web shot](assets/external-media/images/", vis)
         self.assertIn("Inline: ![inline](assets/inline/", vis)
@@ -485,7 +485,7 @@ class SelectionBatchCancelTests(IntegrationBase):
         html = (d / "conversation.html").read_text(encoding="utf-8")
         # Path root -> u1 -> alt1 is selected: u1 (ancestor) and alt1 render; a2/other branch is not rendered.
         self.assertIn("Alternative branch answer", vis)
-        self.assertIn("سلام دنیا", vis)
+        self.assertIn("Hello world", vis)
         self.assertNotIn("Done with sandbox", vis)
         self.assertNotIn("Done with sandbox", full)
         self.assertIn("View selection applied", vis)
@@ -513,7 +513,7 @@ class SelectionBatchCancelTests(IntegrationBase):
         d = Path(res["exportDir"])
         vis = (d / "conversation.visible.md").read_text(encoding="utf-8")
         full = (d / "conversation.md").read_text(encoding="utf-8")
-        self.assertIn("سلام دنیا", vis)
+        self.assertIn("Hello world", vis)
         self.assertNotIn("Look at this image and web result", vis)
         self.assertNotIn("Done with sandbox", vis)
         self.assertNotIn("Done with sandbox", full)
@@ -531,7 +531,7 @@ class SelectionBatchCancelTests(IntegrationBase):
         manifest2 = json.loads((d2 / "manifest.json").read_text(encoding="utf-8"))
         self.assertTrue(manifest2["selection"]["view"]["filtered"])
         self.assertEqual(manifest2["selection"]["view"]["activeNodeCount"], 0)
-        self.assertNotIn("سلام دنیا", (d2 / "conversation.visible.md").read_text(encoding="utf-8"))
+        self.assertNotIn("Hello world", (d2 / "conversation.visible.md").read_text(encoding="utf-8"))
         self.assertTrue(verify_archive(d2)["ok"])
 
     def test_resume_keeps_view_selection(self):

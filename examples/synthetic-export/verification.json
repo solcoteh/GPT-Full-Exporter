@@ -3,18 +3,18 @@
   "ok": true,
   "target": "examples/synthetic-export",
   "mode": "folder",
-  "checkedAt": "2026-12-31T14:22:11.191Z",
+  "checkedAt": "2026-12-31T15:35:09.335Z",
   "errors": [],
   "warnings": [],
   "stats": {
-    "filesChecked": 30,
+    "filesChecked": 29,
     "assetsChecked": 18,
     "assetsVerified": 14,
     "rawChecked": true,
-    "checksumsChecked": 29,
+    "checksumsChecked": 28,
     "localLinksChecked": 59,
     "zipEntries": null,
-    "totalBytes": 1166814
+    "totalBytes": 1161083
   },
   "zip": null
 }

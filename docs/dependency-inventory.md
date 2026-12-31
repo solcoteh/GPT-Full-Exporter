@@ -7,8 +7,8 @@ The product's own license is **Free to use** (no fee or paid tier required). Thi
 | Package | Verified version | Purpose | License (package metadata) |
 |---|---|---|---|
 | `requests` | 2.34.2 | HTTP client for provider and external media | Apache-2.0 |
-| `urllib3` | 2.7.0 | Transitive HTTP transport for requests | MIT |
-| `certifi` | 2026.7.22 | CA bundle used by requests | MPL-2.0 |
+| `urllib3` | 2.8.0 | Transitive HTTP transport for requests | MIT |
+| `certifi` | 2026.10.18 | CA bundle used by requests | MPL-2.0 |
 | `charset-normalizer` | 3.5.1 | Transitive encoding detection | MIT |
 | `idna` | 3.19 | Transitive IDNA handling | BSD-3-Clause |
 
@@ -20,6 +20,7 @@ The product's own license is **Free to use** (no fee or paid tier required). Thi
 | `browser`, `pdf` | `playwright` | 1.65.2 | Browser fallback acquisition and optional PDF via local browser | Apache-2.0 |
 | (playwright dep) | `greenlet` | 3.5.6 | Playwright sync API support | MIT AND PSF-2.0 |
 | `pdf-text` | `pypdf` | 7.2.0 | PDF text extraction for `--extract-contents` | BSD-3-Clause |
+| `pdf-ocr` | `pymupdf` | 2.2 | Render PDF pages locally for Tesseract OCR | AGPL-3.0 / commercial (PyMuPDF licensing; optional) |
 | `7z` | `py7zr` | 1.1.4 | Safe 7z archive listing/extraction | LGPL-2.1-or-later |
 | `media` | `faster-whisper` | 1.2.1 | Local audio/video transcription (cached models; CPU) | MIT |
 | `gui` | `customtkinter` | 6.0.0 | Modern dark desktop GUI widgets | MIT (metadata also lists CC0-1.0) |
@@ -45,7 +46,7 @@ Notable transitive packages pulled by optional extras in the verification enviro
 | Python standard library (`unittest`, `http.server`, `zipfile`, `wave`, `tkinter`, etc.) | Tests and core | PSF-2.0 (Python) |
 | `Pillow` | OCR test fixture generation only (optional in dev env) | MIT-CMU |
 
-`requirements.lock` pins the exact versions of the primary core/optional packages used for Phase 1/2 verification on Python 3.14.7; transitive optional packages are resolved by pip within package metadata. `pyproject.toml` declares compatible ranges: `requests>=2.31,<3`, `PySocks>=1.7.1,<2`, `playwright>=1.40,<2`, `pypdf>=4,<8`, `py7zr>=0.20,<2`, `faster-whisper>=1,<2`, `customtkinter>=5.2,<7`.
+`requirements.lock` pins the exact versions of the primary core/optional packages used for Phase 1/2 verification on Python 3.14.7; transitive optional packages are resolved by pip within package metadata. `pyproject.toml` declares compatible ranges: `requests>=2.31,<3`, `PySocks>=1.7.1,<2`, `playwright>=1.40,<2`, `pypdf>=4,<8`, `pymupdf>=1.24,<3`, `py7zr>=0.20,<2`, `faster-whisper>=1,<2`, `customtkinter>=5.2,<7`.
 
 ## Reproducible environment
 
@@ -54,4 +55,4 @@ python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
 ```
 
-Vulnerability check TODO: no automated `pip-audit` scan was run in this environment before the commit; run it in CI before public distribution. The optional extras significantly enlarge the dependency tree (`faster-whisper` in particular); install only the extras you need.
+Dependency audit: `pip-audit -r requirements.lock` initially reported 5 advisories in urllib3 2.7.0 and certifi 2026.7.22; they were upgraded to urllib3 2.8.0 / certifi 2026.10.18 and the audit now reports **No known vulnerabilities found**. Optional extras significantly enlarge the dependency tree (`faster-whisper`, Playwright); install only what you need. **PyMuPDF is AGPL-3.0 or commercial** ? review licensing before redistributing binaries that bundle it (the default PyInstaller script excludes PyMuPDF/Playwright/faster-whisper).

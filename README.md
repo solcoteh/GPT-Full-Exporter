@@ -2,14 +2,14 @@
 
 Local-first archival exporter for **public ChatGPT Share** conversations. It discovers the full public snapshot, downloads every resolvable file and displayed web-media variant, preserves unknown and unavailable items, renders readable offline views, verifies the archive independently, and packages a portable ZIP.
 
-> **Status:** Phase 1 core + Phase 2 modern desktop GUI, version 0.2.0. Verified on Windows 10 Pro (build 19045) with Python 3.14.7 and on Linux (WSL Kali) with Python 3.14.7. No browser extension, account login, telemetry, or cloud service is included.
+> **Status:** Version 0.3.0 ? Phase 1 core + Phase 2 modern desktop GUI, English-only UI/docs. Verified on Windows 10 Pro (build 19045) with Python 3.14.7 and on Linux (WSL Kali) with Python 3.14.7. No browser extension, account login, telemetry, or cloud service is included.
 >
 > **Not affiliated with OpenAI.** ChatGPT and OpenAI are trademarks of their respective owner. This tool only processes public Share data that the service exposes to a normal guest, within the scope the owner is authorized to archive. It does not bypass access controls or recover deleted/private content.
 
 ## What it actually does
 
 - Validates and canonicalizes public Share URLs (`https://chatgpt.com/share/<id>`, `/share/e/<id>`, `chat.openai.com`, `www.chatgpt.com`).
-- Acquires the conversation via the public structured Share endpoint. Falls back to embedded JSON in the public HTML page, then to an optional isolated Playwright browser fallback (limited DOM fallback only as a last resort).
+- Acquires the conversation via the public structured Share endpoint. Falls back to embedded JSON in the public HTML page, then to an optional isolated Playwright browser fallback (`browser_state` same-origin public JSON, then limited DOM text fallback). Both browser fallback and DOM fallback were verified live through Edge + SOCKS5 (`--browser-fallback-only`, `--dom-fallback-only`).
 - Walks the complete conversation graph: all nodes, current path, off-path branches, hidden/intermediate/tool/thought/recap/unknown nodes. Counts are separated and never conflated with visible messages.
 - Discovers assets independently of the downloader:
   - uploaded and generated files from `attachments`, `content_references`, `asset_pointer` parts (`file-service://`, `sediment://`), execution outputs, file-descriptor lists and sandbox links;
@@ -19,7 +19,7 @@ Local-first archival exporter for **public ChatGPT Share** conversations. It dis
 - Streams every asset to disk with a bounded buffer, SHA-256 while streaming, magic-byte/content-type validation, HTML-error-page detection, bounded retries with exponential backoff/jitter, `Retry-After`, HTTP Range resume with ETag/Last-Modified checks, and atomic promotion from `.work/*.part`.
 - Preserves failures honestly: `verified`, `unavailable` (with reason code such as `source_safety_check_failed`, `source_internal_error`, `file_not_found`), `reference_only` (for example a `sandbox:` link with no exposed file id), `failed`, `partial`, `excluded_by_user`.
 - Produces raw JSON snapshot, lossless-oriented normalized JSON, visible and full Markdown, safe offline HTML, TXT, verified ZIP, and optional PDF. Rendering can optionally be narrowed to selected messages/branches (`--include-node`/`--include-branch`, `--exclude-node`/`--exclude-branch`); raw JSON, `conversation.json`, manifest inventory and archived files always remain complete.
-- Optional local derived extraction (`--extract-contents`) into `extracted/`: safe ZIP/7z/RAR archives (zip-slip, symlink, encryption, size/depth/ratio limits), PDF text (`pypdf`), DOCX text, text files, **local OCR** for images via Tesseract (`--ocr`), and **local audio/video transcription** via a cached `faster-whisper` model (`--transcribe-media`). No cloud/OCR/AI API is used.
+- Optional local derived extraction (`--extract-contents`) into `extracted/`: safe **ZIP, 7z, RAR, TAR, TAR.GZ/TGZ, TAR.BZ2/TBZ2, TAR.XZ/TXZ and single-file GZ/BZ2/XZ** archives (zip-slip, symlink, encryption, size/depth/ratio limits), bounded recursive extraction of nested archives, PDF text (`pypdf`), DOCX text, text files, **local OCR** for images and **PDF pages** via Tesseract (`--ocr`), and **local audio/video transcription** via a cached `faster-whisper` model (`--transcribe-media`). No cloud/OCR/AI API is used.
 - Includes a modern dark-themed desktop GUI (`python -m gpt_full_exporter gui` / `gpt-full-exporter-gui`, optional `customtkinter`): multi-link scan, inventory table with search/filter/checkbox selection, formats/options/SOCKS5 proxy fields, live progress with pause/cancel/resume, verify and open-folder/report/ZIP.
 - Runs offline unit/integration tests against a local mock Share server; the live differential audit tool is separate and does not import the exporter.
 
@@ -32,7 +32,7 @@ Local-first archival exporter for **public ChatGPT Share** conversations. It dis
   - `PySocks` (`socks` extra) for **SOCKS5 proxy only**: `--proxy 127.0.0.1:10808`, `socks5://IP:PORT` or `socks5h://IP:PORT`. HTTP/HTTPS proxy types are intentionally deferred.
   - `playwright` + a local Chromium-based browser (Microsoft Edge verified) for optional PDF and live-verified browser fallback acquisition.
   - `pypdf` for PDF text extraction with `--extract-contents`.
-  - `py7zr` for 7z extraction; `UnRAR.exe` / `unrar` local executable for RAR extraction.
+  - `py7zr` for 7z extraction; `UnRAR.exe` / `unrar` local executable for RAR extraction; Python stdlib handles TAR/TAR.GZ/TGZ/TAR.BZ2/TAR.XZ and single-file GZ/BZ2/XZ. `pymupdf` (`pdf-ocr` extra, AGPL/commercial license) renders PDF pages for local Tesseract OCR.
   - `faster-whisper` (`media` extra) for local audio/video transcription using a cached model; `Tesseract` executable for local image OCR.
   - `customtkinter` (`gui` extra) for the modern desktop GUI.
 - No system proxy changes are made. Direct connection is the default.
@@ -66,6 +66,23 @@ python -m pip install -r requirements.lock
 python -m pip install --no-deps -e .
 gpt-full-exporter --help
 ```
+
+### Standalone Windows build / installer
+
+A reproducible build script bundles the CLI and modern GUI as standalone Windows executables, a portable ZIP, and (when Inno Setup is installed) an installer:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 0.3.0
+```
+
+Outputs under `.private\dist\` (Git-ignored):
+
+- `gpt-full-exporter.exe` ? standalone console CLI
+- `gpt-full-exporter-gui.exe` ? standalone windowed GUI
+- `GPT-Full-Exporter-portable.zip` ? portable bundle with `README.txt`
+- `GPT-Full-Exporter-Setup-0.3.0.exe` ? Inno Setup installer when `ISCC.exe` is available
+
+The lightweight standalone exes bundle the core, GUI, `requests`, `PySocks`, `pypdf`, `py7zr` and `customtkinter`. Optional Playwright/PDF rendering, faster-whisper transcription and PyMuPDF PDF OCR are **not** bundled in the standalone exe; use a Python install with extras for those (or install extras alongside). Binaries are currently unsigned.
 
 Offline/unit tests need no network and no optional browser:
 
@@ -118,16 +135,16 @@ python -m gpt_full_exporter export "https://chatgpt.com/share/<share-id>" --outp
 # Diagnostic: force the isolated browser fallback (verified live with Edge + SOCKS5)
 python -m gpt_full_exporter scan "https://chatgpt.com/share/<share-id>" --browser-fallback-only --json
 
-# Launch the modern desktop GUI
-python -m gpt_full_exporter gui --output .\exports --locale en
-# or after installation: gpt-full-exporter-gui --locale fa
+# Launch the modern desktop GUI (English UI)
+python -m gpt_full_exporter gui --output .\exports
+# or after installation: gpt-full-exporter-gui
 
 # Independent offline verification of folder or ZIP
 python -m gpt_full_exporter verify .\exports\<archive>
 python -m gpt_full_exporter verify .\exports\<archive>.zip --json
 ```
 
-Other flags: `--interactive` (TTY only; choose types, excluded ids, formats and archive name), `--include-node/--include-message/--include-branch`, `--exclude-node/--exclude-message/--exclude-branch`, `--ocr`, `--transcribe-media`, `--whisper-model`, `--browser-fallback-only`, `--pdf-engine msedge|chrome|chromium`, `--strict-verify/--no-strict-verify`, `--concurrency 1..16`, `--retries 0..10`, `--request-delay`, `--connect-timeout`, `--no-browser-fallback`, `--locale en|fa`, `--json`, `--log-level`.
+Other flags: `--interactive` (TTY only; choose types, excluded ids, formats and archive name), `--include-node/--include-message/--include-branch`, `--exclude-node/--exclude-message/--exclude-branch`, `--ocr`, `--transcribe-media`, `--whisper-model`, `--browser-fallback-only`, `--dom-fallback-only`, `--pdf-engine msedge|chrome|chromium`, `--strict-verify/--no-strict-verify`, `--concurrency 1..16`, `--retries 0..10`, `--request-delay`, `--connect-timeout`, `--no-browser-fallback`, `--json`, `--log-level`.
 
 ### Message / branch render selection
 
@@ -139,7 +156,7 @@ Other flags: `--interactive` (TTY only; choose types, excluded ids, formats and 
 
 Only a SOCKS5 proxy is supported now. Supply `IP/host` and `port` (`--proxy 127.0.0.1:10808` is treated as `socks5h://127.0.0.1:10808`, i.e. DNS is resolved through the proxy; `socks5://` is also accepted). HTTP/HTTPS proxy types are rejected with a clear message and are planned for later. Proxy credentials, if included, stay in memory and are never persisted in state/reports/logs. In the GUI use the **SOCKS5 proxy** IP/host and Port fields.
 
-`--json` writes machine-readable JSON to stdout and keeps progress/logs on stderr. Persian CLI text is available with `--locale fa`; code, JSON field names, reason codes and tests stay English.
+`--json` writes machine-readable JSON to stdout and keeps progress/logs on stderr. The application UI, CLI messages, docs and archive READMEs are English-only; conversation text in any language is preserved verbatim as source data.
 
 ## Formats
 
@@ -158,7 +175,7 @@ The default formats are `json,md,html,txt,zip`; add `pdf` explicitly to request 
 
 ```text
 <archive-name>/
-  README.md / README.fa.md        usage/privacy guide generated for this archive
+  README.md                       usage/privacy guide generated for this archive
   conversation.json               normalized structure
   conversation.visible.md         visible main path
   conversation.md                 extended view (all accessible nodes, branches, hidden/tool details, inventory)
@@ -257,13 +274,13 @@ Render selection (messages/branches) is implemented via `--include-node` / `--ex
 | GUI does not open / missing customtkinter | Install the GUI extra: `python -m pip install -e ".[gui]"` (or `pip install customtkinter`), then run `python -m gpt_full_exporter gui`. |
 | OCR skipped (`ocr_engine_missing`) | Install local Tesseract (Windows default path `C:\Program Files\Tesseract-OCR\tesseract.exe` is auto-detected; or set `GFE_TESSERACT` / `--ocr` with Tesseract on PATH). Additional languages go in Tesseract `tessdata`; set `GFE_TESSERACT_LANG`. |
 | Transcription skipped (`whisper_model_not_cached`) | The local faster-whisper model is not in the Hugging Face cache. Pre-download the chosen `--whisper-model` while online, or set `GFE_WHISPER_ALLOW_DOWNLOAD=1` for an explicit model download (no conversation data is uploaded; only the model is fetched). |
-| 7z / RAR extraction skipped or blocked | 7z needs `py7zr` (`.[7z]`); RAR needs a local `UnRAR.exe`/`unrar` (WinRAR default path is auto-detected; or set `GFE_UNRAR`). Encrypted/unsafe/oversized archives are blocked and originals stay untouched. |
+| 7z / RAR extraction skipped or blocked | 7z needs `py7zr` (`.[7z]`); RAR needs a local `UnRAR.exe`/`unrar` (WinRAR default path is auto-detected; or set `GFE_UNRAR`). TAR/GZ/BZ2/XZ use Python stdlib. Encrypted/unsafe/oversized archives are blocked and originals stay untouched. |
+| PDF OCR skipped/partial | `--ocr` on PDFs needs `pymupdf` (`.[pdf-ocr]`, AGPL/commercial) plus local Tesseract. Pages beyond `GFE_PDF_OCR_MAX_PAGES` (default 200) are skipped and `ocrTruncated` is set. |
 | Resume says state directory missing | State stores absolute paths for reference, but a moved archive can be resumed from its new `.state/state.json`; the state file's own folder is authoritative. |
 | Antivirus/browser warns about `conversation.html` | The viewer is static and script-free, but downloaded files/links may be dangerous. Original uploaded HTML/EXE/etc. are archived only and never opened automatically. |
 
 ## Documentation
 
-- [فارسی: README.fa.md](README.fa.md)
 - [Architecture](docs/architecture.md)
 - [ADR 0001 — language and dependencies](docs/adr/0001-language-and-dependencies.md)
 - [Desktop GUI (Phase 2)](docs/gui.md)
@@ -272,6 +289,7 @@ Render selection (messages/branches) is implemented via `--include-node` / `--ex
 - [Testing and independent live audit](docs/testing.md)
 - [Security and privacy](docs/security-privacy.md)
 - [Known issues and limitations](docs/known-issues.md)
+- [Windows packaging and installer](packaging/windows/build_windows.ps1)
 - [Phase 2 / Phase 3 roadmap and Core API contract](docs/phased-roadmap.md)
 - [Requirements matrix](docs/requirements-matrix.md)
 - [Dependency and license inventory](docs/dependency-inventory.md) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)

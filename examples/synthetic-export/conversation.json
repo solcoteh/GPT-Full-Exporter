@@ -1,14 +1,14 @@
 {
   "schemaVersion": "gpt-full-exporter.conversation.v1",
-  "exportVersion": "0.2.0",
-  "generatedAt": "2026-12-31T14:22:11.003Z",
+  "exportVersion": "0.3.0",
+  "generatedAt": "2026-12-31T15:35:09.156Z",
   "documentType": "normalized_conversation",
   "source": {
     "provider": "chatgpt_share",
     "shareId": "11111111-2222-3333-4444-555555555555",
     "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
     "originalInputUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
-    "title": "آزمون مصنوعی Share",
+    "title": "Synthetic Share test",
     "model": "synthetic-model",
     "createTime": 1700000000.0,
     "updateTime": 1700000100.0,
@@ -19,15 +19,15 @@
   },
   "rawSnapshot": {
     "path": "raw/share-response.json",
-    "bytes": 6942,
-    "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "bytes": 6927,
+    "sha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
     "exactServerBytes": true,
     "acquisitionMethod": "structured_public_api",
     "parserVersion": "chatgpt-share-parser/1"
   },
   "conversation": {
     "id": "11111111-2222-3333-4444-555555555555",
-    "title": "آزمون مصنوعی Share",
+    "title": "Synthetic Share test",
     "currentNode": "a2",
     "currentPath": [
       "client-created-root",
@@ -206,14 +206,14 @@
       "status": "finished_successfully",
       "createTime": 1.0,
       "updateTime": 1.0,
-      "text": "سلام دنیا 👋\nSecond line with **bold** and `code`.",
+      "text": "Hello world 👋\nSecond line with **bold** and `code`.",
       "parts": [
-        "سلام دنیا 👋\nSecond line with **bold** and `code`."
+        "Hello world 👋\nSecond line with **bold** and `code`."
       ],
       "content": {
         "content_type": "text",
         "parts": [
-          "سلام دنیا 👋\nSecond line with **bold** and `code`."
+          "Hello world 👋\nSecond line with **bold** and `code`."
         ]
       },
       "metadataSummary": {
@@ -574,14 +574,14 @@
       "status": "finished_successfully",
       "createTime": 6.0,
       "updateTime": 6.0,
-      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
+      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:38796/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
       "parts": [
-        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:38796/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
       ],
       "content": {
         "content_type": "text",
         "parts": [
-          "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+          "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:38796/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
         ]
       },
       "metadataSummary": {
@@ -794,9 +794,9 @@
       "isPreamble": false,
       "createTime": 1.0,
       "updateTime": 1.0,
-      "text": "سلام دنیا 👋\nSecond line with **bold** and `code`.",
+      "text": "Hello world 👋\nSecond line with **bold** and `code`.",
       "parts": [
-        "سلام دنیا 👋\nSecond line with **bold** and `code`."
+        "Hello world 👋\nSecond line with **bold** and `code`."
       ],
       "assetIds": [
         "asset-0001",
@@ -941,9 +941,9 @@
       "isPreamble": false,
       "createTime": 6.0,
       "updateTime": 6.0,
-      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
+      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:38796/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
       "parts": [
-        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:38796/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
       ],
       "assetIds": [
         "asset-0010",
@@ -1195,12 +1195,12 @@
       "sizeActual": 348,
       "mimeDeclared": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "mimeDetected": "application/zip",
-      "sha256": "93f15f3e9ae995e125f8915da99c4c1de5f937ce6aa20cd55fac8d0376c8f4ed",
+      "sha256": "a1876db2351bdc7102b07fbf6a75379b8fa552fcbfbf7d3528960ed88882caa2",
       "sourceUrl": null
     },
     {
       "assetId": "asset-0011",
-      "identity": "url:a57bfbd4e1026ec8804df5aa",
+      "identity": "url:68475cc6947ffbf30241f366",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1215,11 +1215,11 @@
       "mimeDeclared": null,
       "mimeDetected": "image/webp",
       "sha256": "b03fcdc0cf7e5c0d16fe5f2aee32efda1d00fdf6dfcb390437fd12caa24d1455",
-      "sourceUrl": "http://127.0.0.1:31995/media/thumb.webp"
+      "sourceUrl": "http://127.0.0.1:38796/media/thumb.webp"
     },
     {
       "assetId": "asset-0012",
-      "identity": "url:c52797ac50a0ce411a2f52cc",
+      "identity": "url:7a3be61bfdeaee1adc7f689a",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1234,7 +1234,7 @@
       "mimeDeclared": null,
       "mimeDetected": "image/png",
       "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
-      "sourceUrl": "http://127.0.0.1:31995/media/pic.png"
+      "sourceUrl": "http://127.0.0.1:38796/media/pic.png"
     },
     {
       "assetId": "asset-0013",
@@ -1257,7 +1257,7 @@
     },
     {
       "assetId": "asset-0014",
-      "identity": "url:11fb60560431d35d0cde8d8b",
+      "identity": "url:8336391b8bc4f3424dacec8e",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1272,11 +1272,11 @@
       "mimeDeclared": null,
       "mimeDetected": "image/png",
       "sha256": "149cde8756e17a49a339a378b4e237af58d0d0432ee335fec1249a09c97e254e",
-      "sourceUrl": "http://127.0.0.1:31995/media/search.png"
+      "sourceUrl": "http://127.0.0.1:38796/media/search.png"
     },
     {
       "assetId": "asset-0015",
-      "identity": "url:a6d72b3c837e364563b16e06",
+      "identity": "url:579f3df22626c1a2d737d23d",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1291,11 +1291,11 @@
       "mimeDeclared": null,
       "mimeDetected": "image/jpeg",
       "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab",
-      "sourceUrl": "http://127.0.0.1:31995/media/full.jpg"
+      "sourceUrl": "http://127.0.0.1:38796/media/full.jpg"
     },
     {
       "assetId": "asset-0016",
-      "identity": "url:dddd66bd146c310c739bfb58",
+      "identity": "url:d1fd7cb66d414f225a652a9b",
       "sourceId": null,
       "category": "web_media",
       "kind": "image",
@@ -1310,7 +1310,7 @@
       "mimeDeclared": null,
       "mimeDetected": "image/jpeg",
       "sha256": "d62610189b709e7221f3eaed499e9a397aff7c68c186fa458208d9629e0141a5",
-      "sourceUrl": "http://127.0.0.1:31995/media/thumb.jpg"
+      "sourceUrl": "http://127.0.0.1:38796/media/thumb.jpg"
     },
     {
       "assetId": "asset-0017",
@@ -1413,29 +1413,29 @@
     "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
     "method": "structured_public_api",
     "parserVersion": "chatgpt-share-parser/1",
-    "rawBytes": 6942,
-    "rawSha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "rawBytes": 6927,
+    "rawSha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
     "rawExactServerBytes": true,
     "pageHtmlBytes": 47,
     "pageHtmlSha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
     "attempts": [
       {
         "method": "structured_public_api",
-        "attemptedAt": "2026-12-31T14:22:10.773Z",
-        "durationMs": 4,
+        "attemptedAt": "2026-12-31T15:35:08.986Z",
+        "durationMs": 8,
         "status": "success",
         "httpStatus": 200,
         "errorCode": null,
         "error": null,
-        "bytes": 6942,
-        "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+        "bytes": 6927,
+        "sha256": "0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a",
         "parserVersion": "chatgpt-share-parser/1",
         "acquisitionVersion": "chatgpt-share-acquisition/1"
       },
       {
         "method": "html_page_snapshot",
-        "attemptedAt": "2026-12-31T14:22:10.793Z",
-        "durationMs": 20,
+        "attemptedAt": "2026-12-31T15:35:08.989Z",
+        "durationMs": 3,
         "status": "success",
         "httpStatus": 200,
         "errorCode": null,

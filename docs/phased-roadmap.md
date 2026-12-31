@@ -1,6 +1,6 @@
-# Roadmap and Core API contract (0.2.0)
+# Roadmap and Core API contract (0.3.0)
 
-The core package + CLI are Phase 1; the modern desktop GUI is Phase 2 and is implemented in 0.2.0. Browser extensions (Phase 3), installer/commercial packaging and cloud/account features are not implemented. The Core API below is real Python today, not pseudo-code.
+The core package + CLI are Phase 1; the modern desktop GUI is Phase 2 and is implemented in 0.2.0+. Version 0.3.0 adds deep local extraction, English-only cleanup and Windows packaging. Browser extensions (Phase 3), installer/commercial packaging and cloud/account features are not implemented. The Core API below is real Python today, not pseudo-code.
 
 ## 1. Core API (available now)
 
@@ -18,7 +18,7 @@ from gpt_full_exporter.verification import verify_archive
 | Concept | Actual entry point | Notes |
 |---|---|---|
 | Scan inventory | `outcome = scan_share(share_url, config, emitter=None, cancel_event=None)` | Returns `ScanOutcome` (`.acq`, `.graph`, `.discovery`, `.normalized`, `.links_doc`, `.http`, `.warnings`). **Caller must call `outcome.http.close()`** in `finally`. No asset bodies are downloaded. |
-| Scan JSON | `scan_to_json(outcome, locale="en")` | JSON-serializable inventory for GUI tables/automation. |
+| Scan JSON | `scan_to_json(outcome)` | JSON-serializable inventory for GUI tables/automation. |
 | Asset selection | `SelectionSpec(include_types=..., exclude_types=..., include_ids=..., exclude_ids=...)`; `apply_selection(assets, spec)` | Controls which assets are downloaded; excluded items never downloaded. |
 | Render-only message/branch filter | `ViewSpec(include_nodes=..., exclude_nodes=...)`; `resolve_view(nodes, spec)` | Passed as `view=` to `export_share`. Affects MD/HTML/TXT/PDF only; raw/normalized JSON, manifest and files remain complete. |
 | Execute export | `result = export_share(share_url, config, selection=None, interactive=False, emitter=None, cancel_event=None, view=None, pause_event=None)` | Result dict; `result_for_cli(result)` strips large embedded documents for transport. |
@@ -51,13 +51,13 @@ The modern CustomTkinter dashboard is in `src/gpt_full_exporter/gui.py` (see `do
 4. **Options**: output folder, archive name, formats, extraction/OCR/transcription toggles, Whisper model, PDF engine, render-only include/exclude node fields, and **SOCKS5 IP/host + Port only** (built into `socks5h://IP:PORT`). No HTTP/HTTPS proxy fields.
 5. **Progress/pause/cancel**: `EventEmitter` events drive progress/speed/status/log; Pause/Resume toggles `pause_event`; Cancel sets `cancel_event` and preserves state; Resume state… calls `resume_export` with a selected state file/folder.
 6. **Results**: result counts/status update after export; Open folder/report/ZIP buttons; Verify… runs the independent offline verifier and shows errors/result.
-7. **Localization**: one-click English/فارسی labels/headings/buttons via `GUI_TEXT` (key parity tested); Persian text is RTL, though the Tk grid layout is not mirrored.
+7. **Language**: English-only UI (LTR); no RTL/Persian localization in this release. Source conversation text in any language is archived verbatim.
 8. **Security**: local-only, no telemetry, no credentials stored, Core API redaction rules honored.
 
 ### Remaining Phase 2 polish (not done)
 
-- Windows installer/MSI or standalone bundle (currently `pip install -e ".[gui]"` + Python runtime), code signing, auto-update.
-- True RTL widget mirroring, drag-and-drop links, per-asset group tree, accessibility audit with screen reader.
+- Installer/standalone bundle is produced by `packaging\windows\build_windows.ps1` (PyInstaller + optional Inno Setup); code signing and auto-update remain future work.
+- Drag-and-drop links, per-asset group tree, accessibility audit with screen reader.
 - Pause currently holds downloads only (not scan/render phases).
 - Packaging `customtkinter`, Playwright/Edge, Tesseract, UnRAR and optional Python ML wheels into one installer.
 
@@ -80,7 +80,7 @@ Browsers cannot import Python/Node modules directly (Manifest V3 service workers
 
 ## 4. Backlog (priority order)
 
-1. Windows installer / packaged build for GUI + CLI + optional extras; accessibility/RTL polish.
+1. Code signing/auto-update for the Windows installer; accessibility polish (bundled portable build already produced).
 2. Offline/import adapter: re-render/normalize from an existing raw snapshot without network.
 3. egress-firewall/pinned-IP hardening for the documented DNS-rebinding residual risk.
 4. More archive formats in safe extraction (TAR/GZ/BZ2/XZ), OCR of PDF pages, optional nested 7z/RAR recursion, progress for OCR/transcription.

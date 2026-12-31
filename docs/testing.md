@@ -4,10 +4,10 @@
 
 | Suite | Location | Kind | Network needed | Tests |
 |---|---|---|---|---|
-| Unit | `tests/test_unit.py` | Pure functions, no sockets; forced browser-fallback wiring with mock | No | 23 |
+| Unit | `tests/test_unit.py` | Pure functions, no sockets; forced browser/DOM fallback wiring with mock | No | 24 |
 | Integration | `tests/test_integration.py` | Real local HTTP mock server + synthetic Share fixture | No (localhost only) | 27 |
 | CLI contract | `tests/test_cli.py` | In-process `cli.main`, offline export from mock | No | 7 |
-| Extras | `tests/test_extras.py` | 7z, RAR (if tools), OCR (if Tesseract), transcription (if cached model + SAPI) | No | 7 |
+| Extras | `tests/test_extras.py` | 7z, RAR (if tools), ZIP/TAR/GZ/BZ2/XZ + nested archives, image/PDF OCR (if Tesseract/PyMuPDF), transcription (if cached model + SAPI) | No | 11 |
 | GUI | `tests/test_gui.py` | Controller logic + CustomTkinter smoke | No | 5 |
 | Independent live audit | `tools/live_audit.py` | Separate reference acquisition + differential comparison | Yes | 5 links |
 | Live acceptance | private scripts/evidence | Real CLI/GUI/browser/OCR/extraction/resume/Linux WSL | Yes / WSL | See below |
@@ -18,7 +18,7 @@
 python -m unittest discover -s tests -v
 ```
 
-Result: **69 tests, OK (0 failed, 0 skipped)** on Windows 10 Pro build 19045, CPython 3.14.7 (~50 s), after the final 0.2.0 changes.
+Result: **74 tests, OK (0 failed, 0 skipped)** on Windows 10 Pro build 19045, CPython 3.14.7 (~55 s), after the final 0.3.0 changes.
 
 ### Offline suite — Linux (WSL Kali)
 
@@ -26,18 +26,19 @@ Result: **69 tests, OK (0 failed, 0 skipped)** on Windows 10 Pro build 19045, CP
 wsl -d kali-linux --cd "/mnt/c/Users/solcoteh/Documents/Default Project/Del/GPT-Full-Exporter" -- env PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Result: **69 tests, OK (skipped=3)** on WSL Kali Linux, Python 3.14.7 (~30 s). Skips (environment-specific optional tools, not failures):
+Result: **74 tests, OK (skipped=4)** on WSL Kali Linux, Python 3.14.7 (~30 s). Skips (environment-specific optional tools, not failures):
 - RAR extraction: no `UnRAR`/WinRAR installed in WSL.
 - Whisper transcription test: Windows-only TTS fixture + cached model not present in WSL.
 - CustomTkinter GUI smoke: `customtkinter` not installed in WSL (controller tests still run).
+- PDF-page OCR test: PyMuPDF/Pillow not installed in WSL.
 
-`py7zr` was installed in WSL during verification and both 7z tests (valid extraction + compression-bomb block) and the Tesseract OCR test passed on Linux.
+`py7zr` was installed in WSL during verification; 7z tests (valid + bomb block), TAR/GZ/BZ2/XZ + nested-archive tests and the image Tesseract OCR test passed on Linux. RAR/transcription/PDF-OCR/GUI smoke are the 4 environment skips.
 
 ## Fixture design
 
 `tests/helpers.py` starts a real threaded local HTTP server on `127.0.0.1` (one request per connection) and installs a synthetic Share (`11111111-2222-3333-4444-555555555555`) with deterministic bytes. No real conversation, file id, cookie, token or private URL is present. Covers:
 
-- Graph: root placeholder, user/assistant turns, thoughts, reasoning_recap, hidden message, thinking preamble, tool execution output image, unknown content type (`mystery_card`), context metadata, off-path branch (`alt1`), Persian/English text, Markdown code/table.
+- Graph: root placeholder, user/assistant turns, thoughts, reasoning_recap, hidden message, thinking preamble, tool execution output image, unknown content type (`mystery_card`), context metadata, off-path branch (`alt1`), English text, Markdown code/table.
 - Uploaded files: PDF, WebP image, two different files with the same name `doc.pdf`, blocked file (`safety_check_failed`), missing file (HTTP 404), Windows-reserved `CON.txt`, weird characters `weird:name?.txt`.
 - Generated files: real DOCX (ZIP + `word/document.xml`), execution-output image, sandbox link mapped to generated DOCX by unique name.
 - Unmatched sandbox references: `missing.zip`, `other.bin` (`reference_only`).
@@ -48,7 +49,7 @@ Result: **69 tests, OK (skipped=3)** on WSL Kali Linux, Python 3.14.7 (~30 s). S
 
 Test config injects `api_base` and `allow_private_network=True`; CLI never exposes these test-only hooks.
 
-## What the offline tests cover (0.2.0 total 68)
+## What the offline tests cover (0.3.0 total 74)
 
 - URL parsing/canonicalization/rejections; redaction; SSRF blocks (localhost/loopback/private/link-local/metadata/IPv6); HTTP rejection.
 - Malformed graph: null node, missing parent, cycle, branches; cycle-safe preservation.
@@ -64,10 +65,11 @@ Test config injects `api_base` and `allow_private_network=True`; CLI never expos
 - HTML embedded-state fallback; large embedded page kept; large app-shell omitted; bounded page redirect loop.
 - Batch comments/duplicate/invalid/two Shares; unique dirs; verification.
 - Tamper detection: asset bytes, broken local Markdown link, raw snapshot size/hash, checksums.
-- Extraction: DOCX text, zip-slip blocked, ZIP compression bomb blocked, 7z valid + 7z compression bomb blocked, RAR valid extraction (when UnRAR/WinRAR available), OCR PNG text (when Tesseract available), audio skipped unless `--transcribe-media`, speech WAV transcribed by cached Whisper (Windows optional test).
-- CLI: help/version, parse errors exit 3, invalid URL JSON exit 3, interactive requires TTY, verify folder/ZIP/exit codes, Persian verify message, tampered folder exit 2, missing target exit 2.
+- Extraction: DOCX text, zip-slip blocked, ZIP compression bomb blocked, 7z valid + 7z compression bomb blocked, RAR valid extraction (when UnRAR/WinRAR available), TAR.GZ + nested ZIP, TAR.XZ, single GZ/BZ2/XZ, TAR traversal/symlink/compression-bomb blocked, nested 7z-in-ZIP, OCR PNG text, **PDF scanned page OCR**, audio skipped unless `--transcribe-media`, speech WAV transcribed by cached Whisper (Windows optional test).
+- CLI: help/version, parse errors exit 3, invalid URL JSON exit 3, interactive requires TTY, verify folder/ZIP/exit codes, English-only `--locale` rejection exit 3, tampered folder exit 2, missing target exit 2.
 - Forced browser fallback wiring (`force_browser_fallback=True`) skips API/HTML and uses adapter result; mock test verifies attempts + method + non-exact raw.
-- GUI controller: locale/text parity, selection all/subset/none, filters/categories, view spec parsing, SOCKS5 IP+port validation, extraction flags; CustomTkinter smoke creates the modern app, updates tree values, toggles selection, switches locale.
+- GUI controller: English-only catalog, selection all/subset/none, filters/categories, view spec parsing, SOCKS5 IP+port validation, extraction flags; CustomTkinter smoke creates the modern app, updates tree values, toggles selection, confirms no locale switcher.
+- DOM fallback builder: valid `dom-root` ? `dom-node-0000` chain and roles (regression for the fixed child-id bug).
 
 ## What is NOT covered by offline tests
 
@@ -100,7 +102,7 @@ Summary of the final 0.1.0 audit (still valid under 0.2.0 default behavior):
 |---|---|---|---|
 | Raw bytes differed across requests | Share API placeholder root id/volatile fields | Archive exact bytes; compare raw file hash vs manifest + semantic nodes | Integration raw hash tests; audit semantic comparison |
 | Root placeholder counted as extra message | Placeholder had `{}` content | `normalize` uses `None`; audit ignores placeholder message-less roots | Integration normalized root assertion; live audit |
-| Persian thought bodies missing from full Markdown | `graph.message_text` dropped body when different from summary | Include both summary and body | Live audit; integration thoughts |
+| Thought bodies missing from full Markdown | `graph.message_text` dropped body when different from summary | Include both summary and body | Live audit; integration thoughts |
 | URL-encoded local HTML links looked broken in audit | Audit didn't unquote `%20` | Audit unquotes like verifier | Live audit; verifier link check |
 | Sandbox-link message missing in audit text | Annotation regex stopped at underscore in `reference_only` | Non-greedy match to `)_` | Live audit |
 | ZIP mismatch after resumed old export | Audit picked wrong sibling ZIP after resume | Fresh final re-export; audit picks newest sibling; safe ZIP naming | Live audit; verify tests |
@@ -128,11 +130,23 @@ Summary of the final 0.1.0 audit (still valid under 0.2.0 default behavior):
 | Pause/Resume | Integration `test_pause_event_holds_export_until_resumed` + GUI live | Pass |
 | Version | 0.2.0 in `version.py`/`pyproject.toml`; 0.1.0 archive evidence kept private | Schema IDs still v1 (additive fields only) |
 
+### 0.3.0 live/feature verification
+
+| Feature | Evidence | Result |
+|---|---|---|
+| DOM fallback live | `scan --dom-fallback-only --proxy 127.0.0.1:10808 --json` on the test Share | Pass: `method=dom_fallback`, 43 nodes (root + 42 turns), 0 assets, 53,316 raw bytes, warning `dom_fallback_used`; `.private/extra2/dom-fallback-scan.json` |
+| Scanned PDF OCR | Synthetic image-only PDF "PDF OCR 456" via PyMuPDF render + local Tesseract | Pass: `ocr.txt` contains "PDF OCR 456", `ocrPages=1`; included in offline suite |
+| TAR/GZ/BZ2/XZ + nested archives | Unit fixtures in `tests/test_extras.py` | Pass on Windows and WSL (stdlib TAR/GZ/BZ2/XZ; nested ZIP-in-TAR.GZ and 7z-in-ZIP extracted) |
+| English-only cleanup | Repo-wide scan for Persian UI strings/characters; tests | Pass: no Persian/RTL UI/docs/example; `--locale` rejected (exit 3); source data untouched |
+| Windows standalone build | `packaging\windows\build_windows.ps1 -Version 0.3.0` + Inno Setup 6.7.3 | Built `gpt-full-exporter.exe` (76.7 MB), `gpt-full-exporter-gui.exe` (76.7 MB), `GPT-Full-Exporter-portable.zip` (152.5 MB), `GPT-Full-Exporter-Setup-0.3.0.exe` (153.7 MB) under `.private\dist`; CLI exe `--version` = 0.3.0 and `verify examples\synthetic-export` exit 0; GUI exe launched and stayed running until terminated; installer silent install to a private test dir succeeded (exit 0), installed CLI `--version` = 0.3.0, uninstaller ran (exit 0; one leftover exe cleaned manually) |
+| Dependency audit | `pip-audit -r requirements.lock` | Before: 5 advisories (urllib3 2.7.0 ?3, certifi 2026.7.22 ?2). After upgrading to urllib3 2.8.0 / certifi 2026.10.18: **No known vulnerabilities found** |
+
 ### Test environment
 
 - OS: Windows 10 Pro build 19045 (PowerShell 5.1; CLI forces UTF-8 output) and WSL Kali Linux.
 - Python: CPython 3.14.7 both.
 - Primary packages: `requirements.lock` (requests 2.34.2, urllib3 2.7.0, certifi 2026.7.22, charset-normalizer 3.5.1, idna 3.19, PySocks 1.7.1, playwright 1.65.2, greenlet 3.5.6, pypdf 7.2.0, customtkinter 6.0.0, darkdetect 0.8.0, py7zr 1.1.4, faster-whisper 1.2.1).
-- Local tools used: Microsoft Edge (Playwright `msedge`), Tesseract 5.4.0 (eng+osd data), WinRAR/UnRAR 7.23 (fixture/extraction), cached Hugging Face faster-whisper-small model, imageio-ffmpeg.
+- Local tools used: Microsoft Edge (Playwright `msedge`), Tesseract 5.4.0 (eng+osd data), WinRAR/UnRAR 7.23 (fixture/extraction), cached Hugging Face faster-whisper-small model, imageio-ffmpeg, PyMuPDF 2.2, Inno Setup 6.7.3, PyInstaller 6.22.3.
+- Primary package pins updated for 0.3.0: urllib3 2.8.0, certifi 2026.10.18, pymupdf 2.2 (see `requirements.lock`).
 - Network for live tests: local SOCKS5h proxy `127.0.0.1:10808`; some `*.oaiusercontent.com` hosts reset direct connections in this environment.
 - Private artifacts: `.private/` (ignored): `final-exports`, `audit-final`, `final-report`, `batch-final`, `extra-tests`, `extra2`, `gui-run`.

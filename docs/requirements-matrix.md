@@ -1,64 +1,59 @@
-# Requirements matrix (Phase 1 + 0.2.0 extensions)
+# Requirements matrix (0.3.0 — Phase 1 + Phase 2 + completion pass)
 
-Status vocabulary: **Verified** (implemented and tested, including live where applicable), **Implemented not fully tested**, **Partial**, **Not implemented**, **Blocked**.
+Status vocabulary: **Verified**, **Implemented not fully tested**, **Partial**, **Not implemented**, **Blocked**.
 
 | Requirement | Status | Evidence / path / limitation |
 |---|---|---|
-| Core extraction engine + CLI | Verified | `src/gpt_full_exporter/`, `cli.py`; offline suite + live exports. |
-| Language/tech choice with ADR | Verified | `docs/adr/0001-language-and-dependencies.md`; Python 3.10+ with `requests`. |
-| Share URL validation/canonicalization/rejections | Verified | `url_policy.py`; `UrlPolicyTests`; live accepts only canonical public Shares. |
-| Structured public acquisition | Verified | `http_client.fetch_share_raw`, `share_provider.acquire_share`; all 5 Phase 1 live exports `structured_public_api`, exact raw bytes. |
-| HTML embedded-state fallback | Verified (synthetic) | `parse_html_share_state`; `test_html_embedded_state_fallback`, large embedded page test. |
-| Browser fallback | **Verified live (0.2.0)** | `--browser-fallback-only` with Edge + SOCKS5: `method=browser_state`, 115 nodes/11 assets, `.private/extra2/browser-fallback-scan.json`; forced path unit test. |
-| DOM fallback | Implemented not fully tested | Limited visible-text DOM mapping; warning `dom_fallback_used`, snapshot `exactServerBytes=false`. |
+| Core extraction engine + CLI | Verified | `src/gpt_full_exporter/`, `cli.py`; 74 offline tests + live runs. |
+| Language/tech choice with ADR | Verified | `docs/adr/0001-language-and-dependencies.md`; Python 3.10+, `requests`. |
+| English-only UI/docs/CLI (no Persian/RTL) | **Verified (0.3.0)** | Removed `README.fa.md`, archive `README.fa.md`, `--locale` options, GUI toggle, Persian catalog, RTL auto-detection; HTML always `lang="en" dir="ltr"`; tests assert `--locale` rejected and single English GUI catalog; repo scanned for Persian UI strings/characters. Source message text in any language remains lossless. |
+| Share URL validation/canonicalization/rejections | Verified | `url_policy.py`; `UrlPolicyTests`; live canonical public Shares. |
+| Structured public acquisition | Verified | `http_client.fetch_share_raw`, `share_provider.acquire_share`; live exact raw bytes. |
+| HTML embedded-state fallback | Verified (synthetic) | `test_html_embedded_state_fallback`, large embedded page test. |
+| Browser fallback (browser_state) | Verified live | `--browser-fallback-only` with Edge + SOCKS5: `method=browser_state`, 115 nodes/11 assets. |
+| DOM fallback | **Verified live (0.3.0)** | `--dom-fallback-only` with Edge + SOCKS5: `method=dom_fallback`, 43 nodes, 0 assets, warning `dom_fallback_used`; fixed `dom-node-0000` builder bug + unit test. Limited to visible text; no metadata/files. |
 | Offline/import adapter (arbitrary external JSON) | Not implemented | Resume works from an archive's own raw snapshot/state only. |
-| Conversation graph: all nodes, path, branches | Verified (branch via synthetic; live branches 0) | `graph.py`; branch and malformed graph tests; live nodes 173/115/621/115/101 matched. |
-| Visible messages vs structural/interim/tool/thought counts | Verified | `graph.py`; all 5 audit text checks passed (0 missing). |
-| Exact text/Unicode/Markdown/tables/code preservation | Verified | `rendering.py`, `markdown_safe.py`; audit text checks; live Persian/English; GUI handles Persian. |
-| Unknown content types preserved | Verified (synthetic; live unknown count 0) | `normalize.py`; `test_unknown_content_not_dropped_from_normalized`. |
-| Raw snapshot with bytes/SHA-256/provenance | Verified | `raw/share-response.json`, `sources-index.json`, `manifest.raw`; verifier raw checks + tamper test. |
-| Normalized JSON (versioned, traceable) | Verified | `conversation.json`; schemas in `schemas/`; schema doc. |
-| File discovery from attachments/references/parts/execution/sandbox | Verified | `discovery.py`; 49 live file identities + 2 reference-only. |
-| File downloads variety, duplicates, unknown ext, zero-byte | Verified where source permits | 19 live files verified (PDF/DOCX/HTML/MD/ZIP/WebP/MP4); 30 unavailable at source recorded; zero-byte/unknown ext synthetic test. |
-| Web media discovery/variants/download | Verified | 313 live web-media variants verified and byte-matched; synthetic tests. |
-| Inline `data:` extraction | Verified (synthetic) | fixture inline PNG hash/verification; not present in live supplied samples. |
-| Ordinary links recorded, not crawled | Verified | `links.json`; synthetic assertions; live links. |
-| Sandbox links handled as reference-only when no identity | Verified | 2 live reference-only recorded; synthetic tests. |
-| Status honesty: discovery/reference/resolved/bytes/verified | Verified | Status model + manifest/report; audit consistency. |
-| Source failures recorded (safety/internal/404/auth/429/5xx) | Verified | Error mapping; unit/integration; live safety/internal/404 cases. |
-| Streaming download, bounded memory | Verified | Streaming chunks; live files up to ~69 MB; no multi-GB stress test. |
-| Resume / Range / cancel / moved archive | Verified | Range 206, no-Range restart, cancel→resume, moved archive resume tests; live moved resume. |
-| Retry-After / backoff / bounded retries | Verified | 429/503 tests; code. |
-| Signed URL refresh path | Implemented, expiry not fault-injected live | `downloader` refreshes once on 401/403/404/410; tests cover status mapping. |
-| Size/hash validation, HTML error detection, content sniffing | Verified | Tests size mismatch, HTML page for image/document, hash checks. |
-| Disk-full preflight | Partial | Preflight exists; no real disk-full fault injection. |
-| Message/branch selection for output | **Verified (0.2.0)** | `ViewSpec`/`resolve_view`; `--include-node/--include-branch`, `--exclude-node/--exclude-branch`; render-only tests (include branch, exclude subtree, unknown warning, resume preserves view); raw/normalized/manifest stay complete. |
-| Optional extraction: ZIP/DOCX/PDF/text | Verified | Live extraction on sample (ZIP + 2 PDFs, images skipped without OCR); tests. |
-| 7z extraction (`py7zr`) | **Verified** | Unit tests valid + compression-bomb blocked; Windows and WSL Linux (after pip install py7zr). |
-| RAR extraction (`UnRAR`) | **Verified on Windows** | Unit test creates RAR with local WinRAR and extracts with UnRAR; skipped on WSL (no unrar installed). |
-| Local OCR (`--ocr`, Tesseract) | **Verified live + synthetic** | 4/4 uploaded WebP OCR outputs in live extraction; synthetic PNG OCR test passes Windows + WSL (Tesseract installed). Persian OCR needs `fas` traineddata + `GFE_TESSERACT_LANG`. |
-| Audio/video transcription (`--transcribe-media`) | **Verified live + test** | Local TTS WAV transcribed by cached faster-whisper small on Windows (2 segments, en); optional test; WSL test skipped if engine/model not installed. |
-| Optional extraction excludes OCR/PDF-page OCR/TAR etc. | Documented | Unsupported types reported `skipped`; no silent drop. |
-| Path/filename safety, collisions, no overwrite | Verified | Sanitizer/allocator tests; Windows/Persian paths. |
-| Batch multi-link isolation | Verified | Test + live batch 5 links (same counts, unique dirs, all verify ok). |
+| Graph: nodes, path, branches, malformed graph | Verified (branch via synthetic; live branches 0) | `graph.py`; branch/cycle/missing-parent tests; live nodes 173/115/621/115/101 matched. |
+| Message/thought/tool/hidden/unknown preservation | Verified | `graph.py`/`normalize.py`; audit text checks; unknown-type fixture; thought bodies fixed. |
+| Raw snapshot bytes/SHA-256/provenance | Verified | `raw/share-response.json`, `sources-index.json`, `manifest.raw`; verifier raw checks + tamper test. |
+| Normalized JSON + schemas | Verified | `conversation.json`, `schemas/*.schema.json`, `docs/formats/schemas.md`; 0.3.0 additive fields. |
+| File discovery + download (where source permits) | Verified | 49 live file identities, 19 verified, 30 unavailable-at-source documented; synthetic duplicates/zero-byte/unknown-ext tests. |
+| Web media discovery/variants/download | Verified | 313 live variants verified + byte-matched. |
+| Inline data URL extraction | Verified (synthetic) | Fixture inline PNG. |
+| Links registry (not crawled) | Verified | `links.json`; synthetic tests. |
+| Sandbox reference-only handling | Verified | 2 live reference-only; synthetic tests. |
+| Source error mapping (safety/internal/404/auth/429/5xx) | Verified | Error tests + live unavailable cases. |
+| Streaming, bounded memory, Range resume, cancel, pause | Verified | Range/no-Range/cancel/pause tests; live files up to ~69 MB; **fixed concurrency path bug** in `PathAllocator.abs_path` with 8-thread regression test. |
+| Retry/backoff/Retry-After | Verified | 429/503 tests. |
+| Render-only message/branch selection | Verified | `ViewSpec`/`resolve_view`; include branch/exclude subtree/unknown warning/resume tests; raw/normalized/manifest remain complete. |
+| ZIP/DOCX/PDF/text extraction | Verified | Live ZIP + 2 PDFs; tests; zip-slip/bomb blocked. |
+| 7z extraction (`py7zr`) | Verified | Valid + bomb tests on Windows & WSL Linux. |
+| RAR extraction (`UnRAR`) | Verified on Windows; skipped on WSL (tool absent) | WinRAR fixture extraction test; encrypted/unsafe blocked. |
+| TAR/TAR.GZ/TGZ/TAR.BZ2/TBZ2/TAR.XZ/TXZ + GZ/BZ2/XZ | **Verified (0.3.0)** | `test_tar_gz_zip_nested_and_single_compressed_formats`; traversal/symlink/compression-bomb blocked tests; stdlib implementation. |
+| Nested archive recursion (ZIP/7z/RAR/TAR/GZ/BZ2/XZ) | **Verified (0.3.0)** | Bounded recursive `_extract_nested_in_tree`; tests: ZIP-in-TAR.GZ and 7z-in-ZIP extracted to `<name>.extracted/`; shared budgets/depth. |
+| Local OCR images (`--ocr`, Tesseract) | Verified live + synthetic | 4/4 live WebP OCR outputs; synthetic PNG tests Windows + WSL. |
+| OCR of scanned PDF pages | **Verified (0.3.0)** | PyMuPDF page render + Tesseract `ocr.txt`; `test_pdf_scanned_page_ocr_when_available` reads "PDF OCR 456"; `ocrPages`/`ocrChars`/`ocrTruncated`; `GFE_PDF_OCR_MAX_PAGES` cap. Skipped on WSL when PyMuPDF absent. |
+| Audio/video transcription (`--transcribe-media`) | Verified live + test | Cached faster-whisper `small` on TTS WAV (2 segments, en); optional Windows test; local ffmpeg decode with pure-WAV fallback. |
+| Unsupported extraction types | Documented | Reported `skipped`; no silent drop. |
+| Path/filename safety, collisions, no overwrite | Verified | Sanitizer/allocator tests (Unicode, Windows reserved, long, traversal, collisions). |
+| Batch multi-link isolation | Verified | Test + live 5-link batch with unique dirs and verification. |
 | Asset selection by type/category/id/name | Verified | Tests + live images-only selection (4 verified, 7 excluded, complete, exit 0). |
-| Interactive CLI | Implemented not fully tested | Non-TTY guard tested; TTY interactive flow not automated; view selection via flags. |
-| Modern desktop GUI (Phase 2) | **Verified live (0.2.0)** | CustomTkinter dashboard `gui.py`; GUI tests (controller + smoke); live automation scanned and exported a Share through the UI (7 verified/4 unavailable), screenshot `.private/gui-run/gui-screenshot.png`; `docs/gui.md`. No installer/auto-update/RTL mirroring. |
-| Pause / Resume / Cancel | **Verified** | `pause_event` cooperative hold test; GUI live scan/export; cancel→resume test. |
-| Proxy | **SOCKS5 only — Verified live**; HTTP/HTTPS Not implemented (deferred) | CLI `IP:PORT`/`socks5://`/`socks5h://` live used in exports/OCR/GUI/browser fallback; GUI IP/port fields; tests reject HTTP/HTTPS; proxy credentials redacted; `docs/security-privacy.md`. |
-| Formats JSON/MD/HTML/TXT/ZIP/PDF | Verified | 5 Phase 1 live archives all formats `ok`; PDF pages/text via pypdf; HTML safety/local links; ZIP audit. |
-| Offline HTML safety | Verified | `markdown_safe.py`/`rendering.py`; tests; verifier + audit. |
-| Independent offline `verify` | Verified | Folder/ZIP verification + tamper tests including raw snapshot; live 5/5 folder+ZIP exit 0. |
-| Report completeness/counts/coverage/limitations | Verified | `report.json`/`report.md`; audit consistency; coverage test. |
-| English + Persian docs/CLI/GUI/i18n | Verified | Bilingual READMEs, `i18n.py`, `--locale fa`, GUI toggle, `GUI_TEXT` key-parity test, live Persian content; deeper log lines English. |
-| Security: SSRF/redirect/TLS, cookie isolation, redaction, untrusted input, archive safety | Verified with documented residual DNS-rebinding risk | `url_policy.py`, tests, cookie test, 7z/ZIP bomb tests; `docs/security-privacy.md`. |
-| Local-first / no telemetry / no cloud conversion | Verified by inspection | No telemetry; OCR/transcription/7z/RAR local; network only provider/media. |
-| Structured events with versioned schema | Verified | `events.py`; progress/scan/export/GUI uses callbacks; schema docs. |
-| Core API without CLI | Verified | `pipeline.scan_share/export_share/resume_export/batch_export`, `verify_archive`; `examples/offline_synthetic_demo.py`; new `view`, `pause_event`. |
-| Per-link independent live differential audit (Phase 1) | Verified (5/5 pass, 0 mismatches) | `tools/live_audit.py`; `.private/audit-final/summary.md`, `.private/final-report/comparison.md`; code 0.1.0 acceptance record. |
-| Linux test | **Verified via WSL Kali (0.2.0)** | 69 tests: OK with 3 environment skips (no RAR tools, no cached Whisper/Windows SAPI, no customtkinter); 7z + OCR tests passed on Linux after installing optional py7zr/Tesseract. |
-| macOS | Not tested (low priority per current instruction) | Portable Python code; not verified. |
+| Interactive CLI | Implemented not fully tested | Non-TTY guard tested; TTY flow not automated. |
+| Modern desktop GUI (Phase 2) | Verified live | CustomTkinter dark dashboard, English-only; controller + smoke tests; live UI scan/export (7 verified/4 unavailable); screenshot `.private/gui-run/gui-screenshot.png`. |
+| Pause / Resume / Cancel | Verified | `pause_event` hold test; cancel→resume; GUI live. |
+| Proxy | **SOCKS5 only — Verified live**; HTTP/HTTPS deferred/rejected | CLI `IP:PORT`/`socks5://`/`socks5h://`, GUI IP/port fields; tests reject HTTP/HTTPS; credentials redacted. |
+| Formats JSON/MD/HTML/TXT/ZIP/PDF | Verified | Live 5/5 formats ok; PDF read via pypdf; HTML safety/local links; ZIP audit. |
+| Independent offline `verify` | Verified | Folder/ZIP + tamper tests (raw/asset/link), live verify. |
+| Report/counts/coverage | Verified | Report JSON/MD; audit consistency; coverage tests. |
+| Security: SSRF/redirect/TLS, cookie isolation, redaction, untrusted input, archive safety | Verified (residual DNS-rebinding documented) | Unit/integration tests; cookie/header test; archive bomb/slip tests; `docs/security-privacy.md`. |
+| Local-first / no telemetry / local OCR/transcription | Verified | No telemetry; Tesseract/faster-whisper/PyMuPDF local; no cloud calls. |
+| Structured events / Core API | Verified | `EventEmitter`; `scan_share/export_share/resume_export/batch_export`, `view`, `pause_event`; examples run. |
+| Per-link independent live audit (Phase 1) | Verified 5/5 pass | `.private/audit-final/summary.md`, `.private/final-report/comparison.md`; 0 mismatches. |
+| Linux test | Verified via WSL Kali | Offline suite passes on WSL (some optional WSL-only skips; 7z/TAR/OCR passed). macOS not tested (low priority). |
+| Windows standalone build / portable ZIP | **Verified (0.3.0)** | `packaging/windows/build_windows.ps1` built `gpt-full-exporter.exe`, `gpt-full-exporter-gui.exe`, portable ZIP under `.private/dist`; CLI exe verified `verify examples/synthetic-export`; GUI exe launched/terminated successfully. |
+| Windows installer (Inno Setup) | **Built (0.3.0)** | Inno Setup installed locally; `installer.iss` compiled to `GPT-Full-Exporter-Setup-0.3.0.exe`; silent install/uninstall not automated. |
+| Dependency security audit | **Verified (0.3.0)** | `pip-audit -r requirements.lock`: initial 5 advisories in urllib3 2.7.0/certifi 2026.7.22 → upgraded to 2.8.0 / 2026.10.18 → `No known vulnerabilities found`. |
+| Dependency lock/inventory/license notices | Verified | `requirements.lock` updated (urllib3, certifi, pymupdf, etc.), `docs/dependency-inventory.md`, `THIRD_PARTY_NOTICES.md` (PyMuPDF AGPL/commercial flagged). |
+| Sample synthetic archive | Verified | Regenerated English-only with 0.3.0; `verify_archive` ok. |
 | Phase 3 Chrome/Firefox extensions | Not implemented (contract only) | `docs/phased-roadmap.md`. |
-| Dependency lock/inventory/license notices | Verified | `requirements.lock`, `docs/dependency-inventory.md`, `THIRD_PARTY_NOTICES.md`, `pyproject.toml`. |
-| Sample synthetic archive | Verified | `examples/synthetic-export/` (regenerated with 0.2.0); `verify_archive` ok. |
-| License | Free to use | `pyproject.toml`, READMEs, notices updated; no paid tier. |
+| License | Free to use | `pyproject.toml`, README, notices. |

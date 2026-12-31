@@ -18,14 +18,12 @@ SAMPLE_INVENTORY = {
 
 
 class GuiControllerTests(unittest.TestCase):
-    def test_locale_and_translation_keys(self):
-        c = GuiController("en")
+    def test_english_only_catalog(self):
+        c = GuiController()
+        self.assertEqual(len(GUI_TEXT), 1)
+        self.assertIn("en", GUI_TEXT)
         self.assertIn("Export", c.t("export"))
-        c.set_locale("fa")
-        self.assertIn("خروجی", c.t("export"))
-        self.assertEqual(set(GUI_TEXT["en"]), set(GUI_TEXT["fa"]))
-        c.set_locale("xx")
-        self.assertEqual(c.locale, "fa")  # unknown locale ignored
+        self.assertFalse(hasattr(c, "set_locale"))
 
     def test_scan_inventory_selection_logic(self):
         c = GuiController()
@@ -58,7 +56,7 @@ class GuiControllerTests(unittest.TestCase):
         self.assertEqual(v, ViewSpec(include_nodes=("u1", "alt1"), exclude_nodes=("a2",)))
 
     def test_build_config_socks5_only_and_extract_flags(self):
-        c = GuiController("fa")
+        c = GuiController()
         cfg = c.build_config(output_root="out", proxy_host="127.0.0.1", proxy_port="10808", ocr=True, formats=["json", "md"])
         self.assertEqual(cfg.proxy, "socks5h://127.0.0.1:10808")
         self.assertTrue(cfg.extract_contents)
@@ -85,7 +83,7 @@ class GuiControllerTests(unittest.TestCase):
         try:
             root.withdraw()
             from gpt_full_exporter.gui import ExporterApp
-            c = GuiController("en")
+            c = GuiController()
             app = ExporterApp(root, c, initial_output="exports")
             c.add_scan(SAMPLE_INVENTORY["source"]["shareUrl"], SAMPLE_INVENTORY)
             app._update_share_combo()
@@ -100,11 +98,9 @@ class GuiControllerTests(unittest.TestCase):
             self.assertEqual(vals[0], "☐")
             vals1 = app.tree.item("asset-0001", "values")
             self.assertEqual(vals1[0], "☑")
-            # Locale switch updates visible button label
-            app.locale_var.set("fa")
-            app._change_locale()
-            root.update_idletasks()
-            self.assertIn("خروجی", app.export_btn.cget("text"))
+            # English-only UI: no locale switcher widget.
+            self.assertFalse(hasattr(app, "locale_seg"))
+            self.assertIn("Export", app.export_btn.cget("text"))
             root.destroy()
         finally:
             try:

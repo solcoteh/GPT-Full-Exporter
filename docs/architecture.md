@@ -19,7 +19,7 @@ No module in the domain/selection/verification layer imports a GUI toolkit, CLI,
 | `version.py` | Tool version and schema identifiers. | No |
 | `models.py` | `Asset`, `GraphInfo`, status constants, timestamp helpers. | No |
 | `errors.py` | Machine-readable error codes and exception hierarchy; exit codes. | No |
-| `i18n.py` | English/Persian message catalog (`t(key, locale, ...)`), future locale extensibility. | No |
+| `i18n.py` | English-only message catalog (`t(key, ...)`); no RTL/Persian localization in this release. | No |
 | `config.py` | `ExportConfig`, format/proxy validation, credential-redacted `public_dict()`. | No (reads optional default proxy in helper only) |
 | `events.py` | Versioned, thread-safe `EventEmitter` contract. | No |
 | `url_policy.py` | Share URL parsing/canonicalization, redaction, outbound URL/SSRF policy. | DNS resolution for validation |
@@ -36,8 +36,8 @@ No module in the domain/selection/verification layer imports a GUI toolkit, CLI,
 | `archive.py` | Checksums, deterministic archive file iteration, streaming ZIP creation (ZIP64-aware), safe ZIP extraction and verification. | Filesystem |
 | `rendering.py` + `markdown_safe.py` | `conversation.visible.md`, `conversation.md`, `conversation.html`, `conversation.txt`; safe Markdown-to-HTML subset, offline CSS. | Filesystem |
 | `pdf.py` | Optional local Playwright PDF rendering with network blocked and engine fallback. | Browser (optional) |
-| `content_extract.py` | Opt-in safe extraction: ZIP, 7z (`py7zr`), RAR (`UnRAR`), PDF (`pypdf`), DOCX, text, local OCR (`Tesseract`), local audio/video transcription (`faster-whisper` + local ffmpeg decode) under `extracted/`. | Filesystem, optional `pypdf`/`py7zr`/`faster-whisper`, optional local executables |
-| `gui.py` | Phase 2 modern CustomTkinter dashboard + `GuiController` (headless-testable). Thin layer over Core API: scan, selection, events, pause/cancel/resume, verify. | Tk/CustomTkinter (optional) |
+| `content_extract.py` | Opt-in safe extraction: ZIP, 7z (`py7zr`), RAR (`UnRAR`), TAR/TAR.GZ/TGZ/TAR.BZ2/TBZ2/TAR.XZ/TXZ, single GZ/BZ2/XZ (stdlib), PDF text (`pypdf`), DOCX, text, local OCR for images and rendered PDF pages (`Tesseract` + optional `pymupdf`), local audio/video transcription (`faster-whisper` + local ffmpeg decode), bounded recursive nested archives. | Filesystem, optional `pypdf`/`pymupdf`/`py7zr`/`faster-whisper`, optional local executables |
+| `gui.py` | Phase 2 modern CustomTkinter dark dashboard + `GuiController` (headless-testable), English-only/LTR. Thin layer over Core API: scan, selection, events, pause/cancel/resume, verify. | Tk/CustomTkinter (optional) |
 | `verification.py` | Independent folder/ZIP verification: checksums, manifest/report/raw/asset consistency, local links, HTML safety, ZIP. | Filesystem only |
 | `reporting.py` | Coverage math, result status, machine `report.json` and human `report.md`, archive READMEs. | No (pure given facts) |
 | `pipeline.py` | Orchestration: `scan_share`, `export_share`, `_finalize_export`, resume, batch; state persistence; archive finalisation. | Filesystem + injected transport |
@@ -71,7 +71,7 @@ Validate URL
 Actual entry points in `pipeline.py`:
 
 - `scan_share(share_url, config, emitter=None, cancel_event=None) -> ScanOutcome` — acquisition + graph + discovery + normalized + links. Does not resolve or download assets. Returns an open `HttpClient` in `outcome.http`; callers must close it (`scan` CLI does so in `finally`).
-- `scan_to_json(outcome, locale="en") -> dict` — inventory document for scanning/automation.
+- `scan_to_json(outcome) -> dict` ? inventory document for scanning/automation.
 - `export_share(share_url, config, selection=None, interactive=False, emitter=None, cancel_event=None, emit=True, view=None, pause_event=None) -> dict` — full export. `view=ViewSpec(...)` filters rendered views only (raw/normalized/manifest stay complete). `pause_event` (set = paused) is used by the GUI for cooperative pause; `cancel_event` cancels safely. Raises `ExporterError` subclasses before an export directory exists (e.g. invalid URL, unreachable Share); returns a result dict after finalisation.
 - `resume_export(state_or_dir, config_overrides=None, emitter=None, pause_event=None) -> dict` — restores verified files only if their on-disk SHA-256 matches state, re-parses the stored raw snapshot when its hash matches (otherwise re-acquires), restores the view selection, retries failed/partial/incomplete items, and optionally retries retryable `unavailable` items with `--retry-failed`. The state file's own `.state/state.json` location is authoritative if the archive was moved.
 - `batch_export(input_path, config, selection=None, ..., view=None) -> dict` — independent per-URL exports with per-item error isolation and summary.
@@ -103,7 +103,7 @@ Allowed event types are fixed in `events.EVENT_TYPES`: `scan_started`, `source_a
 | Structured public data adapter | `HttpClient.fetch_share_raw` + `share_provider` | Verified live on 5 public Shares in this round | Audit reference and exporter both use the public `/backend-api/share/<id>` endpoint; raw bytes/hashes archived. |
 | HTML/public state parser | `parse_html_share_state`; `<script type="application/json">` and safe `JSONDecoder.raw_decode` scan | Verified on synthetic fixtures | Integration test forces API 404 and embedded state in HTML; large embedded page kept. |
 | Browser adapter | `browser_adapter.fetch_with_browser` (isolated Playwright context, guest cookies, same-origin public JSON; minimal DOM fallback) | **Verified live (0.2.0)** on a public Share through SOCKS5 + Edge (`method=browser_state`, 115 nodes/11 assets); `--browser-fallback-only` diagnostic mode | Live browser scan; forced-wiring unit test; browser closes its own context |
-| DOM fallback | `_dom_to_minimal_conversation` | Implemented, limited, not live-verified | Marked with `dom_fallback_used` warning and `exactServerBytes=false`; no full coverage claimed. |
+| DOM fallback | `_dom_to_minimal_conversation` + scrolling `<li data-message-role>` extraction | **Verified live (0.3.0)** via `--dom-fallback-only`: `method=dom_fallback`, 43 nodes (42 turns, image-only turns empty), 0 assets, `exactServerBytes=false`, warning `dom_fallback_used` | Live DOM scan; DOM builder unit test; limited to visible DOM text (no structured attachments/web media). |
 | Asset resolve adapter (Share files) | `HttpClient.resolve_share_file` → `backend-anon/share/<sid>/file/<fid>` → short-lived signed URL | Verified live | 49 file identities with source ids across 5 Shares (plus 2 sandbox reference-only links); resolved bytes/hashes match independent audit where source allowed; source-blocked cases recorded. |
 | External/web media adapter | clean cookie-less `HttpClient.open_external_stream` with SSRF/redirect checks | Verified live | 313 web-media variants (full/thumbnail/search thumbnails) downloaded and matched by independent audit; cookie-leak regression test. |
 | Offline/import adapter | Not implemented in Phase 1 | Planned | Resume works from an export's own raw snapshot/state; there is no separate import-from-arbitrary-JSON CLI. |
@@ -159,10 +159,12 @@ Phase 0.2 supports only SOCKS5 proxies (`IP:PORT`, `socks5://`, `socks5h://`); `
 
 `extract_contents` runs only after download/verification and only with `--extract-contents` (or `--ocr`/`--transcribe-media`, which imply it). It writes all derivatives under `extracted/<assetId>/` and never modifies originals:
 
-- ZIP: bounded streaming validation/extraction (zip-slip, symlink, encryption, file count/bytes/depth, compression ratio) with nested ZIP recursion bounded by remaining depth; DOCX text via `word/document.xml`.
+- ZIP: bounded streaming validation/extraction (zip-slip, symlink, encryption, file count/bytes/depth, compression ratio); DOCX text via `word/document.xml`.
+- TAR/TAR.GZ/TGZ/TAR.BZ2/TBZ2/TAR.XZ/TXZ: Python `tarfile` preflight (regular files/dirs only; rejects symlink/hardlink/device/fifo, duplicate/traversal names, over-budget size, suspicious compression ratio) + streaming extraction. Single-file GZ/BZ2/XZ decompressed with size/ratio limits.
+- Nested archives: after each outer extraction (ZIP/7z/RAR/TAR), `.zip/.7z/.rar/.tar*/.gz/.bz2/.xz` children are recursively extracted into sibling `<name>.extracted/` directories up to `max_extract_depth` (default 3), sharing the remaining file/byte budget; nested failures never invalidate the outer archive.
 - 7z: `py7zr` listing preflight (same safety checks), extract to staging, sanitize-copy to final temp dir, atomic replace; optional skip when `py7zr` absent.
 - RAR: local `UnRAR` (`lt -p-` parse + safe extract to staging, no password guessing), same dest sanitization/budget; optional external engine.
-- PDF: `pypdf` text per page.
+- PDF: `pypdf` text per page (`text.txt`). With `--ocr`, PyMuPDF renders pages (default max 200, `GFE_PDF_OCR_MAX_PAGES`) and local Tesseract writes `ocr.txt`; item reports `ocrPages`, `ocrChars`, `ocrTruncated`.
 - Text: UTF-8 decode up to 20 MB.
 - Images: `--ocr` invokes local Tesseract to `ocr.txt` (language from `GFE_TESSERACT_LANG`); no cloud OCR.
 - Audio/video: `--transcribe-media` decodes to 16 kHz mono float32 via local ffmpeg (or pure `wave` fallback), transcribes with locally cached `faster-whisper` (`--whisper-model`), writes `transcript.txt` + `transcript.json`. No model download unless `GFE_WHISPER_ALLOW_DOWNLOAD=1`. No conversation data leaves the machine.

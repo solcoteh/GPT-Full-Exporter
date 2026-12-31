@@ -1,20 +1,22 @@
-# Reproducible dependency pins for the environment used for the Phase 1/2 verification.
+﻿# Reproducible dependency pins for the environment used for the Phase 1/2 verification.
 # Direct runtime dependency: requests==2.34.2
-# Optional extras verified: PySocks, playwright (+ greenlet), pypdf, customtkinter (+ darkdetect),
+# Optional extras verified: PySocks, playwright (+ greenlet), pypdf, pymupdf, customtkinter (+ darkdetect),
 # py7zr, faster-whisper (transitive dependencies are resolved by pip within package metadata).
 # Tesseract OCR and UnRAR are optional external local executables (not pip packages, not bundled).
 # Install: python -m pip install -r requirements.lock
 # Then:   python -m pip install --no-deps -e .
 requests==2.34.2
-urllib3==2.7.0
-certifi==2026.7.22
+urllib3==2.8.0
+certifi==2026.10.18
 charset-normalizer==3.5.1
 idna==3.19
 PySocks==1.7.1
 playwright==1.65.2
 greenlet==3.5.6
 pypdf==7.2.0
+pymupdf==2.2
 customtkinter==6.0.0
 darkdetect==0.8.0
 py7zr==1.1.4
 faster-whisper==1.2.1
+

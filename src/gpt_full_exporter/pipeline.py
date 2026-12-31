@@ -57,7 +57,6 @@ from .pdf import generate_pdf
 from .rendering import Renderer, render_all
 from .reporting import (
     build_archive_readme_en,
-    build_archive_readme_fa,
     build_report,
     determine_result_status,
     render_report_md,
@@ -430,7 +429,7 @@ def _finalize_export(
         if vw not in warnings:
             warnings.append(vw)
     pdf_info: Optional[dict[str, Any]] = None
-    outputs: list[str] = ["conversation.json", "links.json", "manifest.json", "report.json", "report.md", "README.md", "README.fa.md"]
+    outputs: list[str] = ["conversation.json", "links.json", "manifest.json", "report.json", "report.md", "README.md"]
     outputs.extend(render_info.get("files", {}).get("md", []))
     outputs.extend(render_info.get("files", {}).get("txt", []))
     outputs.extend(render_info.get("files", {}).get("html", []))
@@ -541,7 +540,6 @@ def _finalize_export(
     )
     write_json(export_dir / "manifest.json", manifest)
     write_text(export_dir / "README.md", build_archive_readme_en(report, manifest, assets))
-    write_text(export_dir / "README.fa.md", build_archive_readme_fa(report, manifest, assets))
     log.write("INFO", f"Export finalized: status={report.get('resultStatus')} verified={report.get('counts', {}).get('assetsVerified')}/{report.get('counts', {}).get('assetsSelected')} archive={export_dir.name}")
     log.flush_to(export_dir / "logs" / "export.log")
     if emitter:

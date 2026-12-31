@@ -1,12 +1,12 @@
-# Export Report — آزمون مصنوعی Share
+# Export Report — Synthetic Share test
 
 - **Result status:** `partial`
 - **Reasons:** `selected_assets_unavailable_at_source`, `selected_assets_reference_only`, `reason:sandbox_path_without_file_id`, `reason:source_safety_check_failed`, `reason:file_not_found`
 - **Source:** https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
 - **Share ID:** `11111111-2222-3333-4444-555555555555`
 - **Acquisition method:** `structured_public_api`
-- **Raw snapshot:** 6942 bytes, sha256 `df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded`, exact server bytes: True
-- **Run:** `40d8fab97f524393` — started 2026-12-31T14:22:10.767Z — completed 2026-12-31T14:22:11.014Z
+- **Raw snapshot:** 6927 bytes, sha256 `0ad187433d39a4dce201c36f18ad42f4baca551978e41c02df85de12ec169f4a`, exact server bytes: True
+- **Run:** `6683e2c23ca843ee` — started 2026-12-31T15:35:08.976Z — completed 2026-12-31T15:35:09.168Z
 - **Archive:** `synthetic-export` — `examples/synthetic-export`
 
 ## What the status means
@@ -61,8 +61,8 @@
 | asset-0018 | other.bin | generated | unknown | reference_only | sandbox_path_without_file_id: Sandbox link found but no unique file identity is exposed in the share snapshot | False |
 
 ## Acquisition methods
-- `structured_public_api` → **success** (http 200, 6942 bytes, 4 ms)
-- `html_page_snapshot` → **success** (http 200, 47 bytes, 20 ms)
+- `structured_public_api` → **success** (http 200, 6927 bytes, 8 ms)
+- `html_page_snapshot` → **success** (http 200, 47 bytes, 3 ms)
 
 ## Next steps
 - Review the limitations table; for retryable failures run `gpt-full-exporter resume <export-dir>/.state/state.json --retry-failed` (or re-export).

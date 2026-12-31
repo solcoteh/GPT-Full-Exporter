@@ -4,7 +4,6 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Any, Iterable, Optional
 
-from .i18n import t
 from .models import Asset, STATUS_EXCLUDED, STATUS_FAILED, STATUS_PARTIAL, STATUS_REFERENCE_ONLY, STATUS_UNAVAILABLE, STATUS_VERIFIED, STATUS_DOWNLOADED, utc_now_iso
 from .version import EXPORT_VERSION, REPORT_SCHEMA, SCHEMA_VERSION
 
@@ -415,68 +414,6 @@ def build_archive_readme_en(report: dict[str, Any], manifest: dict[str, Any], as
         "## Privacy and non-affiliation",
         "",
         "GPT-Full-Exporter is a local-first tool and is not affiliated with, endorsed by, or sponsored by OpenAI. It only processes Share data that the public link exposes and that the user is authorized to archive. No data is uploaded to third-party services by this tool; no telemetry is included.",
-        "",
-    ]
-    return "\n".join(lines)
-
-
-def build_archive_readme_fa(report: dict[str, Any], manifest: dict[str, Any], assets: list[Asset]) -> str:
-    src = report.get("source", {})
-    lines = [
-        f"# {src.get('title') or 'خروجی Share ChatGPT'}",
-        "",
-        f"- **لینک منبع:** {src.get('shareUrl')}",
-        f"- **شناسه Share:** `{src.get('shareId')}`",
-        f"- **زمان خروجی:** {report.get('run', {}).get('completedAt') or utc_now_iso()}",
-        f"- **ابزار:** GPT-Full-Exporter {EXPORT_VERSION}",
-        f"- **وضعیت نتیجه:** `{report.get('resultStatus')}`" + (f" ({', '.join(report.get('resultReasons') or [])})" if report.get("resultReasons") else ""),
-        "",
-        "## داخل این آرشیو چیست؟",
-        "",
-        "| مسیر | توضیح |",
-        "|---|---|",
-        "| `conversation.visible.md` | نمای خوانای مکالمه قابل مشاهده (پیام‌های کاربر و دستیار) + لینک محلی فایل‌های تأییدشده |",
-        "| `conversation.md` | نمای کامل: مکالمه قابل مشاهده + thinking، tool call/output، پیام‌های hidden، شاخه‌ها، فهرست دارایی‌ها، رسانه وب و ارجاعات |",
-        "| `conversation.html` | نمایشگر آفلاین امن (بدون اسکریپت و بدون بارگذاری خودکار از اینترنت) |",
-        "| `conversation.txt` | متن ساده و خوانا |",
-        "| `conversation.pdf` | PDF محلی اختیاری (در صورت درخواست و موجود بودن موتور PDF) |",
-        "| `conversation.json` | داده ساختاری نرمال‌شده و lossless-oriented (نودها، پیام‌ها، خلاصه دارایی‌ها، شمارش‌ها، روش دریافت) |",
-        "| `manifest.json` | فهرست کامل همه دارایی‌ها/ارجاعات با وضعیت، مسیر، هش و منشأ |",
-        "| `links.json` | همه URLها/ارجاعات لینکی و نگاشت ارجاع فایل‌ها |",
-        "| `report.json` / `report.md` | گزارش ماشینی و خوانای کامل بودن، پوشش، محدودیت‌ها و خطاها |",
-        "| `verification.json` | نتیجه بررسی مستقل سلامت آرشیو |",
-        "| `checksums.sha256` | SHA-256 همه فایل‌های آرشیو (به‌جز خودش) |",
-        "| `raw/share-response.json` | بایت خام دقیق پاسخ API عمومی Share (در صورت دریافت)؛ خصوصی و محلی |",
-        "| `raw/page.html` | snapshot صفحه عمومی Share (اختیاری، برای عیب‌یابی؛ به‌عنوان محتوای مورد اعتماد رندر نمی‌شود) |",
-        "| `raw/sources-index.json` | روش‌های دریافت، زمان‌ها، نسخه parser و منشأ خام |",
-        "| `files/` | فایل‌های اصلی در `uploaded/`، `generated/`، `other/` (هر پسوندی؛ بدون تغییر) |",
-        "| `assets/` | رسانه وب کشف‌شده (`external-media/...`) و فایل‌های inline (`inline/`) |",
-        "| `extracted/` | استخراج مشتق اختیاری (فقط با `--extract-contents`)؛ اصل فایل‌ها در `files/` دست‌نخورده می‌ماند |",
-        "| `logs/export.log` | لاگ پاک‌سازی‌شده (بدون کوکی، توکن یا URL امضاشده) |",
-        "",
-        "## مشاهده آفلاین",
-        "",
-        "۱. ZIP را باز کن یا مستقیم پوشه را باز کن.",
-        "۲. برای مطالعه امن و آفلاین `conversation.html` را در مرورگر باز کن؛ CSS و فایل‌ها همه محلی هستند و هیچ درخواست شبکه‌ای خودکار انجام نمی‌شود.",
-        "۳. برای مطالعه در برنامه‌های Markdown، `conversation.visible.md` (نمای اصلی) یا `conversation.md` (همه‌چیز) را باز کن.",
-        "۴. برای بررسی مجدد سلامت: `gpt-full-exporter verify <پوشه-یا-zip>`",
-        "",
-        "## نکات مهم تفسیر نتیجه",
-        "",
-        "- `complete_within_discovered_scope` یعنی همه دارایی‌های انتخاب‌شده در دامنه قابل مشاهده Share عمومی دانلود و تأیید شده‌اند؛ ادعایی درباره محتوای خصوصی، حذف‌شده یا redactشده نیست.",
-        "- موارد `unavailable`، `failed` و `reference_only` با دلیل دقیق در فهرست می‌مانند و هیچ‌وقت مخفیانه حذف یا موفق حساب نمی‌شوند.",
-        "- `reference_only` یعنی ارجاعی مثل مسیر sandbox وجود دارد ولی Share عمومی شناسه فایل قابل دانلودی ارائه نکرده است.",
-        "- `excluded_by_user` یعنی طبق انتخاب کاربر حذف شده؛ وضعیت نتیجه فقط برای دامنه انتخاب‌شده معتبر است.",
-        "- فایل‌های HTML/JS/SVG/PDF/Office داده غیرقابل اعتمادند؛ دست‌نخورده ذخیره می‌شوند و هرگز اجرا یا inline رندر نمی‌شوند.",
-        "- URLهای امضاشده/موقت در گزارش‌ها و لاگ‌ها redact می‌شوند. پوشه `raw/` ممکن است داده واقعی Share را داشته باشد؛ آرشیو را خصوصی نگه دار.",
-        "- این ابزار وابسته رسمی به OpenAI نیست و فقط روی داده‌ای کار می‌کند که لینک عمومی Share در اختیار کاربر قرار می‌دهد.",
-        "",
-        "## خلاصه وضعیت",
-        "",
-        f"- دارایی‌های کشف‌شده: **{report.get('counts', {}).get('assetsTotal')}**؛ انتخاب‌شده: **{report.get('counts', {}).get('assetsSelected')}**؛ حذف‌شده توسط کاربر: **{report.get('counts', {}).get('assetsExcludedByUser')}**",
-        f"- تأییدشده: **{report.get('counts', {}).get('assetsVerified')}**؛ در دسترس نبودن: **{report.get('counts', {}).get('assetsUnavailable')}**؛ ناموفق: **{report.get('counts', {}).get('assetsFailed')}**؛ ناقص: **{report.get('counts', {}).get('assetsPartial')}**؛ reference_only: **{report.get('counts', {}).get('assetsReferenceOnly')}**",
-        "",
-        "جدول کامل هر دارایی و دلایل در `report.md` و `manifest.json` است.",
         "",
     ]
     return "\n".join(lines)

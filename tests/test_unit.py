@@ -93,7 +93,7 @@ class FilenameAndSelectionTests(unittest.TestCase):
         long = sanitize_filename("x" * 300 + ".txt", max_length=150)
         self.assertLessEqual(len(long), 150)
         self.assertTrue(long.endswith(".txt"))
-        self.assertEqual(sanitize_filename("سلام دنیا.txt"), "سلام دنیا.txt")
+        self.assertEqual(sanitize_filename("café_naïve_文件.txt"), "café_naïve_文件.txt")
 
     def test_allocator_collisions_and_case(self):
         with tempfile.TemporaryDirectory() as td:
@@ -308,6 +308,21 @@ class GraphAndDiscoveryTests(unittest.TestCase):
 
 
 class ForcedBrowserFallbackTests(unittest.TestCase):
+    def test_dom_fallback_builder_builds_valid_chain(self):
+        from gpt_full_exporter.browser_adapter import _dom_to_minimal_conversation
+        raw = _dom_to_minimal_conversation("sid", "Title", [
+            {"role": "user", "text": "Hello"},
+            {"role": "assistant", "text": "Hi there"},
+        ])
+        self.assertEqual(raw["conversation_id"], "sid")
+        self.assertEqual(raw["mapping"]["dom-root"]["children"], ["dom-node-0000"])
+        self.assertEqual(raw["mapping"]["dom-node-0000"]["parent"], "dom-root")
+        self.assertEqual(raw["mapping"]["dom-node-0001"]["parent"], "dom-node-0000")
+        self.assertEqual(raw["mapping"]["dom-node-0000"]["message"]["content"]["parts"], ["Hello"])
+        self.assertEqual(raw["mapping"]["dom-node-0001"]["message"]["author"]["role"], "assistant")
+        self.assertEqual(raw["current_node"], "dom-node-0001")
+        self.assertTrue(raw["_gfe_dom_fallback"])
+
     def test_forced_browser_fallback_uses_isolated_adapter_without_network(self):
         from unittest.mock import patch
         from gpt_full_exporter.config import ExportConfig
@@ -343,18 +358,17 @@ class ReportingStatusTests(unittest.TestCase):
         a3 = Asset(asset_id="asset-0003", identity="sandbox:x", status=STATUS_REFERENCE_ONLY, reason_code="sandbox_path_without_file_id")
         self.assertEqual(determine_result_status([a3], {"asset-0003"}, set())[0], "partial")
 
-    def test_i18n_locales_have_same_keys_and_persian_renders(self):
-        self.assertEqual(set(SUPPORTED_LOCALES), {"en", "fa"})
-        self.assertEqual(set(_MESSAGES["en"]), set(_MESSAGES["fa"]))
-        self.assertIn("تأیید", t("export.asset_verified", "fa", asset_id="a", name="n", bytes=1))
+    def test_english_only_message_catalog(self):
+        from gpt_full_exporter.i18n import _MESSAGES, SUPPORTED_LOCALES, t
+        self.assertEqual(tuple(SUPPORTED_LOCALES), ("en",))
+        self.assertEqual(set(_MESSAGES), set(_MESSAGES))
         self.assertIn("Verified", t("export.asset_verified", "en", asset_id="a", name="n", bytes=1))
-        self.assertEqual(t("export.asset_verified", "unknown-locale", asset_id="a", name="n", bytes=1), "Verified a: n (1 bytes)")
-        # Persian templates must stay valid format strings with the same placeholders as English.
+        # Any locale value falls back to English (English-only product; no RTL/Persian UI).
+        self.assertEqual(t("export.asset_verified", "fa", asset_id="a", name="n", bytes=1), "Verified a: n (1 bytes)")
         import string
-        for key, en in _MESSAGES["en"].items():
-            f_en = {f for _, f, _, _ in string.Formatter().parse(en) if f}
-            f_fa = {f for _, f, _, _ in string.Formatter().parse(_MESSAGES["fa"][key]) if f}
-            self.assertEqual(f_en, f_fa, key)
+        for key, en in _MESSAGES.items():
+            self.assertIsInstance(en, str)
+            self.assertTrue(en)
 
     def test_view_spec_roundtrip_flat_and_nested(self):
         from gpt_full_exporter.selection import ViewSpec, resolve_view

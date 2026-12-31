@@ -2,6 +2,25 @@
 
 All notable changes to GPT-Full-Exporter are documented here. The project follows a pragmatic SemVer for the Phase 1 line; schema identifiers are versioned separately (`gpt-full-exporter.*.v1`).
 
+## [0.3.0] — 2026-12-31 — English-only, deep extraction, live DOM fallback, Windows packaging
+
+### Added
+
+- **English-only product**: removed Persian/RTL localization (`README.fa.md`, archive `README.fa.md`, `--locale` option, GUI language toggle, Persian GUI catalog, RTL auto-detection). The offline HTML is always `lang="en" dir="ltr"`; source conversation text in any language is still preserved verbatim.
+- **Archive extraction**: safe `TAR`, `TAR.GZ/TGZ`, `TAR.BZ2/TBZ2`, `TAR.XZ/TXZ` and single-file `GZ/BZ2/XZ` extraction using Python stdlib, with path-traversal/symlink/size/depth/ratio protections.
+- **Nested archive recursion**: bounded recursive extraction of nested `.zip`, `.7z`, `.rar`, `.tar*`, `.gz`, `.bz2`, `.xz` archives up to `--max-extract-depth`, in any combination (e.g. 7z inside ZIP, ZIP inside TAR.GZ).
+- **PDF page OCR**: local PyMuPDF rendering + Tesseract OCR (`--ocr`) writes `ocr.txt`, reporting `ocrPages`/`ocrChars`/`ocrTruncated`; `GFE_PDF_OCR_MAX_PAGES` cap (default 200).
+- **Live DOM fallback verified**: `--dom-fallback-only` diagnostic mode; browser adapter now scrolls lazy/virtualized pages, reads `<li data-message-role>` turns, strips no data, and `_dom_to_minimal_conversation` bug (bad initial child id) fixed. Live run: `method=dom_fallback`, 43 nodes, 0 assets, warning `dom_fallback_used`.
+- **Windows packaging**: `packaging/windows/build_windows.ps1`, PyInstaller entry points, Inno Setup `installer.iss`; builds standalone `gpt-full-exporter.exe`, `gpt-full-exporter-gui.exe`, portable ZIP and `GPT-Full-Exporter-Setup-0.3.0.exe` (with Inno Setup).
+- **Dependency security**: installed `pip-audit`; upgraded `urllib3` 2.7.0→2.8.0 and `certifi` 2026.7.22→2026.10.18 fixing 5 advisories; `pip-audit -r requirements.lock` now reports no known vulnerabilities. Added `pymupdf` pin for optional PDF OCR.
+
+### Fixed / changed
+
+- `_dom_to_minimal_conversation` previously referenced `dom-node-0` instead of `dom-node-0000` and always raised `KeyError`, causing DOM fallback to report "no usable conversation data". Fixed and covered by unit test.
+- `PathAllocator.abs_path` storage race fix from 0.2.0 retained.
+- Version bumped to 0.3.0; schema IDs remain v1 (additive extraction fields only).
+- Tests expanded to cover TAR/GZ/BZ2/XZ, tar traversal/symlink/bomb, nested 7z-in-ZIP, PDF OCR, DOM fallback builder, English-only CLI/GUI behavior.
+
 ## [0.2.0] — 2026-12-31 — Phase 2 GUI + local extraction and render selection
 
 ### Added

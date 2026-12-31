@@ -1,9 +1,9 @@
-# آزمون مصنوعی Share
+# Synthetic Share test
 
 - **Source URL:** https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
 - **Share ID:** `11111111-2222-3333-4444-555555555555`
-- **Exported:** 2026-12-31T14:22:11.014Z
-- **Tool:** GPT-Full-Exporter 0.2.0
+- **Exported:** 2026-12-31T15:35:09.168Z
+- **Tool:** GPT-Full-Exporter 0.3.0
 - **Result status:** `partial` (selected_assets_unavailable_at_source, selected_assets_reference_only, reason:sandbox_path_without_file_id, reason:source_safety_check_failed, reason:file_not_found)
 
 ## What is in this archive

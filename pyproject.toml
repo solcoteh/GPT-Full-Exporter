@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpt-full-exporter"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local-first archival exporter for public ChatGPT Share conversations"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ socks = ["PySocks>=1.7.1,<2"]
 browser = ["playwright>=1.40,<2"]
 pdf = ["playwright>=1.40,<2"]
 pdf-text = ["pypdf>=4,<8"]
+pdf-ocr = ["pymupdf>=1.24,<3"]
 7z = ["py7zr>=0.20,<2"]
 media = ["faster-whisper>=1,<2"]
 gui = ["customtkinter>=5.2,<7"]
@@ -26,6 +27,7 @@ all = [
   "PySocks>=1.7.1,<2",
   "playwright>=1.40,<2",
   "pypdf>=4,<8",
+  "pymupdf>=1.24,<3",
   "py7zr>=0.20,<2",
   "faster-whisper>=1,<2",
   "customtkinter>=5.2,<7",

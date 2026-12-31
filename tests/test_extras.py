@@ -68,6 +68,103 @@ class SevenZipExtractionTests(unittest.TestCase):
             self.assertFalse((root / "extracted" / "asset-0002" / "archive").exists())
 
 
+class TarAndCompressedExtractionTests(unittest.TestCase):
+    def test_tar_gz_zip_nested_and_single_compressed_formats(self):
+        import io as _io
+        import tarfile, gzip, bz2, lzma, zipfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); up = root / "files" / "uploaded"; up.mkdir(parents=True); stage = root / "stage"; stage.mkdir()
+            inner_zip = stage / "inner.zip"
+            with zipfile.ZipFile(inner_zip, "w") as zf:
+                zf.writestr("inner.txt", "hello nested zip")
+            a_txt = stage / "a.txt"; a_txt.write_text("hello tar", encoding="utf-8")
+            tgz = up / "bundle.tar.gz"
+            with tarfile.open(tgz, "w:gz") as tf:
+                tf.add(a_txt, arcname="a.txt")
+                tf.add(inner_zip, arcname="inner.zip")
+            data = b"hello compressed world\n" * 100
+            (up / "note.txt.gz").write_bytes(gzip.compress(data))
+            (up / "note.txt.bz2").write_bytes(bz2.compress(data))
+            (up / "note.txt.xz").write_bytes(lzma.compress(data))
+            txz = up / "bundle.tar.xz"
+            with tarfile.open(txz, "w:xz") as tf:
+                tf.add(a_txt, arcname="sub/a.txt")
+            names = [("bundle.tar.gz", "archive"), ("note.txt.gz", "archive"), ("note.txt.bz2", "archive"), ("note.txt.xz", "archive"), ("bundle.tar.xz", "archive")]
+            assets = []
+            for i, (name, kind) in enumerate(names, 1):
+                a = _asset(f"asset-{i:04d}", name, f"files/uploaded/{name}", kind)
+                assets.append(a)
+            _stamp(root, assets)
+            cfg = ExportConfig(extract_contents=True, max_extract_depth=3).validated()
+            info = extract_contents(root, assets, cfg)
+            self.assertEqual(info["blockedOrFailed"], 0, info)
+            self.assertTrue(all(it["status"] == "ok" for it in info["items"]), info["items"])
+            ext = root / "extracted"
+            self.assertEqual((ext / "asset-0001" / "archive" / "a.txt").read_text(encoding="utf-8"), "hello tar")
+            self.assertEqual((ext / "asset-0001" / "archive" / "inner.zip.extracted" / "inner.txt").read_text(encoding="utf-8"), "hello nested zip")
+            for aid in ("asset-0002", "asset-0003", "asset-0004"):
+                self.assertEqual((ext / aid / "archive" / "note.txt").read_bytes(), data)
+            self.assertEqual((ext / "asset-0005" / "archive" / "sub" / "a.txt").read_text(encoding="utf-8"), "hello tar")
+
+    def test_tar_path_traversal_symlink_and_bomb_blocked(self):
+        import io as _io
+        import tarfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); up = root / "files" / "uploaded"; up.mkdir(parents=True)
+            # path traversal
+            bad = up / "evil.tar"
+            with tarfile.open(bad, "w") as tf:
+                ti = tarfile.TarInfo("../evil.txt"); payload = b"pwn"; ti.size = len(payload)
+                tf.addfile(ti, _io.BytesIO(payload))
+            # symlink
+            sym = up / "sym.tar"
+            with tarfile.open(sym, "w") as tf:
+                ti = tarfile.TarInfo("link"); ti.type = tarfile.SYMTYPE; ti.linkname = "/etc/passwd"
+                tf.addfile(ti)
+            # compression bomb
+            zeros = root / "zeros.bin"; zeros.write_bytes(b"\0" * (2 * 1024 * 1024))
+            bomb = up / "bomb.tar.gz"
+            with tarfile.open(bomb, "w:gz") as tf:
+                tf.add(zeros, arcname="zeros.bin")
+            assets = []
+            for i, name in enumerate(("evil.tar", "sym.tar", "bomb.tar.gz"), 1):
+                a = _asset(f"asset-{i:04d}", name, f"files/uploaded/{name}", "archive")
+                assets.append(a)
+            _stamp(root, assets)
+            cfg = ExportConfig(extract_contents=True, max_compression_ratio=100).validated()
+            info = extract_contents(root, assets, cfg)
+            by_id = {it["assetId"]: it for it in info["items"]}
+            self.assertEqual(by_id["asset-0001"]["status"], "blocked")
+            self.assertIn("unsafe_archive_path", by_id["asset-0001"]["error"])
+            self.assertEqual(by_id["asset-0002"]["status"], "blocked")
+            self.assertIn("symlink_entry_blocked", by_id["asset-0002"]["error"])
+            self.assertEqual(by_id["asset-0003"]["status"], "blocked")
+            self.assertIn("suspicious_compression_ratio", by_id["asset-0003"]["error"])
+            self.assertFalse((root / "evil.txt").exists())
+            self.assertFalse((root / "extracted" / "asset-0001" / "archive").exists())
+
+    def test_nested_7z_inside_zip_is_extracted_recursively(self):
+        try:
+            import py7zr
+        except Exception:
+            self.skipTest("py7zr not installed")
+        import zipfile
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); up = root / "files" / "uploaded"; up.mkdir(parents=True); stage = root / "stage"; stage.mkdir()
+            src = stage / "deep.txt"; src.write_text("deep nested 7z", encoding="utf-8")
+            inner = stage / "inner.7z"
+            with py7zr.SevenZipFile(inner, "w") as zf:
+                zf.write(src, "deep.txt")
+            outer = up / "outer.zip"
+            with zipfile.ZipFile(outer, "w") as zf:
+                zf.write(inner, "inner.7z")
+            a = _asset("asset-0001", "outer.zip", "files/uploaded/outer.zip", "archive")
+            _stamp(root, [a])
+            info = extract_contents(root, [a], ExportConfig(extract_contents=True, max_extract_depth=3).validated())
+            self.assertEqual(info["items"][0]["status"], "ok", info["items"][0])
+            self.assertEqual((root / "extracted" / "asset-0001" / "archive" / "inner.7z.extracted" / "deep.txt").read_text(encoding="utf-8"), "deep nested 7z")
+
+
 class RarExtractionTests(unittest.TestCase):
     @staticmethod
     def _find_winrar() -> str | None:
@@ -125,6 +222,35 @@ class OcrExtractionTests(unittest.TestCase):
             text = (root / "extracted" / "asset-0001" / "ocr.txt").read_text(encoding="utf-8")
             self.assertIn("HELLO", text.upper())
             self.assertIn("123", text)
+
+    def test_pdf_scanned_page_ocr_when_available(self):
+        if not _find_tesseract(ExportConfig()):
+            self.skipTest("local Tesseract not available")
+        try:
+            from PIL import Image, ImageDraw, ImageFont
+            import pymupdf  # noqa: F401
+        except Exception:
+            self.skipTest("Pillow/PyMuPDF not installed")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); up = root / "files" / "uploaded"; up.mkdir(parents=True)
+            img = Image.new("RGB", (900, 240), "white")
+            draw = ImageDraw.Draw(img)
+            try:
+                font = ImageFont.truetype(r"C:\Windows\Fonts\arial.ttf", 64)
+            except Exception:
+                font = ImageFont.load_default()
+            draw.text((30, 70), "PDF OCR 456", fill="black", font=font)
+            pdf = up / "scan.pdf"; img.save(pdf, "PDF", resolution=150)
+            a = _asset("asset-0001", "scan.pdf", "files/uploaded/scan.pdf", "document")
+            _stamp(root, [a])
+            cfg = ExportConfig(extract_contents=True, ocr_enabled=True).validated()
+            info = extract_contents(root, [a], cfg)
+            item = info["items"][0]
+            self.assertEqual(item["status"], "ok", item)
+            self.assertIn("ocr.txt", item["derived"])
+            self.assertEqual(item.get("ocrPages"), 1)
+            ocr = (root / "extracted" / "asset-0001" / "ocr.txt").read_text(encoding="utf-8")
+            self.assertIn("PDF OCR 456", ocr.upper())
 
     def test_ocr_flag_off_keeps_image_skipped(self):
         with tempfile.TemporaryDirectory() as td:

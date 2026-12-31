@@ -6,12 +6,16 @@ All processing is local: no cloud OCR/transcription or third-party upload.
 """
 from __future__ import annotations
 
+import bz2
+import gzip
 import html
 import json
+import lzma
 import os
 import re
 import shutil
 import subprocess
+import tarfile
 import threading
 import zipfile
 from pathlib import Path
@@ -124,7 +128,7 @@ def _copy_staged_tree(staging: Path, final_tmp: Path, planned: list[dict[str, An
     return report
 
 
-def _extract_zip_safe(zip_path: Path, dest_dir: Path, budget: _Budget, depth: int, report: list[dict[str, Any]]) -> None:
+def _extract_zip_safe(zip_path: Path, dest_dir: Path, budget: _Budget, depth: int, report: list[dict[str, Any]], config: Optional[ExportConfig] = None) -> None:
     if depth > budget.max_depth:
         raise ValueError("max_extract_depth_exceeded")
     with zipfile.ZipFile(zip_path, "r") as zf:
@@ -174,14 +178,8 @@ def _extract_zip_safe(zip_path: Path, dest_dir: Path, budget: _Budget, depth: in
                             raise ValueError("max_extract_bytes_exceeded")
                 budget.files_written += 1
                 report.append({"path": target.relative_to(tmp_dir).as_posix(), "size": zi.file_size})
-                # Recursively extract nested zip archives (bounded).
-                if target.suffix.lower() == ".zip" and depth < budget.max_depth:
-                    nested_dest = target.with_name(target.name + ".extracted")
-                    try:
-                        nested_report: list[dict[str, Any]] = []
-                        _extract_zip_safe(target, nested_dest, budget, depth + 1, nested_report)
-                    except Exception:
-                        pass  # nested failure does not invalidate outer archive; recorded only as missing nested
+            if config is not None and depth < budget.max_depth:
+                _extract_nested_in_tree(tmp_dir, budget, depth, config)
             if dest_dir.exists():
                 shutil.rmtree(dest_dir, ignore_errors=True)
             os.replace(tmp_dir, dest_dir)
@@ -190,7 +188,209 @@ def _extract_zip_safe(zip_path: Path, dest_dir: Path, budget: _Budget, depth: in
                 shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
-def _extract_7z_safe(archive: Path, dest_dir: Path, budget: _Budget, report: list[dict[str, Any]]) -> None:
+TAR_EXTS = (".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tbz", ".tar.xz", ".txz")
+SINGLE_COMPRESSED_EXTS = (".gz", ".bz2", ".xz")
+NESTED_ARCHIVE_EXTS = (".zip", ".7z", ".rar") + TAR_EXTS
+BOUNDARY_EXTS = {".zip", ".7z", ".rar", ".tar", ".tgz", ".tbz2", ".tbz", ".txz", ".gz", ".bz2", ".xz"}
+
+
+def _nested_kind(name: str) -> Optional[str]:
+    """Return archive kind if `name` is an archive we can safely extract recursively."""
+    low = name.lower()
+    if low.endswith(".tar.gz") or low.endswith(".tgz"):
+        return "tar.gz"
+    if low.endswith(".tar.bz2") or low.endswith(".tbz2") or low.endswith(".tbz"):
+        return "tar.bz2"
+    if low.endswith(".tar.xz") or low.endswith(".txz"):
+        return "tar.xz"
+    if low.endswith(".tar"):
+        return "tar"
+    if low.endswith(".zip"):
+        return "zip"
+    if low.endswith(".7z"):
+        return "7z"
+    if low.endswith(".rar"):
+        return "rar"
+    if low.endswith(".gz"):
+        return "gz"
+    if low.endswith(".bz2"):
+        return "bz2"
+    if low.endswith(".xz"):
+        return "xz"
+    return None
+
+
+def _extract_tar_safe(archive: Path, dest_dir: Path, budget: _Budget, depth: int, report: list[dict[str, Any]], config: Optional[ExportConfig] = None) -> None:
+    if depth > budget.max_depth:
+        raise ValueError("max_extract_depth_exceeded")
+    mode = "r:*"
+    try:
+        tf = tarfile.open(archive, mode)
+    except (tarfile.TarError, OSError, EOFError) as exc:
+        raise ValueError(f"invalid_tar_archive:{type(exc).__name__}") from exc
+    with tf:
+        members = tf.getmembers()
+        files = [m for m in members if m.isfile()]
+        if budget.files_written + len(files) > budget.max_files:
+            raise ValueError("max_extract_files_exceeded")
+        total_size = 0
+        planned: list[tuple[tarfile.TarInfo, list[str]]] = []
+        seen: set[str] = set()
+        for m in members:
+            if m.isdir():
+                continue
+            if m.issym() or m.islnk():
+                raise ValueError(f"symlink_entry_blocked:{m.name!r}")
+            if not m.isfile():
+                raise ValueError(f"unsupported_tar_entry_type:{m.name!r}")
+            parts = _safe_rel_zip_name(m.name)
+            if not parts:
+                raise ValueError(f"unsafe_archive_path:{m.name!r}")
+            key = "/".join(parts)
+            if key in seen:
+                raise ValueError(f"duplicate_archive_entry:{key!r}")
+            seen.add(key)
+            if len(parts) - 1 > budget.max_depth:
+                raise ValueError("max_extract_depth_exceeded")
+            size = int(m.size or 0)
+            if size < 0:
+                raise ValueError("invalid_archive_entry_size")
+            total_size += size
+            if size > budget.max_bytes or budget.bytes_written + total_size > budget.max_bytes:
+                raise ValueError("max_extract_bytes_exceeded")
+            planned.append((m, parts))
+        compressed = archive.stat().st_size
+        low = archive.name.lower()
+        if compressed > 0 and total_size > 1024 * 1024 and low.endswith((".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tbz", ".tar.xz", ".txz")):
+            if total_size / compressed > budget.max_ratio:
+                raise ValueError("suspicious_compression_ratio")
+        tmp_dir = dest_dir.parent / (dest_dir.name + ".tmp-tar-extract")
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            for m, parts in planned:
+                target = tmp_dir.joinpath(*[sanitize_filename(p, fallback="entry") for p in parts])
+                if not _is_within(tmp_dir, target):
+                    raise ValueError("unsafe_archive_path")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tf.extractfile(m)
+                if src is None:
+                    continue
+                written = 0
+                with src, open(target, "wb") as dst:
+                    while True:
+                        chunk = src.read(256 * 1024)
+                        if not chunk:
+                            break
+                        dst.write(chunk)
+                        written += len(chunk)
+                        budget.bytes_written += len(chunk)
+                        if written > int(m.size or 0) + 1024 * 1024 or budget.bytes_written > budget.max_bytes:
+                            raise ValueError("max_extract_bytes_exceeded")
+                budget.files_written += 1
+                report.append({"path": target.relative_to(tmp_dir).as_posix(), "size": target.stat().st_size})
+            if config is not None and depth < budget.max_depth:
+                _extract_nested_in_tree(tmp_dir, budget, depth, config)
+            if dest_dir.exists():
+                shutil.rmtree(dest_dir, ignore_errors=True)
+            os.replace(tmp_dir, dest_dir)
+        finally:
+            if tmp_dir.exists():
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def _extract_single_compressed(archive: Path, dest_dir: Path, budget: _Budget, kind: str, report: list[dict[str, Any]]) -> None:
+    """Safely decompress a single .gz/.bz2/.xz file with size and ratio limits."""
+    tmp_dir = dest_dir.parent / (dest_dir.name + ".tmp-compressed")
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    name = archive.name
+    low = name.lower()
+    suffix = "." + kind
+    out_name = name[: -len(suffix)] if low.endswith(suffix) and len(name) > len(suffix) else (name + ".out")
+    out_name = sanitize_filename(out_name, fallback="content.bin")
+    target = tmp_dir / out_name
+    if not _is_within(tmp_dir, target):
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+        raise ValueError("unsafe_archive_path")
+    opener = {"gz": gzip.open, "bz2": bz2.open, "xz": lzma.open}[kind]
+    compressed = archive.stat().st_size
+    written = 0
+    try:
+        with opener(archive, "rb") as src, open(target, "wb") as dst:
+            while True:
+                chunk = src.read(256 * 1024)
+                if not chunk:
+                    break
+                dst.write(chunk)
+                written += len(chunk)
+                budget.bytes_written += len(chunk)
+                if written > budget.max_bytes or budget.bytes_written > budget.max_bytes:
+                    raise ValueError("max_extract_bytes_exceeded")
+                if compressed > 0 and written > 1024 * 1024 and written / compressed > budget.max_ratio:
+                    raise ValueError("suspicious_compression_ratio")
+        budget.files_written += 1
+        report.append({"path": out_name, "size": written})
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir, ignore_errors=True)
+        os.replace(tmp_dir, dest_dir)
+    finally:
+        if tmp_dir.exists():
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def _extract_nested_file(path: Path, kind: str, budget: _Budget, depth: int, config: ExportConfig) -> None:
+    """Best-effort safe extraction of an archive nested inside an extracted archive."""
+    dest = path.with_name(path.name + ".extracted")
+    report: list[dict[str, Any]] = []
+    if kind == "zip":
+        _extract_zip_safe(path, dest, budget, depth, report, config=config)
+    elif kind == "7z":
+        _extract_7z_safe(path, dest, budget, report, depth=depth, config=config)
+    elif kind == "rar":
+        _extract_rar_safe(path, dest, budget, config, report, depth=depth)
+    elif kind in ("tar", "tar.gz", "tar.bz2", "tar.xz"):
+        _extract_tar_safe(path, dest, budget, depth, report, config=config)
+    elif kind in ("gz", "bz2", "xz"):
+        _extract_single_compressed(path, dest, budget, kind, report)
+
+
+def _extract_nested_in_tree(root: Path, budget: _Budget, depth: int, config: ExportConfig) -> None:
+    """After extraction to `root`, recursively extract nested archives into sibling `.extracted` dirs."""
+    if depth >= budget.max_depth:
+        return
+    files = sorted([p for p in root.rglob("*") if p.is_file()], key=lambda p: p.as_posix())
+    for p in files:
+        kind = _nested_kind(p.name)
+        if not kind:
+            continue
+        dest = p.with_name(p.name + ".extracted")
+        if dest.exists():
+            shutil.rmtree(dest, ignore_errors=True)
+        try:
+            report: list[dict[str, Any]] = []
+            if kind == "zip":
+                _extract_zip_safe(p, dest, budget, depth + 1, report, config=config)
+            elif kind == "7z":
+                _extract_7z_safe(p, dest, budget, report, depth=depth + 1, config=config)
+            elif kind == "rar":
+                _extract_rar_safe(p, dest, budget, config, report, depth=depth + 1)
+            elif kind in ("tar", "tar.gz", "tar.bz2", "tar.xz"):
+                _extract_tar_safe(p, dest, budget, depth + 1, report, config=config)
+            elif kind in ("gz", "bz2", "xz"):
+                _extract_single_compressed(p, dest, budget, kind, report)
+        except Exception:
+            # Nested failures are recorded by absence of `.extracted`; the outer archive stays valid.
+            try:
+                if dest.exists():
+                    shutil.rmtree(dest, ignore_errors=True)
+            except Exception:
+                pass
+
+
+def _extract_7z_safe(archive: Path, dest_dir: Path, budget: _Budget, report: list[dict[str, Any]], depth: int = 0, config: Optional[ExportConfig] = None) -> None:
     try:
         import py7zr  # type: ignore
     except Exception as exc:
@@ -218,11 +418,13 @@ def _extract_7z_safe(archive: Path, dest_dir: Path, budget: _Budget, report: lis
             try:
                 zf.extractall(path=str(staging))
                 copied = _copy_staged_tree(staging, final_tmp, planned)
+                budget.files_written += len(copied)
+                report.extend(copied)
+                if config is not None and depth < budget.max_depth:
+                    _extract_nested_in_tree(final_tmp, budget, depth, config)
                 if dest_dir.exists():
                     shutil.rmtree(dest_dir, ignore_errors=True)
                 os.replace(final_tmp, dest_dir)
-                budget.files_written += len(copied)
-                report.extend(copied)
             finally:
                 for p in (staging, final_tmp):
                     if p.exists():
@@ -298,7 +500,7 @@ def _parse_rar_lt(output: str) -> list[dict[str, Any]]:
     return entries
 
 
-def _extract_rar_safe(archive: Path, dest_dir: Path, budget: _Budget, config: ExportConfig, report: list[dict[str, Any]]) -> None:
+def _extract_rar_safe(archive: Path, dest_dir: Path, budget: _Budget, config: ExportConfig, report: list[dict[str, Any]], depth: int = 0) -> None:
     unrar = _find_unrar(config)
     if not unrar:
         raise RuntimeError("unrar_not_found")
@@ -346,11 +548,13 @@ def _extract_rar_safe(archive: Path, dest_dir: Path, budget: _Budget, config: Ex
                 raise ValueError("encrypted_archive_entry")
             raise ValueError(f"rar_extract_failed:rc={proc.returncode}")
         copied = _copy_staged_tree(staging, final_tmp, planned)
+        budget.files_written += len(copied)
+        report.extend(copied)
+        if depth < budget.max_depth:
+            _extract_nested_in_tree(final_tmp, budget, depth, config)
         if dest_dir.exists():
             shutil.rmtree(dest_dir, ignore_errors=True)
         os.replace(final_tmp, dest_dir)
-        budget.files_written += len(copied)
-        report.extend(copied)
     finally:
         for p in (staging, final_tmp):
             if p.exists():
@@ -387,6 +591,65 @@ def _pdf_text(path: Path) -> tuple[Optional[str], dict[str, Any]]:
         return "\n\n".join(chunks), {"status": "ok", "tool": f"pypdf {getattr(pypdf, '__version__', '')}".strip(), "pages": len(reader.pages)}
     except Exception as exc:
         return None, {"status": "failed", "reasonCode": "pdf_text_extraction_failed", "error": f"{type(exc).__name__}: {exc}", "tool": "pypdf"}
+
+
+def _pdf_ocr_pages(src: Path, dest: Path, config: ExportConfig) -> dict[str, Any]:
+    """Render PDF pages locally with PyMuPDF and OCR each page with local Tesseract."""
+    exe = _find_tesseract(config)
+    if not exe:
+        return {"status": "skipped", "reasonCode": "ocr_engine_missing", "tool": "tesseract"}
+    try:
+        try:
+            import pymupdf as fitz  # type: ignore  # PyMuPDF >= 1.24
+        except Exception:
+            import fitz  # type: ignore  # older PyMuPDF
+    except Exception:
+        return {"status": "skipped", "reasonCode": "pdf_ocr_engine_missing", "tool": "pymupdf"}
+    lang = os.environ.get("GFE_TESSERACT_LANG", "eng")
+    try:
+        max_pages = int(os.environ.get("GFE_PDF_OCR_MAX_PAGES", "200"))
+    except Exception:
+        max_pages = 200
+    try:
+        doc = fitz.open(str(src))
+    except Exception as exc:
+        return {"status": "failed", "reasonCode": "pdf_render_failed", "error": f"{type(exc).__name__}: {exc}", "tool": "pymupdf"}
+    texts: list[str] = []
+    rendered = 0
+    total_pages = len(doc)
+    try:
+        for idx, page in enumerate(doc):
+            if idx >= max_pages:
+                break
+            try:
+                pix = page.get_pixmap(dpi=150)
+                png = pix.tobytes("png")
+                proc = subprocess.run(
+                    [exe, "stdin", "stdout", "-l", lang],
+                    input=png,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    timeout=120,
+                    check=False,
+                )
+                rendered += 1
+                if proc.returncode == 0:
+                    texts.append(proc.stdout.decode("utf-8", errors="replace").strip())
+                else:
+                    texts.append("")
+            except Exception:
+                texts.append("")
+    finally:
+        try:
+            doc.close()
+        except Exception:
+            pass
+    if rendered == 0:
+        return {"status": "failed", "reasonCode": "pdf_ocr_failed", "tool": "pymupdf+tesseract"}
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "ocr.txt").write_text("\n\n".join(t for t in texts if t).strip() + "\n", encoding="utf-8")
+    total_chars = sum(len(t) for t in texts)
+    return {"status": "ok", "kind": "pdf", "derived": ["ocr.txt"], "ocrPages": rendered, "ocrChars": total_chars, "ocrTruncated": total_pages > rendered, "language": lang, "tool": "pymupdf+tesseract"}
 
 
 # ---------------- OCR (local Tesseract binary) ----------------
@@ -561,7 +824,7 @@ def extract_contents(export_dir: Path, assets: list[Asset], config: ExportConfig
                 budget = _Budget(config.max_extract_bytes, config.max_extract_files, config.max_compression_ratio, config.max_extract_depth)
                 report: list[dict[str, Any]] = []
                 try:
-                    _extract_zip_safe(src, dest / "archive", budget, 0, report)
+                    _extract_zip_safe(src, dest / "archive", budget, 0, report, config=config)
                     item.update({"status": "ok", "kind": "archive", "derived": ["archive/"], "entries": len(report), "uncompressedBytes": budget.bytes_written, "tool": "python-zipfile-safe"})
                     item["entries"] = report[:2000]
                     if ext == ".docx" or (a.original_name or "").lower().endswith(".docx"):
@@ -576,7 +839,7 @@ def extract_contents(export_dir: Path, assets: list[Asset], config: ExportConfig
                 budget = _Budget(config.max_extract_bytes, config.max_extract_files, config.max_compression_ratio, config.max_extract_depth)
                 report = []
                 try:
-                    _extract_7z_safe(src, dest / "archive", budget, report)
+                    _extract_7z_safe(src, dest / "archive", budget, report, depth=0, config=config)
                     item.update({"status": "ok", "kind": "archive", "format": "7z", "derived": ["archive/"], "entries": len(report), "uncompressedBytes": sum(int(e.get("size") or 0) for e in report), "tool": "py7zr-safe"})
                     item["entries"] = report[:2000]
                 except RuntimeError as exc:
@@ -590,7 +853,7 @@ def extract_contents(export_dir: Path, assets: list[Asset], config: ExportConfig
                 budget = _Budget(config.max_extract_bytes, config.max_extract_files, config.max_compression_ratio, config.max_extract_depth)
                 report = []
                 try:
-                    _extract_rar_safe(src, dest / "archive", budget, config, report)
+                    _extract_rar_safe(src, dest / "archive", budget, config, report, depth=0)
                     item.update({"status": "ok", "kind": "archive", "format": "rar", "derived": ["archive/"], "entries": len(report), "uncompressedBytes": sum(int(e.get("size") or 0) for e in report), "tool": "unrar-safe"})
                     item["entries"] = report[:2000]
                 except RuntimeError as exc:
@@ -600,14 +863,53 @@ def extract_contents(export_dir: Path, assets: list[Asset], config: ExportConfig
                         item.update({"status": "failed", "kind": "archive", "format": "rar", "reasonCode": "extraction_failed", "error": f"{type(exc).__name__}: {exc}", "tool": "unrar-safe"})
                 except Exception as exc:
                     item.update({"status": "blocked", "kind": "archive", "format": "rar", "reasonCode": "extraction_blocked", "error": f"{type(exc).__name__}: {exc}", "tool": "unrar-safe"})
+            elif _nested_kind(a.original_name or src.name) in ("tar", "tar.gz", "tar.bz2", "tar.xz"):
+                arc_kind = _nested_kind(a.original_name or src.name)
+                budget = _Budget(config.max_extract_bytes, config.max_extract_files, config.max_compression_ratio, config.max_extract_depth)
+                report = []
+                try:
+                    _extract_tar_safe(src, dest / "archive", budget, 0, report, config=config)
+                    item.update({"status": "ok", "kind": "archive", "format": arc_kind, "derived": ["archive/"], "entries": len(report), "uncompressedBytes": sum(int(e.get("size") or 0) for e in report), "tool": "python-tarfile-safe"})
+                    item["entries"] = report[:2000]
+                except Exception as exc:
+                    item.update({"status": "blocked", "kind": "archive", "format": arc_kind, "reasonCode": "extraction_blocked", "error": f"{type(exc).__name__}: {exc}", "tool": "python-tarfile-safe"})
+            elif _nested_kind(a.original_name or src.name) in ("gz", "bz2", "xz"):
+                arc_kind = _nested_kind(a.original_name or src.name)
+                budget = _Budget(config.max_extract_bytes, config.max_extract_files, config.max_compression_ratio, config.max_extract_depth)
+                report = []
+                try:
+                    _extract_single_compressed(src, dest / "archive", budget, arc_kind, report)
+                    item.update({"status": "ok", "kind": "archive", "format": arc_kind, "derived": ["archive/"], "entries": len(report), "uncompressedBytes": sum(int(e.get("size") or 0) for e in report), "tool": "python-gzip-bz2-lzma-safe"})
+                    item["entries"] = report[:2000]
+                except Exception as exc:
+                    item.update({"status": "blocked", "kind": "archive", "format": arc_kind, "reasonCode": "extraction_blocked", "error": f"{type(exc).__name__}: {exc}", "tool": "python-gzip-bz2-lzma-safe"})
             elif mime == "application/pdf" or ext == ".pdf":
                 txt, info = _pdf_text(src)
+                derived: list[str] = []
+                pages = info.get("pages")
+                text_chars = len(txt) if txt is not None else 0
                 if txt is not None:
                     dest.mkdir(parents=True, exist_ok=True)
                     (dest / "text.txt").write_text(txt, encoding="utf-8")
-                    item.update({"status": "ok", "kind": "pdf", "derived": ["text.txt"], "tool": info.get("tool"), "pages": info.get("pages"), "textChars": len(txt)})
-                else:
+                    derived.append("text.txt")
+                ocr_info: Optional[dict[str, Any]] = None
+                if config.ocr_enabled:
+                    ocr_info = _pdf_ocr_pages(src, dest, config)
+                    if ocr_info.get("status") == "ok":
+                        derived.append("ocr.txt")
+                if txt is None and not (ocr_info and ocr_info.get("status") == "ok"):
+                    # Neither text extraction nor OCR produced anything useful; report the text-extraction state.
                     item.update({"status": info.get("status", "skipped"), "kind": "pdf", "reasonCode": info.get("reasonCode"), "error": info.get("error"), "tool": info.get("tool")})
+                    if ocr_info:
+                        item["ocr"] = ocr_info
+                else:
+                    status = "ok" if (txt is not None or (ocr_info and ocr_info.get("status") == "ok")) else "skipped"
+                    item.update({"status": status, "kind": "pdf", "derived": derived, "pages": pages, "textChars": text_chars, "tool": ((info.get("tool") or "") + (" + " + str(ocr_info.get("tool")) if ocr_info and ocr_info.get("status") == "ok" else "")).strip(" +")})
+                    if ocr_info:
+                        item["ocr"] = ocr_info
+                        if ocr_info.get("status") == "ok":
+                            item["ocrChars"] = ocr_info.get("ocrChars")
+                            item["ocrPages"] = ocr_info.get("ocrPages")
             elif mime.startswith("text/") or ext in TEXT_EXTS:
                 raw = src.read_bytes()
                 if len(raw) > 20 * 1024 * 1024:
@@ -633,7 +935,7 @@ def extract_contents(export_dir: Path, assets: list[Asset], config: ExportConfig
             item.update({"status": "failed", "reasonCode": "extraction_failed", "error": f"{type(exc).__name__}: {exc}"})
         index_items.append(item)
     index = {
-        "note": "Derived extraction is optional. Originals under files/ and assets/ are untouched; never executed. OCR uses local Tesseract; transcription uses local cached faster-whisper; no external service is called.",
+        "note": "Derived extraction is optional. Originals under files/ and assets/ are untouched; never executed. Supports safe ZIP/7z/RAR/TAR/GZ/BZ2/XZ extraction with bounded recursive nested archives, PDF/DOCX/text extraction, PDF-page and image OCR via local Tesseract, and audio/video transcription via local cached faster-whisper; no external service is called.",
         "limits": {
             "maxExtractBytes": config.max_extract_bytes,
             "maxExtractFiles": config.max_extract_files,

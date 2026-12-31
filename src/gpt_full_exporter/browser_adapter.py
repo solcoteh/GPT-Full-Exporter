@@ -33,7 +33,6 @@ def _dom_to_minimal_conversation(share_id: str, title: str, messages: list[dict[
         "dom-root": {"id": "dom-root", "parent": None, "children": [], "message": None}
     }
     parent = "dom-root"
-    mapping["dom-root"]["children"].append("dom-node-0")
     for i, item in enumerate(messages):
         nid = f"dom-node-{i:04d}"
         role = item.get("role") or "assistant"
@@ -54,7 +53,8 @@ def _dom_to_minimal_conversation(share_id: str, title: str, messages: list[dict[
             },
         }
         parent = nid
-    mapping["dom-node-0"]["parent"] = "dom-root"
+    if messages:
+        mapping["dom-root"]["children"].append("dom-node-0000")
     return {
         "title": title,
         "conversation_id": share_id,
@@ -103,31 +103,61 @@ def fetch_with_browser(share_url: str, share_id: str, config: ExportConfig, canc
             page.goto(share_url, wait_until="domcontentloaded", timeout=int(config.timeout * 1000))
             page.wait_for_timeout(4000)
             html = page.content()
-            # 1) same-origin public share JSON fetch from the guest page context
-            try:
-                payload = page.evaluate(
-                    """async (sid) => {
-                        try {
-                            const r = await fetch('/backend-api/share/' + encodeURIComponent(sid), {credentials: 'include', headers: {Accept: 'application/json'}});
-                            if (!r.ok) return null;
-                            const j = await r.json();
-                            return j && j.mapping ? j : null;
-                        } catch (e) { return null; }
-                    }""",
-                    share_id,
-                )
-                if isinstance(payload, dict) and isinstance(payload.get("mapping"), dict):
-                    return {"raw": payload, "page_html": html, "method": "browser_state", "rawExactServerBytes": False}
-            except Exception:
-                pass
+            # 1) same-origin public share JSON fetch from the guest page context (skipped in --dom-fallback-only)
+            payload = None
+            if not getattr(config, "force_dom_fallback", False):
+                try:
+                    payload = page.evaluate(
+                        """async (sid) => {
+                            try {
+                                const r = await fetch('/backend-api/share/' + encodeURIComponent(sid), {credentials: 'include', headers: {Accept: 'application/json'}});
+                                if (!r.ok) return null;
+                                const j = await r.json();
+                                return j && j.mapping ? j : null;
+                            } catch (e) { return null; }
+                        }""",
+                        share_id,
+                    )
+                except Exception:
+                    payload = None
+            if isinstance(payload, dict) and isinstance(payload.get("mapping"), dict):
+                return {"raw": payload, "page_html": html, "method": "browser_state", "rawExactServerBytes": False}
             # 2) DOM fallback: collect visible message blocks in document order (limited).
             try:
                 title = page.title() or share_id
+                # Scroll like a reader so virtualized/lazy conversation turns render.
+                # The <li> count can appear early while their text is still empty, so watch total text length.
+                last_sig = ""
+                stable = 0
+                for _ in range(32):
+                    try:
+                        page.mouse.wheel(0, 3200)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(320)
+                    sig = page.evaluate("() => { const els=[...document.querySelectorAll('li[data-message-role]')]; return els.length + ':' + els.reduce((a,e)=>a+(e.innerText||'').length,0); }")
+                    if sig == last_sig:
+                        stable += 1
+                        if stable >= 3:
+                            break
+                    else:
+                        stable = 0
+                    last_sig = sig
                 items = page.evaluate(
                     """() => {
                         const out = [];
-                        const selectors = ['[data-message-author-role]', 'article', '[data-testid^="conversation-turn"]'];
                         const seen = new Set();
+                        // Current ChatGPT share markup: <li data-message-role="user|assistant" id="...">
+                        for (const el of document.querySelectorAll('li[data-message-role]')) {
+                            if (seen.has(el)) continue;
+                            seen.add(el);
+                            const role = el.getAttribute('data-message-role') || 'assistant';
+                            const text = (el.innerText || '').trim();
+                            out.push({role, text, nodeId: el.id || null});
+                        }
+                        if (out.length) return out;
+                        // Legacy/share markdown fallback selectors.
+                        const selectors = ['[data-message-author-role]', '[data-testid^="conversation-turn"]', 'article'];
                         for (const sel of selectors) {
                             for (const el of document.querySelectorAll(sel)) {
                                 if (seen.has(el)) continue;
@@ -139,15 +169,17 @@ def fetch_with_browser(share_url: str, share_id: str, config: ExportConfig, canc
                                     const low = text.toLowerCase();
                                     role = (low.startsWith('you said') || low.startsWith('user')) ? 'user' : 'assistant';
                                 }
-                                out.push({role, text});
+                                out.push({role, text, nodeId: el.getAttribute('data-message-id') || el.id || null});
                             }
                             if (out.length) break;
                         }
                         return out;
                     }"""
                 )
-                if isinstance(items, list) and items:
-                    raw = _dom_to_minimal_conversation(share_id, title, items)
+                if isinstance(items, list) and any((it or {}).get("text") for it in items if isinstance(it, dict)):
+                    raw = _dom_to_minimal_conversation(share_id, title, [it for it in items if isinstance(it, dict)])
+                    raw["_gfe_dom_fallback"] = True
+                    raw["_gfe_dom_fallback_message_count"] = len(items)
                     return {"raw": raw, "page_html": html, "method": "dom_fallback", "rawExactServerBytes": False}
             except Exception:
                 pass

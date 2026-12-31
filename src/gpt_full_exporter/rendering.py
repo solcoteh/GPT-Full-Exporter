@@ -515,13 +515,9 @@ class Renderer:
         conv = self.normalized.get("conversation", {})
         counts = conv.get("counts", {})
         page_title = (title or src.get("title") or "ChatGPT Share").strip()
-        # RTL detection from visible text
-        all_text = "\n".join(str(self.nodes.get(n, {}).get("text") or "") for n in self._visible_nodes)
-        rtl_chars = sum(1 for ch in all_text if "\u0600" <= ch <= "\u06ff" or "\u0750" <= ch <= "\u077f" or "\ufb50" <= ch <= "\ufdff")
-        latin_chars = sum(1 for ch in all_text if ("a" <= ch.lower() <= "z"))
-        is_rtl = rtl_chars > 50 and rtl_chars > latin_chars
-        lang = "fa" if is_rtl and rtl_chars > latin_chars else "en"
-        direction = "rtl" if is_rtl else "ltr"
+        # English-only UI; source message text is preserved verbatim (any language).
+        lang = "en"
+        direction = "ltr"
         messages_html = "\n".join(self._html_message(n) for n in self._visible_nodes if str(self.nodes.get(n, {}).get("text") or "").strip() or self._attachment_lines(n))
         inventory_rows = "".join(
             "<tr>" + "".join(f"<td>{html.escape(str(x))}</td>" for x in [

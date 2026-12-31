@@ -153,91 +153,8 @@ GUI_TEXT: dict[str, dict[str, str]] = {
         "cancelled": "Cancelled. Partial state preserved where possible.",
         "gui_unavailable": "GUI unavailable: {reason}. Install with: python -m pip install -e \".[gui]\"",
     },
-    "fa": {
-        "title": "GPT-Full-Exporter — استودیوی آرشیو",
-        "brand": "GPT Full Exporter",
-        "tagline": "استودیوی آرشیو محلی برای لینک‌های Share عمومی ChatGPT",
-        "pill_local": "● محلی · بدون تله‌متری",
-        "pill_proxy": "◆ فقط SOCKS5",
-        "pill_safe": "✓ بررسی آفلاین",
-        "section_source": "۱ · منبع",
-        "section_options": "۲ · گزینه‌ها",
-        "section_inventory": "۳ · فهرست دارایی‌ها",
-        "section_run": "۴ · اجرا و بررسی",
-        "links": "لینک‌های Share — هر خط یک لینک",
-        "scan_hint": "هر خط یک لینک Share عمومی؛ خط خالی و کامنت # نادیده گرفته می‌شود.",
-        "proxy": "پروکسی SOCKS5 (اختیاری)",
-        "proxy_host": "IP / میزبان",
-        "proxy_port": "پورت",
-        "proxy_hint": "فقط SOCKS5 پشتیبانی می‌شود. برای اتصال مستقیم خالی بگذارید.",
-        "output": "پوشه خروجی",
-        "browse": "انتخاب…",
-        "archive_name": "نام آرشیو (خالی = خودکار)",
-        "formats": "فرمت‌ها",
-        "options": "استخراج مشتق محلی",
-        "extract": "استخراج آرشیوها",
-        "ocr": "OCR تصاویر",
-        "transcribe": "متن‌سازی رسانه",
-        "whisper_model": "Whisper",
-        "pdf_engine": "موتور PDF",
-        "view_filter": "فیلتر نمایش پیام / شاخه",
-        "include_nodes": "شامل مسیرهای منتهی به",
-        "exclude_nodes": "حذف زیرشاخه‌های",
-        "scan": "اسکن لینک‌ها",
-        "export": "خروجی انتخاب‌شده‌ها",
-        "pause": "توقف موقت",
-        "resume_download": "ادامه",
-        "cancel": "لغو",
-        "resume_state": "ادامه از state…",
-        "verify": "بررسی…",
-        "open_folder": "بازکردن پوشه",
-        "open_report": "گزارش",
-        "open_zip": "ZIP",
-        "select_all": "همه",
-        "select_none": "هیچ",
-        "search": "جست‌وجو",
-        "search_placeholder": "فیلتر بر اساس نام، نوع، وضعیت…",
-        "filter": "دسته",
-        "all": "همه",
-        "share": "Share",
-        "activity": "لاگ فعالیت",
-        "status_ready": "آماده است. لینک Share را وارد کنید و اسکن را بزنید.",
-        "no_links": "حداقل یک لینک Share وارد کنید.",
-        "invalid_links": "برخی لینک‌ها نامعتبرند: {detail}",
-        "scanning": "در حال اسکن {count} لینک…",
-        "scan_done": "اسکن تمام شد: {ok} موفق، {bad} ناموفق.",
-        "exporting": "خروجی {current}/{total}: {url}",
-        "paused": "متوقف شد — دانلودها نگه داشته شدند. برای ادامه دکمه ادامه را بزنید.",
-        "resumed": "ادامه یافت.",
-        "cancelling": "در حال لغو — وضعیت برای ادامه حفظ می‌شود…",
-        "no_selection": "هیچ دارایی‌ای برای {url} انتخاب نشده است.",
-        "export_done": "خروجی تمام شد: {status}؛ تأییدشده {verified}/{selected}؛ در دسترس نبودن {unavailable}؛ ناموفق {failed}.",
-        "export_error": "خطای خروجی: {error}",
-        "scan_error": "خطای اسکن برای {url}: {error}",
-        "verify_result": "نتیجه بررسی {status} برای {target} (خطاها={errors}).",
-        "select": "انتخاب",
-        "asset_id": "شناسه",
-        "category": "دسته",
-        "kind": "نوع",
-        "variant": "نسخه",
-        "name": "نام",
-        "asset_status": "وضعیت",
-        "size": "حجم",
-        "reason": "دلیل",
-        "node": "گره",
-        "selected_summary": "{selected}/{total} دارایی انتخاب‌شده · {shown} نمایش",
-        "chip_assets": "{n} دارایی",
-        "chip_selected": "{n} انتخاب",
-        "chip_visible": "{n} نمایش",
-        "proxy_invalid": "پروکسی SOCKS5 به IP/میزبان و پورت ۱ تا ۶۵۵۳۵ نیاز دارد (فقط SOCKS5 پشتیبانی می‌شود).",
-        "formats_invalid": "حداقل یک فرمت انتخاب کنید.",
-        "resume_pick": "یک state.json یا پوشه خروجی برای ادامه انتخاب کنید",
-        "verify_pick": "پوشه خروجی یا ZIP برای بررسی انتخاب کنید",
-        "verify_pick_file": "فایل‌های ZIP (*.zip);;همه فایل‌ها (*.*)",
-        "cancelled": "لغو شد. وضعیت ناقص تا حد امکان حفظ شد.",
-        "gui_unavailable": "رابط گرافیکی در دسترس نیست: {reason}. نصب: python -m pip install -e \".[gui]\"",
-    },
 }
+
 
 
 @dataclass
@@ -251,8 +168,7 @@ class ShareInventory:
 class GuiController:
     """Headless-testable state/logic of the GUI (no Tk dependency)."""
 
-    def __init__(self, locale: str = "en") -> None:
-        self.locale = locale if locale in GUI_TEXT else "en"
+    def __init__(self) -> None:
         self.shares: list[ShareInventory] = []
         self.active_index: int = 0
         self.cancel_event = threading.Event()
@@ -265,16 +181,11 @@ class GuiController:
         self.last_state_path: Optional[str] = None
 
     def t(self, key: str, **kwargs: Any) -> str:
-        table = GUI_TEXT.get(self.locale) or GUI_TEXT["en"]
-        template = table.get(key) or GUI_TEXT["en"].get(key, key)
+        template = GUI_TEXT["en"].get(key, key)
         try:
             return template.format(**kwargs)
         except Exception:
             return template
-
-    def set_locale(self, locale: str) -> None:
-        if locale in GUI_TEXT:
-            self.locale = locale
 
     def add_scan(self, url: str, inventory: Optional[dict[str, Any]], error: Optional[str] = None) -> None:
         item = ShareInventory(url=url, inventory=inventory, error=error)
@@ -405,7 +316,6 @@ class GuiController:
         concurrency: int = 4,
         timeout: float = 60.0,
         retries: int = 3,
-        locale: Optional[str] = None,
         api_base: str = "https://chatgpt.com",
         allow_private_network: bool = False,
         browser_fallback: bool = True,
@@ -430,7 +340,7 @@ class GuiController:
             timeout=float(timeout),
             concurrency=int(concurrency),
             retries=int(retries),
-            locale=(locale or self.locale),
+            locale="en",
             non_interactive=True,
             extract_contents=extract,
             ocr_enabled=bool(ocr),
@@ -516,7 +426,6 @@ class ExporterApp:
         self.pdf_engine_var = tk.StringVar(value="")
         self.include_nodes_var = tk.StringVar(value="")
         self.exclude_nodes_var = tk.StringVar(value="")
-        self.locale_var = tk.StringVar(value=self.c.locale)
         self.fmt_vars: dict[str, Any] = {f: tk.BooleanVar(value=f in ("json", "md", "html", "txt", "zip")) for f in SUPPORTED_FORMATS}
         self.extract_var = tk.BooleanVar(value=False)
         self.ocr_var = tk.BooleanVar(value=False)
@@ -535,7 +444,6 @@ class ExporterApp:
         self.root.minsize(1180, 760)
         _build_tree_style()
         self._build_ui()
-        self._apply_locale()
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
         self.root.after(100, self._poll)
 
@@ -619,9 +527,6 @@ class ExporterApp:
         self._chip(right, "pill_local", "#102a2b", "#5eead4").pack(side="left", padx=4)
         self._chip(right, "pill_proxy", "#1b2348", "#a5b4fc").pack(side="left", padx=4)
         self._chip(right, "pill_safe", "#1a2b1f", "#86efac").pack(side="left", padx=4)
-        self.locale_seg = ctk.CTkSegmentedButton(right, values=["English", "فارسی"], command=self._on_locale_segment, font=self.font_small, height=32, corner_radius=10, fg_color=C["card"], selected_color=C["accent"], selected_hover_color=C["accent_hover"], unselected_color=C["card2"], unselected_hover_color=C["ghost_hover"], text_color=C["text"])
-        self.locale_seg.pack(side="left", padx=(14, 0))
-        self.locale_seg.set("فارسی" if self.c.locale == "fa" else "English")
 
         # Body: left controls + right dashboard
         body = ctk.CTkFrame(root, fg_color="transparent")
@@ -807,62 +712,6 @@ class ExporterApp:
         self._set_busy(False)
 
     # ---------------- localization / helpers ----------------
-    def _on_locale_segment(self, value: str) -> None:
-        self.locale_var.set("fa" if value == "فارسی" else "en")
-        self._change_locale()
-
-    def _apply_locale(self) -> None:
-        if hasattr(self, "brand_label"):
-            self.brand_label.configure(text=self.c.t("brand"))
-        self.root.title(self.c.t("title"))
-        for w, key in self._labels:
-            try:
-                w.configure(text=self.c.t(key))
-            except Exception:
-                pass
-        for w, key in self._buttons:
-            try:
-                w.configure(text=self.c.t(key))
-            except Exception:
-                pass
-        for w, key in self._checkbuttons:
-            try:
-                w.configure(text=self.c.t(key))
-            except Exception:
-                pass
-        for w, key in self._section_titles:
-            try:
-                w.configure(text=self.c.t(key))
-            except Exception:
-                pass
-        for key, w in getattr(self, "_chips", {}).items():
-            try:
-                w.configure(text=self.c.t(key))
-            except Exception:
-                pass
-        col_keys = {"select": "select", "assetId": "asset_id", "category": "category", "kind": "kind", "variant": "variant", "name": "name", "asset_status": "asset_status", "size": "size", "reason": "reason", "node": "node"}
-        for col in getattr(self, "_cols", ()):
-            try:
-                self.tree.heading(col, text=self.c.t(col_keys.get(col, col)))
-            except Exception:
-                pass
-        try:
-            self.search_entry.configure(placeholder_text=self.c.t("search_placeholder"))
-        except Exception:
-            pass
-        try:
-            self.locale_seg.set("فارسی" if self.locale_var.get() == "fa" else "English")
-        except Exception:
-            pass
-        self._update_share_combo()
-        self._refresh_tree()
-        if not self.c.busy:
-            self.status_var.set(self.c.t("status_ready"))
-
-    def _change_locale(self) -> None:
-        self.c.set_locale(self.locale_var.get())
-        self._apply_locale()
-
     def _log(self, msg: str) -> None:
         self.log_text.configure(state="normal")
         self.log_text.insert("end", msg + "\n")
@@ -998,7 +847,6 @@ class ExporterApp:
             transcribe=bool(self.transcribe_var.get()),
             whisper_model=self.whisper_var.get() or "small",
             pdf_engine=self.pdf_engine_var.get() or "",
-            locale=self.locale_var.get() or self.c.locale,
         )
 
     # ---------------- worker actions (same logic as Phase 1 thin GUI) ----------------
@@ -1035,7 +883,7 @@ class ExporterApp:
                 outcome = None
                 try:
                     outcome = scan_share(ref.canonical_url, cfg, cancel_event=self.c.cancel_event)
-                    inventory = scan_to_json(outcome, locale=cfg.locale)
+                    inventory = scan_to_json(outcome)
                     ok += 1
                     self.q.put(("scan_item", ref.canonical_url, inventory, None))
                 except ExporterError as exc:
@@ -1330,7 +1178,7 @@ class ExporterApp:
             pass
 
 
-def main(argv: Optional[list[str]] = None, *, initial_output: Optional[str] = None, locale: str = "en") -> int:
+def main(argv: Optional[list[str]] = None, *, initial_output: Optional[str] = None) -> int:
     """Launch the modern CustomTkinter GUI. Returns process exit code."""
     if ctk is None:
         print(f"GUI unavailable: customtkinter is not installed ({_CTK_IMPORT_ERROR}). Install with: python -m pip install -e \".[gui]\"", file=sys.stderr)
@@ -1341,7 +1189,7 @@ def main(argv: Optional[list[str]] = None, *, initial_output: Optional[str] = No
     except Exception as exc:
         print(f"GUI unavailable: could not open a display ({type(exc).__name__}: {exc}).", file=sys.stderr)
         return 1
-    controller = GuiController(locale=locale)
+    controller = GuiController()
     app = ExporterApp(root, controller, initial_output=initial_output or "exports")
     if argv:
         links = [a for a in argv if not a.startswith("-")]

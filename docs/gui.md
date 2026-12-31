@@ -4,18 +4,18 @@ The Phase 2 GUI is a modern dark dashboard built with **CustomTkinter** (optiona
 
 ```powershell
 python -m pip install -e ".[gui]"
-python -m gpt_full_exporter gui --output .\exports --locale en
+python -m gpt_full_exporter gui --output .\exports
 # or with the console script:
-gpt-full-exporter-gui --locale fa
+gpt-full-exporter-gui
 ```
 
 ## Design
 
 - Deep-navy background, rounded cards, violet/cyan/green accent palette, color-coded action buttons (violet export, amber pause, red cancel, cyan progress).
-- Header with brand badge, privacy/SOCKS5/offline badges and a one-click **English / فارسی** segmented toggle.
+- Header with brand badge and privacy/SOCKS5/offline badges (English-only UI, LTR).
 - Left scrollable control column: Source links → Output/archive/formats → **SOCKS5 proxy IP/host + Port only** → local extraction toggles (Extract / OCR / Transcribe, Whisper model, PDF engine) → render-only message/branch filter fields.
 - Right dashboard: Inventory card (Share selector, search, category filter, All/None, dark striped Treeview with checkbox-style selection cells, stat chips) and Run card (Export, Pause/Resume, Cancel, Resume state…, Verify…, Open folder/Report/ZIP), thin cyan progress bar, status line, activity log.
-- Localization: all labels/buttons/headings/tooltips are in `GUI_TEXT` with matching English/Persian keys.
+- English-only labels/buttons/headings/tooltips in `GUI_TEXT["en"]`; no RTL/Persian toggle.
 
 ## Features
 
@@ -28,6 +28,7 @@ gpt-full-exporter-gui --locale fa
 7. **Resume from state…**: pick `.state/state.json` or an export folder (works after moving the archive folder).
 8. **Verify…**: choose folder/ZIP and run the independent offline verifier, with a result dialog and log.
 9. **Open**: open archive folder, `report.md` or sibling ZIP after a completed/partial export.
+10. **Localized UI**: English-only (LTR), no RTL/Persian language toggle.
 10. **Security**: no telemetry/cloud; no downloader logic in GUI; proxy credentials are not stored; everything runs locally.
 
 ## Automated verification
@@ -35,9 +36,9 @@ gpt-full-exporter-gui --locale fa
 - `tests/test_gui.py` — controller unit tests (selection logic, filters, SOCKS5 IP/port validation, localization, view spec) and a Tk/CustomTkinter smoke test (skipped when CustomTkinter/display is unavailable).
 - Live GUI automation executed on Windows 10: launched CustomTkinter app, entered a live public Share URL + `127.0.0.1:10808` SOCKS5 fields, clicked Scan and Export through the actual UI queue/threads, obtained verified counts (7 verified / 4 unavailable at source), screenshot captured to private `.private/gui-run/gui-screenshot.png`.
 - Optional dependency: if `customtkinter` is missing, `gui` returns a clear install hint; CLI/tests for the core do not require it.
+- Standalone build: `packaging\windows\build_windows.ps1` produces `gpt-full-exporter.exe`, `gpt-full-exporter-gui.exe`, a portable ZIP and (with Inno Setup) `GPT-Full-Exporter-Setup-0.3.0.exe`.
 
 ## Not included yet
 
 - Installer/MSI packaging, auto-update, signed builds.
 - Drag-and-drop links, per-asset grouping trees, pause on scan/finalization (pause currently applies to downloads).
-- True right-to-left widget mirroring (text is RTL and Persian labels update; Tk/CustomTkinter grid layout itself is not mirrored).

@@ -1,11 +1,11 @@
-# آزمون مصنوعی Share — Full Export
+# Synthetic Share test — Full Export
 
 - **Source:** https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
 - **Conversation ID:** 11111111-2222-3333-4444-555555555555
 - **Model:** synthetic-model
 - **Created:** 1700000000.0
 - **Updated:** 1700000100.0
-- **Rendered:** 2026-12-31T14:22:11.009Z
+- **Rendered:** 2026-12-31T15:35:09.161Z
 - **Nodes:** 13 total / 12 on current path / 1 off-path / 1 branch(es)
 
 > This file contains the visible conversation followed by all other accessible nodes (thinking/reasoning summaries, tool calls/outputs, hidden messages, code, branches, unknown content) in collapsible sections. Exact raw data lives in `raw/share-response.json` and normalized `conversation.json`; signed URLs are redacted.
@@ -14,7 +14,7 @@
 
 ### User
 
-سلام دنیا 👋
+Hello world 👋
 Second line with **bold** and `code`.
 
 **Attachments / files:**
@@ -187,7 +187,7 @@ Alternative branch answer
 
 ## References and links (unique)
 
-- <http://127.0.0.1:31995/media/pic.png> — text_url (1 occurrence(s))
+- <http://127.0.0.1:38796/media/pic.png> — text_url (1 occurrence(s))
 - <https://example.com/page> — text_url (1 occurrence(s))
 - <https://example.com/result> — search_result (1 occurrence(s))
 - <https://example.org/article> — webpage:grouped_webpages (1 occurrence(s))

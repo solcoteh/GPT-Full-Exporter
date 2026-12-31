@@ -1,17 +1,17 @@
-# آزمون مصنوعی Share
+# Synthetic Share test
 
 - **Source:** https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
 - **Model:** synthetic-model
 - **Conversation ID:** 11111111-2222-3333-4444-555555555555
 - **Created:** 1700000000.0
 - **Updated:** 1700000100.0
-- **Rendered:** 2026-12-31T14:22:11.008Z
+- **Rendered:** 2026-12-31T15:35:09.161Z
 
 > Offline readable view. File references point to local files only when they were verified and archived. See `conversation.md` for extended/internal data, `manifest.json` for the full inventory, `links.json` for all references, and `report.json` for coverage and limitations.
 
 ## User
 
-سلام دنیا 👋
+Hello world 👋
 Second line with **bold** and `code`.
 
 **Attachments / files:**

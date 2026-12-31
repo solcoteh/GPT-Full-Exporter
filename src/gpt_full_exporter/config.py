@@ -49,6 +49,7 @@ class ExportConfig:
     keep_page_snapshot: bool = True
     browser_fallback: bool = True
     force_browser_fallback: bool = False  # advanced/diagnostic: skip API+HTML and exercise browser fallback
+    force_dom_fallback: bool = False      # advanced/diagnostic: browser fallback + skip JSON fetch, use DOM text only
     pdf_engine: Optional[str] = None
     # Safe, configurable limits for optional archive extraction.
     max_extract_bytes: int = 200 * 1024 * 1024
@@ -78,8 +79,8 @@ class ExportConfig:
             raise ConfigError("invalid_argument", "timeout must be positive")
         if not (0 <= int(self.retries) <= 10):
             raise ConfigError("invalid_argument", "retries must be between 0 and 10")
-        if self.locale not in ("en", "fa"):
-            raise ConfigError("invalid_argument", "locale must be 'en' or 'fa'")
+        if self.locale not in ("en",):
+            raise ConfigError("invalid_argument", "This release is English-only; locale must be 'en'")
         proxy = normalize_proxy(self.proxy)
         if proxy:
             scheme = urlsplit(proxy).scheme.lower()
@@ -127,6 +128,7 @@ class ExportConfig:
             "keep_page_snapshot": self.keep_page_snapshot,
             "browser_fallback": self.browser_fallback,
             "force_browser_fallback": self.force_browser_fallback,
+            "force_dom_fallback": self.force_dom_fallback,
             "max_extract_bytes": self.max_extract_bytes,
             "max_extract_files": self.max_extract_files,
             "max_extract_depth": self.max_extract_depth,

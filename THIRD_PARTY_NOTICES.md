@@ -7,14 +7,15 @@ The following third-party components are used at runtime/build (direct or transi
 | Component | Version verified | Use | License | Attribution / upstream |
 |---|---|---|---|---|
 | requests | 2.34.2 | HTTP client | Apache-2.0 | Python Requests project |
-| urllib3 | 2.7.0 | HTTP transport for requests | MIT | urllib3 project |
-| certifi | 2026.7.22 | Mozilla CA bundle for TLS verification | MPL-2.0 | certifi project |
+| urllib3 | 2.8.0 | HTTP transport for requests | MIT | urllib3 project |
+| certifi | 2026.10.18 | Mozilla CA bundle for TLS verification | MPL-2.0 | certifi project |
 | charset-normalizer | 3.5.1 | Encoding detection | MIT | charset-normalizer project |
 | idna | 3.19 | IDNA handling | BSD-3-Clause | idna project |
 | PySocks (optional `socks`) | 1.7.1 | SOCKS5 proxy transport | BSD-3-Clause (metadata: BSD) | PySocks project |
 | playwright (optional `browser`/`pdf`) | 1.65.2 | Browser fallback and PDF via local browser | Apache-2.0 | Microsoft Playwright |
 | greenlet (playwright dep) | 3.5.6 | Playwright sync API | MIT AND PSF-2.0 | greenlet project |
 | pypdf (optional `pdf-text`) | 7.2.0 | PDF text extraction | BSD-3-Clause | pypdf project |
+| pymupdf (optional `pdf-ocr`) | 2.2 | Render PDF pages for local OCR | AGPL-3.0 or commercial (per PyMuPDF license) | Artifex / PyMuPDF |
 | py7zr (optional `7z`) | 1.1.4 | 7z extraction | LGPL-2.1-or-later | py7zr project |
 | faster-whisper (optional `media`) | 1.2.1 | Local audio/video transcription | MIT | SYSTRAN / faster-whisper project |
 | ctranslate2 (transitive) | 4.9.5 | Whisper inference backend | MIT | OpenNMT / CTranslate2 |

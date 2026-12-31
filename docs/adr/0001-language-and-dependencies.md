@@ -17,7 +17,7 @@ The product must run on Windows 10/11 first, archive arbitrary-size files with b
 | Browser automation / PDF | Playwright is first-class | Playwright Python drives the same Chromium/Edge engine; local PDF verified | Possible via CDP/headless Chrome, more integration work | Possible via Chrome DevTools Protocol, more work |
 | Tests and fixtures | Jest/Vitest good; ESM/build config adds moving parts | `unittest` built in; local `http.server` mock; zero extra test dependency; easy subprocess-free tests | Built-in tests; compile-time safety valuable | Built-in tests; compile-time safety |
 | Dependency/supply-chain footprint | `node_modules` large; bundling and native deps for desktop | Tiny runtime dependency (`requests`), optional extras only when used | Cargo crates + native TLS/ring; compile times | Go modules; static binary |
-| Windows compatibility | Good, but Node runtime/version management and path quirks | Good; tested on Windows 10 Pro (build 19045) + CPython 3.14.7; UTF-8/Persian console issues handled explicitly | Cross-compile easy; TLS backend choices | Cross-compile easy |
+| Windows compatibility | Good, but Node runtime/version management and path quirks | Good; tested on Windows 10 Pro (build 19045) + CPython 3.14.7; explicit UTF-8 console handling | Cross-compile easy; TLS backend choices | Cross-compile easy |
 | Core reuse for GUI / extensions | GUI (Electron/Tauri) and browser extension can share pure TS; but core might become coupled to Node APIs | GUI can bundle Python (PyInstaller/Nuitka/Briefcase) or talk to a local core process; browser extensions always need a bridge; pure modules are isolated | GUI via Tauri; extension still needs native host; slower iteration | GUI via Wails; extension needs native host |
 | Iteration speed for research-heavy schema discovery | Fast | Fast, no compile step, excellent ad-hoc data inspection | Slower compile/debug cycle | Fast compile, more verbose |
 | Packaging/simple install for Phase 1 CLI | Requires Node runtime + npm install | `pip install -e .` / wheel; optional Playwright browser reuse of installed Edge on Windows | Single binary attractive but build toolchain required | Single binary attractive |
@@ -27,8 +27,9 @@ The product must run on Windows 10/11 first, archive arbitrary-size files with b
 Use **Python 3.10+** (Phase 1 core + Phase 2 GUI) with:
 
 - **Runtime dependency:** `requests>=2.31,<3` (only mandatory third-party package).
-- **Optional extras:** `PySocks>=1.7.1,<2` for SOCKS5; `playwright>=1.40,<2` for optional PDF and browser fallback; `pypdf>=4,<8` for PDF text; `py7zr>=0.20,<2` for 7z; `faster-whisper>=1,<2` for local transcription; `customtkinter>=5.2,<7` for the modern GUI.
-- **External local tools (not bundled):** Tesseract OCR executable for `--ocr`; `UnRAR`/`unrar` for RAR; Edge/Chrome/Chromium for Playwright; optional `ffmpeg` fallback (bundled `imageio-ffmpeg` is normally available through faster-whisper dependencies).
+- **Optional extras:** `PySocks>=1.7.1,<2` for SOCKS5; `playwright>=1.40,<2` for optional PDF and browser fallback; `pypdf>=4,<8` for PDF text; `pymupdf>=1.24,<3` for PDF-page OCR rendering; `py7zr>=0.20,<2` for 7z; `faster-whisper>=1,<2` for local transcription; `customtkinter>=5.2,<7` for the modern GUI.
+- **External local tools (not bundled):** Tesseract OCR executable for `--ocr`; `UnRAR`/`unrar` for RAR; Edge/Chrome/Chromium for Playwright; optional `ffmpeg` fallback (bundled `imageio-ffmpeg` is normally available through faster-whisper dependencies). Build-time only: PyInstaller and Inno Setup for the Windows portable/installer build.
+- **Language:** English-only UI, docs and CLI messages (owner decision, 0.3.0); no Persian/RTL localization. Arbitrary source message text is preserved losslessly.
 - **Standard library** for JSON, hashing, ZIP/ZIP64, HTTP mock server, tests (`unittest`), HTML/Markdown escaping/rendering and subprocess-free orchestration.
 - CLI entry point `gpt-full-exporter` (`python -m gpt_full_exporter` equivalent).
 

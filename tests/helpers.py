@@ -109,7 +109,7 @@ def make_synthetic_fixture(base_url: str, sid: str = "11111111-2222-3333-4444-55
         {"id": "file_up_weird", "name": "weird:name?.txt", "mime_type": "text/plain", "size": len(b"weird filename"), "source": "local"},
         {"id": "file_up_reserved", "name": "CON.txt", "mime_type": "text/plain", "size": len(b"reserved windows name"), "source": "local"},
     ]
-    node("u1", "client-created-root", msg("m-u1", "user", {"content_type": "text", "parts": ["سلام دنیا 👋\nSecond line with **bold** and `code`."]}, md={"attachments": attachments_u1, "content_references": []}, ts=1.0), children["u1"])
+    node("u1", "client-created-root", msg("m-u1", "user", {"content_type": "text", "parts": ["Hello world 👋\nSecond line with **bold** and `code`."]}, md={"attachments": attachments_u1, "content_references": []}, ts=1.0), children["u1"])
     node("th1", "u1", msg("m-th1", "assistant", {"content_type": "thoughts", "thoughts": [{"summary": "Thinking **hard**", "content": "Thinking **hard**"}]}, ts=2.0), children["th1"])
     node("rec1", "th1", msg("m-rec1", "assistant", {"content_type": "reasoning_recap", "content": "Worked for 2s"}, ts=3.0), children["rec1"])
     node("hidden1", "rec1", msg("m-hidden1", "assistant", {"content_type": "text", "parts": ["internal hidden message"]}, hidden=True, ts=4.0), children["hidden1"])
@@ -142,7 +142,7 @@ def make_synthetic_fixture(base_url: str, sid: str = "11111111-2222-3333-4444-55
     node("a2", "u2", msg("m-a2", "assistant", {"content_type": "text", "parts": ["Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin)."]}, ts=8.0), children["a2"])
     node("alt1", "u1", msg("m-alt1", "assistant", {"content_type": "text", "parts": ["Alternative branch answer"]}, ts=9.0), children["alt1"])
     raw = {
-        "title": "آزمون مصنوعی Share",
+        "title": "Synthetic Share test",
         "conversation_id": sid,
         "current_node": "a2",
         "default_model_slug": "synthetic-model",

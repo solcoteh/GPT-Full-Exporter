@@ -1,20 +1,20 @@
-2026-12-31T14:22:10.768Z [INFO] Export started shareId=11111111-2222-3333-4444-555555555555 runId=40d8fab97f524393
-2026-12-31T14:22:10.798Z [INFO] Output directory: examples/synthetic-export
-2026-12-31T14:22:10.798Z [INFO] Selection: selected=18 excluded=0; formats=json,md,html,txt,zip
-2026-12-31T14:22:10.826Z [INFO] verified asset-0002 image.webp bytes=72 path=files/uploaded/image.webp
-2026-12-31T14:22:10.834Z [INFO] verified asset-0001 report.pdf bytes=400016 path=files/uploaded/report.pdf
-2026-12-31T14:22:10.895Z [INFO] verified asset-0003 doc.pdf bytes=400018 path=files/uploaded/doc.pdf
-2026-12-31T14:22:10.896Z [INFO] verified asset-0004 doc.pdf bytes=200016 path=files/uploaded/doc (2).pdf
-2026-12-31T14:22:10.904Z [WARN] unavailable asset-0005 blocked.txt reason=source_safety_check_failed
-2026-12-31T14:22:10.919Z [INFO] verified asset-0007 weird:name?.txt bytes=14 path=files/uploaded/weird_name_.txt
-2026-12-31T14:22:10.923Z [WARN] unavailable asset-0006 missing.png reason=file_not_found
-2026-12-31T14:22:10.938Z [INFO] verified asset-0008 CON.txt bytes=21 path=files/uploaded/_CON.txt
-2026-12-31T14:22:10.945Z [INFO] verified asset-0009 code_output_image bytes=72 path=files/generated/code_output_image.png
-2026-12-31T14:22:10.961Z [INFO] verified asset-0011 web-0011.webp bytes=72 path=assets/external-media/images/web-0011.webp
-2026-12-31T14:22:10.967Z [INFO] verified asset-0010 proposal.docx bytes=348 path=files/generated/proposal.docx
-2026-12-31T14:22:10.974Z [INFO] verified asset-0013 inline-431ced6916a2.png bytes=68 path=assets/inline/inline-431ced6916a2.png
-2026-12-31T14:22:10.977Z [INFO] verified asset-0012 web-0012.png bytes=68 path=assets/external-media/images/web-0012.png
-2026-12-31T14:22:10.988Z [INFO] verified asset-0014 web-0014.png bytes=74 path=assets/external-media/images/web-0014.png
-2026-12-31T14:22:10.992Z [INFO] verified asset-0015 web-0015.jpg bytes=22 path=assets/external-media/images/web-0015.jpg
-2026-12-31T14:22:11.001Z [INFO] verified asset-0016 web-0016.jpg bytes=27 path=assets/external-media/images/web-0016.jpg
-2026-12-31T14:22:11.021Z [INFO] Export finalized: status=partial verified=14/18 archive=synthetic-export
+2026-12-31T15:35:08.976Z [INFO] Export started shareId=11111111-2222-3333-4444-555555555555 runId=6683e2c23ca843ee
+2026-12-31T15:35:08.994Z [INFO] Output directory: examples/synthetic-export
+2026-12-31T15:35:08.995Z [INFO] Selection: selected=18 excluded=0; formats=json,md,html,txt,zip
+2026-12-31T15:35:09.019Z [INFO] verified asset-0002 image.webp bytes=72 path=files/uploaded/image.webp
+2026-12-31T15:35:09.032Z [INFO] verified asset-0001 report.pdf bytes=400016 path=files/uploaded/report.pdf
+2026-12-31T15:35:09.049Z [INFO] verified asset-0003 doc.pdf bytes=400018 path=files/uploaded/doc.pdf
+2026-12-31T15:35:09.055Z [WARN] unavailable asset-0005 blocked.txt reason=source_safety_check_failed
+2026-12-31T15:35:09.062Z [WARN] unavailable asset-0006 missing.png reason=file_not_found
+2026-12-31T15:35:09.065Z [INFO] verified asset-0004 doc.pdf bytes=200016 path=files/uploaded/doc (2).pdf
+2026-12-31T15:35:09.082Z [INFO] verified asset-0008 CON.txt bytes=21 path=files/uploaded/_CON.txt
+2026-12-31T15:35:09.090Z [INFO] verified asset-0007 weird:name?.txt bytes=14 path=files/uploaded/weird_name_.txt
+2026-12-31T15:35:09.100Z [INFO] verified asset-0009 code_output_image bytes=72 path=files/generated/code_output_image.png
+2026-12-31T15:35:09.115Z [INFO] verified asset-0010 proposal.docx bytes=348 path=files/generated/proposal.docx
+2026-12-31T15:35:09.122Z [INFO] verified asset-0011 web-0011.webp bytes=72 path=assets/external-media/images/web-0011.webp
+2026-12-31T15:35:09.127Z [INFO] verified asset-0013 inline-431ced6916a2.png bytes=68 path=assets/inline/inline-431ced6916a2.png
+2026-12-31T15:35:09.128Z [INFO] verified asset-0012 web-0012.png bytes=68 path=assets/external-media/images/web-0012.png
+2026-12-31T15:35:09.141Z [INFO] verified asset-0015 web-0015.jpg bytes=22 path=assets/external-media/images/web-0015.jpg
+2026-12-31T15:35:09.145Z [INFO] verified asset-0014 web-0014.png bytes=74 path=assets/external-media/images/web-0014.png
+2026-12-31T15:35:09.153Z [INFO] verified asset-0016 web-0016.jpg bytes=27 path=assets/external-media/images/web-0016.jpg
+2026-12-31T15:35:09.173Z [INFO] Export finalized: status=partial verified=14/18 archive=synthetic-export
