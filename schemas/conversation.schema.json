@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/gpt-full-exporter/schemas/conversation.schema.json",
+  "title": "GPT-Full-Exporter normalized conversation.json",
+  "type": "object",
+  "required": ["schemaVersion", "exportVersion", "generatedAt", "documentType", "source", "rawSnapshot", "conversation", "nodes", "messages", "assets", "acquisition"],
+  "properties": {
+    "schemaVersion": {"const": "gpt-full-exporter.conversation.v1"},
+    "exportVersion": {"type": "string"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "documentType": {"const": "normalized_conversation"},
+    "source": {
+      "type": "object",
+      "required": ["provider", "shareId", "shareUrl", "conversationId"],
+      "properties": {
+        "provider": {"const": "chatgpt_share"},
+        "shareId": {"type": "string"},
+        "shareUrl": {"type": "string", "format": "uri"},
+        "conversationId": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "rawSnapshot": {
+      "type": "object",
+      "required": ["path", "bytes", "sha256", "exactServerBytes", "acquisitionMethod", "parserVersion"],
+      "additionalProperties": true
+    },
+    "conversation": {
+      "type": "object",
+      "required": ["id", "title", "currentNode", "currentPath", "currentPathLength", "totalNodes", "offPathNodes", "branchCount", "branches", "counts"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]},
+        "currentNode": {"type": ["string", "null"]},
+        "currentPath": {"type": "array", "items": {"type": "string"}},
+        "currentPathLength": {"type": "integer", "minimum": 0},
+        "totalNodes": {"type": "integer", "minimum": 0},
+        "offPathNodes": {"type": "integer", "minimum": 0},
+        "branchCount": {"type": "integer", "minimum": 0},
+        "branches": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+        "counts": {
+          "type": "object",
+          "required": ["totalNodes", "currentPathNodes", "offPathNodes", "branchCount", "path", "all"],
+          "properties": {
+            "totalNodes": {"type": "integer", "minimum": 0},
+            "currentPathNodes": {"type": "integer", "minimum": 0},
+            "offPathNodes": {"type": "integer", "minimum": 0},
+            "branchCount": {"type": "integer", "minimum": 0},
+            "path": {"type": "object", "additionalProperties": true},
+            "all": {"type": "object", "additionalProperties": true},
+            "warnings": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nodeId", "parent", "children", "content", "onCurrentPath", "category"],
+        "properties": {
+          "nodeId": {"type": "string"},
+          "parent": {"type": ["string", "null"]},
+          "children": {"type": "array", "items": {"type": "string"}},
+          "messageId": {"type": ["string", "null"]},
+          "role": {"type": ["string", "null"]},
+          "contentType": {"type": ["string", "null"]},
+          "category": {"type": "string"},
+          "hidden": {"type": "boolean"},
+          "text": {"type": "string"},
+          "parts": {"type": "array"},
+          "content": {"type": ["object", "array", "string", "number", "boolean", "null"]},
+          "onCurrentPath": {"type": "boolean"},
+          "unknownContentType": {"type": "boolean"},
+          "assetIds": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "messages": {
+      "type": "array",
+      "description": "Flattened message records in deterministic traversal order (current path first, then off-path nodes).",
+      "items": {
+        "type": "object",
+        "required": ["nodeId", "role", "contentType", "category", "text"],
+        "properties": {
+          "nodeId": {"type": "string"},
+          "messageId": {"type": ["string", "null"]},
+          "role": {"type": ["string", "null"]},
+          "contentType": {"type": ["string", "null"]},
+          "category": {"type": "string"},
+          "text": {"type": "string"},
+          "assetIds": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "logicalMediaGroups": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "assetStats": {"type": "object", "additionalProperties": true},
+    "acquisition": {"type": "object", "additionalProperties": true},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

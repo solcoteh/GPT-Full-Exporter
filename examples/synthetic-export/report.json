@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "gpt-full-exporter.report.v1",
+  "exportVersion": "0.2.0",
+  "generatedAt": "2026-12-31T14:22:11.014Z",
+  "run": {
+    "runId": "40d8fab97f524393",
+    "toolVersion": "0.2.0",
+    "startedAt": "2026-12-31T14:22:10.767Z",
+    "completedAt": "2026-12-31T14:22:11.014Z",
+    "cancelled": false,
+    "archiveName": "synthetic-export",
+    "exportDir": "examples/synthetic-export",
+    "formatsRequested": [
+      "json",
+      "md",
+      "html",
+      "txt",
+      "zip"
+    ],
+    "config": {
+      "output_root": "examples",
+      "archive_name": "synthetic-export",
+      "formats": [
+        "json",
+        "md",
+        "html",
+        "txt",
+        "zip"
+      ],
+      "proxy": null,
+      "timeout": 8.0,
+      "connect_timeout": 15.0,
+      "concurrency": 2,
+      "retries": 1,
+      "request_delay": 0.0,
+      "locale": "en",
+      "extract_contents": false,
+      "ocr_enabled": false,
+      "transcribe_media": false,
+      "whisper_model": "small",
+      "strict_verify": true,
+      "keep_page_snapshot": true,
+      "browser_fallback": false,
+      "force_browser_fallback": false,
+      "max_extract_bytes": 209715200,
+      "max_extract_files": 5000,
+      "max_extract_depth": 3,
+      "max_compression_ratio": 100,
+      "extract_limits_note": "credentials are never persisted; pass --proxy again on resume if needed"
+    }
+  },
+  "source": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "title": "آزمون مصنوعی Share",
+    "acquisitionMethod": "structured_public_api",
+    "rawSha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "rawBytes": 6942,
+    "rawExactServerBytes": true
+  },
+  "resultStatus": "partial",
+  "resultReasons": [
+    "selected_assets_unavailable_at_source",
+    "selected_assets_reference_only",
+    "reason:sandbox_path_without_file_id",
+    "reason:source_safety_check_failed",
+    "reason:file_not_found"
+  ],
+  "resultStatusDefinition": {
+    "complete_within_discovered_scope": "Every selected asset in the discovered public-share scope is verified. This does not claim completeness of private, deleted, redacted or otherwise unavailable content.",
+    "partial": "At least one selected asset is unavailable, failed, partial or reference_only, or the export was cancelled, or all assets were excluded by selection. Excluded assets are outside the selected scope and are reported as a limitation.",
+    "unavailable": "The share itself or required data is not accessible.",
+    "failed": "A fatal operational error prevented an archive from being built."
+  },
+  "selection": {
+    "spec": {
+      "selected": 18,
+      "excluded": 0,
+      "excludedIds": [],
+      "excludedReasons": {},
+      "warnings": [],
+      "scopeNote": "Result status applies to the selected scope only. Excluded assets are never counted as verified."
+    },
+    "view": {
+      "spec": {
+        "includeNodes": [],
+        "excludeNodes": [],
+        "mode": "all",
+        "scopeNote": "Render-only selection. Raw JSON, normalized conversation.json, manifest inventory and archived files remain complete."
+      },
+      "filtered": false,
+      "includeNodeIds": [],
+      "excludeNodeIds": [],
+      "removedSubtreeNodeIds": [],
+      "activeNodeIds": [
+        "client-created-root",
+        "u1",
+        "th1",
+        "rec1",
+        "hidden1",
+        "preamble1",
+        "tool1",
+        "unknown1",
+        "meta1",
+        "a1",
+        "u2",
+        "a2",
+        "alt1"
+      ],
+      "activeNodeCount": 13,
+      "totalNodeCount": 13,
+      "warnings": []
+    }
+  },
+  "counts": {
+    "assetsTotal": 18,
+    "assetsSelected": 18,
+    "assetsExcludedByUser": 0,
+    "assetsVerified": 14,
+    "assetsUnavailable": 2,
+    "assetsFailed": 0,
+    "assetsPartial": 0,
+    "assetsReferenceOnly": 2,
+    "assetsDiscoveredNotProcessed": 0,
+    "statusCountsAll": {
+      "reference_only": 2,
+      "unavailable": 2,
+      "verified": 14
+    },
+    "statusCountsSelected": {
+      "reference_only": 2,
+      "unavailable": 2,
+      "verified": 14
+    },
+    "categoryCounts": {
+      "generated": 4,
+      "inline": 1,
+      "uploaded": 8,
+      "web_media": 5
+    },
+    "kindCounts": {
+      "archive": 1,
+      "document": 4,
+      "image": 9,
+      "text": 3,
+      "unknown": 1
+    },
+    "distinctContentHashes": 12,
+    "selectedKnownBytes": 1000743,
+    "selectedUnknownSizeAssets": 5,
+    "downloadedBytes": 1000908,
+    "bytesByStatus": {
+      "verified": 1000908
+    },
+    "linksOccurrences": 6,
+    "uniqueLinkUrls": 6,
+    "logicalMediaGroups": 2,
+    "discoveryStats": {
+      "assets": 18,
+      "logicalMediaGroups": 2,
+      "webMediaAssets": 5,
+      "inlineAssets": 1,
+      "fileAssets": 10,
+      "referenceOnlyAssets": 2,
+      "linksOccurrences": 6,
+      "uniqueLinkUrls": 6,
+      "categories": {
+        "generated": 4,
+        "inline": 1,
+        "uploaded": 8,
+        "web_media": 5
+      },
+      "kinds": {
+        "archive": 1,
+        "document": 4,
+        "image": 9,
+        "text": 3,
+        "unknown": 1
+      },
+      "statuses": {
+        "reference_only": 2,
+        "unavailable": 2,
+        "verified": 14
+      },
+      "variantRoles": {
+        "full": 1,
+        "image": 1,
+        "search_thumbnail": 1,
+        "thumbnail": 2
+      },
+      "fileReferenceOccurrences": 12,
+      "sandboxOccurrences": 3
+    },
+    "referenceCount": 12
+  },
+  "coverage": {
+    "formulaAssetCoverage": "verified_selected_assets / selected_assets",
+    "formulaDownloadableCoverage": "verified_selected_downloadable_assets / selected_downloadable_assets (reference_only excluded from denominator)",
+    "formulaKnownByteCoverage": "sum(actual_bytes_of_verified_selected_with_known_declared_size) / sum(declared_bytes_of_selected_with_known_size); null when no selected asset has a declared size. Assets whose declared size is unknown at discovery (for example web media) are excluded from both numerator and denominator.",
+    "assetCoverage": 0.777778,
+    "downloadableAssetCoverage": 0.875,
+    "knownByteCoverage": 0.999902,
+    "denominatorScope": "assets discovered in the public share snapshot only; not private/deleted/redacted content"
+  },
+  "conversation": {
+    "nodes": 13,
+    "currentPathNodes": 12,
+    "offPathNodes": 1,
+    "branches": 1,
+    "messageCounts": {
+      "nodes": 12,
+      "nodesWithMessage": 11,
+      "userMessages": 2,
+      "visibleUserMessages": 2,
+      "assistantFinal": 2,
+      "assistantInterim": 2,
+      "thoughts": 1,
+      "reasoningRecaps": 1,
+      "toolMessages": 1,
+      "hidden": 2,
+      "metadataContextNodes": 1,
+      "codeNodes": 0,
+      "executionOutputNodes": 0,
+      "unknownContentTypeNodes": 1,
+      "emptyTextNodes": 2,
+      "contentTypes": {
+        "execution_output": 1,
+        "model_editable_context": 1,
+        "multimodal_text": 1,
+        "mystery_card": 1,
+        "reasoning_recap": 1,
+        "text": 5,
+        "thoughts": 1
+      },
+      "categories": {
+        "assistant_final": 2,
+        "assistant_interim": 2,
+        "context_metadata": 1,
+        "other": 1,
+        "reasoning_recap": 1,
+        "thoughts": 1,
+        "tool_message": 1,
+        "user_message": 2
+      }
+    },
+    "messageCountsAllNodes": {
+      "nodes": 13,
+      "nodesWithMessage": 12,
+      "userMessages": 2,
+      "visibleUserMessages": 2,
+      "assistantFinal": 3,
+      "assistantInterim": 2,
+      "thoughts": 1,
+      "reasoningRecaps": 1,
+      "toolMessages": 1,
+      "hidden": 2,
+      "metadataContextNodes": 1,
+      "codeNodes": 0,
+      "executionOutputNodes": 0,
+      "unknownContentTypeNodes": 1,
+      "emptyTextNodes": 2,
+      "contentTypes": {
+        "execution_output": 2,
+        "model_editable_context": 2,
+        "multimodal_text": 2,
+        "mystery_card": 2,
+        "reasoning_recap": 2,
+        "text": 11,
+        "thoughts": 2
+      },
+      "categories": {
+        "assistant_final": 5,
+        "assistant_interim": 4,
+        "context_metadata": 2,
+        "other": 2,
+        "reasoning_recap": 2,
+        "thoughts": 2,
+        "tool_message": 2,
+        "user_message": 4
+      },
+      "unknownContentTypeNames": [
+        "mystery_card"
+      ]
+    },
+    "unknownContentTypes": {
+      "mystery_card": 2
+    }
+  },
+  "formats": {
+    "md": "ok",
+    "txt": "ok",
+    "html": "ok",
+    "json": "ok"
+  },
+  "pdf": null,
+  "zip": {
+    "requested": true,
+    "targetName": "synthetic-export.zip",
+    "note": "ZIP created after report/checksums; verify separately."
+  },
+  "extraction": null,
+  "acquisition": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "method": "structured_public_api",
+    "parserVersion": "chatgpt-share-parser/1",
+    "rawBytes": 6942,
+    "rawSha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "rawExactServerBytes": true,
+    "pageHtmlBytes": 47,
+    "pageHtmlSha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+    "attempts": [
+      {
+        "method": "structured_public_api",
+        "attemptedAt": "2026-12-31T14:22:10.773Z",
+        "durationMs": 4,
+        "status": "success",
+        "httpStatus": 200,
+        "errorCode": null,
+        "error": null,
+        "bytes": 6942,
+        "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+        "parserVersion": "chatgpt-share-parser/1",
+        "acquisitionVersion": "chatgpt-share-acquisition/1"
+      },
+      {
+        "method": "html_page_snapshot",
+        "attemptedAt": "2026-12-31T14:22:10.793Z",
+        "durationMs": 20,
+        "status": "success",
+        "httpStatus": 200,
+        "errorCode": null,
+        "error": null,
+        "bytes": 47,
+        "sha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+        "parserVersion": "chatgpt-share-parser/1",
+        "acquisitionVersion": "chatgpt-share-acquisition/1"
+      }
+    ],
+    "warnings": []
+  },
+  "limitations": [
+    {
+      "code": "sandbox_path_without_file_id",
+      "count": 2,
+      "assetIds": [
+        "asset-0017",
+        "asset-0018"
+      ]
+    },
+    {
+      "code": "file_not_found",
+      "count": 1,
+      "assetIds": [
+        "asset-0006"
+      ]
+    },
+    {
+      "code": "source_safety_check_failed",
+      "count": 1,
+      "assetIds": [
+        "asset-0005"
+      ]
+    },
+    {
+      "code": "reference_only",
+      "count": 2,
+      "assetIds": [
+        "asset-0017",
+        "asset-0018"
+      ],
+      "note": "Reference preserved; no downloadable identity exposed by the share snapshot."
+    }
+  ],
+  "warnings": [],
+  "failingSelectedAssets": [
+    {
+      "assetId": "asset-0005",
+      "originalName": "blocked.txt",
+      "category": "uploaded",
+      "kind": "text",
+      "status": "unavailable",
+      "reasonCode": "source_safety_check_failed",
+      "reason": "Source refused to provide a download URL (safety_check_failed)",
+      "retryable": false,
+      "references": 1
+    },
+    {
+      "assetId": "asset-0006",
+      "originalName": "missing.png",
+      "category": "uploaded",
+      "kind": "image",
+      "status": "unavailable",
+      "reasonCode": "file_not_found",
+      "reason": "File resource not found in this share (HTTP 404)",
+      "retryable": false,
+      "references": 1
+    },
+    {
+      "assetId": "asset-0017",
+      "originalName": "missing.zip",
+      "category": "generated",
+      "kind": "archive",
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "reason": "Sandbox link found but no unique file identity is exposed in the share snapshot",
+      "retryable": false,
+      "references": 1
+    },
+    {
+      "assetId": "asset-0018",
+      "originalName": "other.bin",
+      "category": "generated",
+      "kind": "unknown",
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "reason": "Sandbox link found but no unique file identity is exposed in the share snapshot",
+      "retryable": false,
+      "references": 1
+    }
+  ],
+  "verification": {
+    "artifact": "verification.json",
+    "note": "See verification.json and run 'gpt-full-exporter verify' for independent verification."
+  }
+}

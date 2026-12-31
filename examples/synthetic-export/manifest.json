@@ -1,0 +1,1445 @@
+{
+  "schemaVersion": "gpt-full-exporter.manifest.v1",
+  "exportVersion": "0.2.0",
+  "generatedAt": "2026-12-31T14:22:11.016Z",
+  "runId": "40d8fab97f524393",
+  "source": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "originalInputUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "title": "آزمون مصنوعی Share",
+    "model": "synthetic-model",
+    "createTime": 1700000000.0,
+    "updateTime": 1700000100.0,
+    "conversationId": "11111111-2222-3333-4444-555555555555",
+    "isPublic": true,
+    "isTemporaryChat": null,
+    "languageHint": null
+  },
+  "archive": {
+    "name": "synthetic-export",
+    "exportDirName": "synthetic-export",
+    "formats": [
+      "json",
+      "md",
+      "html",
+      "txt",
+      "zip"
+    ],
+    "outputs": [
+      "README.fa.md",
+      "README.md",
+      "conversation.html",
+      "conversation.json",
+      "conversation.md",
+      "conversation.txt",
+      "conversation.visible.md",
+      "links.json",
+      "manifest.json",
+      "report.json",
+      "report.md"
+    ],
+    "createdAt": "2026-12-31T14:22:10.767Z",
+    "completedAt": "2026-12-31T14:22:11.016Z",
+    "resultStatus": "partial",
+    "resultReasons": [
+      "selected_assets_unavailable_at_source",
+      "selected_assets_reference_only",
+      "reason:sandbox_path_without_file_id",
+      "reason:source_safety_check_failed",
+      "reason:file_not_found"
+    ]
+  },
+  "selection": {
+    "includeTypes": [],
+    "excludeTypes": [],
+    "includeIds": [],
+    "excludeIds": [],
+    "mode": "all",
+    "view": {
+      "spec": {
+        "includeNodes": [],
+        "excludeNodes": [],
+        "mode": "all",
+        "scopeNote": "Render-only selection. Raw JSON, normalized conversation.json, manifest inventory and archived files remain complete."
+      },
+      "filtered": false,
+      "includeNodeIds": [],
+      "excludeNodeIds": [],
+      "removedSubtreeNodeIds": [],
+      "activeNodeIds": [
+        "client-created-root",
+        "u1",
+        "th1",
+        "rec1",
+        "hidden1",
+        "preamble1",
+        "tool1",
+        "unknown1",
+        "meta1",
+        "a1",
+        "u2",
+        "a2",
+        "alt1"
+      ],
+      "activeNodeCount": 13,
+      "totalNodeCount": 13,
+      "warnings": []
+    }
+  },
+  "counts": {
+    "conversation": {
+      "totalNodes": 13,
+      "currentPathNodes": 12,
+      "offPathNodes": 1,
+      "branchCount": 1,
+      "leafNodes": 2,
+      "path": {
+        "nodes": 12,
+        "nodesWithMessage": 11,
+        "userMessages": 2,
+        "visibleUserMessages": 2,
+        "assistantFinal": 2,
+        "assistantInterim": 2,
+        "thoughts": 1,
+        "reasoningRecaps": 1,
+        "toolMessages": 1,
+        "hidden": 2,
+        "metadataContextNodes": 1,
+        "codeNodes": 0,
+        "executionOutputNodes": 0,
+        "unknownContentTypeNodes": 1,
+        "emptyTextNodes": 2,
+        "contentTypes": {
+          "execution_output": 1,
+          "model_editable_context": 1,
+          "multimodal_text": 1,
+          "mystery_card": 1,
+          "reasoning_recap": 1,
+          "text": 5,
+          "thoughts": 1
+        },
+        "categories": {
+          "assistant_final": 2,
+          "assistant_interim": 2,
+          "context_metadata": 1,
+          "other": 1,
+          "reasoning_recap": 1,
+          "thoughts": 1,
+          "tool_message": 1,
+          "user_message": 2
+        }
+      },
+      "all": {
+        "nodes": 13,
+        "nodesWithMessage": 12,
+        "userMessages": 2,
+        "visibleUserMessages": 2,
+        "assistantFinal": 3,
+        "assistantInterim": 2,
+        "thoughts": 1,
+        "reasoningRecaps": 1,
+        "toolMessages": 1,
+        "hidden": 2,
+        "metadataContextNodes": 1,
+        "codeNodes": 0,
+        "executionOutputNodes": 0,
+        "unknownContentTypeNodes": 1,
+        "emptyTextNodes": 2,
+        "contentTypes": {
+          "execution_output": 2,
+          "model_editable_context": 2,
+          "multimodal_text": 2,
+          "mystery_card": 2,
+          "reasoning_recap": 2,
+          "text": 11,
+          "thoughts": 2
+        },
+        "categories": {
+          "assistant_final": 5,
+          "assistant_interim": 4,
+          "context_metadata": 2,
+          "other": 2,
+          "reasoning_recap": 2,
+          "thoughts": 2,
+          "tool_message": 2,
+          "user_message": 4
+        },
+        "unknownContentTypeNames": [
+          "mystery_card"
+        ]
+      },
+      "unknownContentTypes": {
+        "mystery_card": 2
+      },
+      "warnings": []
+    },
+    "assets": {
+      "total": 18,
+      "selected": 18,
+      "excluded": 0,
+      "statusCounts": {
+        "reference_only": 2,
+        "unavailable": 2,
+        "verified": 14
+      },
+      "categoryCounts": {
+        "generated": 4,
+        "inline": 1,
+        "uploaded": 8,
+        "web_media": 5
+      },
+      "kindCounts": {
+        "archive": 1,
+        "document": 4,
+        "image": 9,
+        "text": 3,
+        "unknown": 1
+      },
+      "verified": 14
+    },
+    "links": {
+      "occurrences": 6,
+      "uniqueUrls": 6,
+      "logicalMediaGroups": 2
+    }
+  },
+  "assets": [
+    {
+      "assetId": "asset-0001",
+      "identity": "file:file_up_pdf",
+      "sourceId": "file_up_pdf",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "report.pdf",
+      "names": [
+        "report.pdf"
+      ],
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sizeDeclared": 400016,
+      "sizeActual": 400016,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/report.pdf",
+      "expectedSha256": null,
+      "sha256": "74fd756b58d6daa521b3412004bbf18c10f55486146cb44a310c13d761fa0536",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 400016,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_pdf?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.803Z",
+        "completedAt": "2026-12-31T14:22:10.833Z",
+        "etag": "\"etag-file_up_pdf\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "application/pdf"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0002",
+      "identity": "file:file_up_img",
+      "sourceId": "file_up_img",
+      "category": "uploaded",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "image.webp",
+      "names": [
+        "image.webp"
+      ],
+      "mimeDeclared": "image/webp",
+      "mimeDetected": "image/webp",
+      "sizeDeclared": 72,
+      "sizeActual": 72,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/image.webp",
+      "expectedSha256": null,
+      "sha256": "b03fcdc0cf7e5c0d16fe5f2aee32efda1d00fdf6dfcb390437fd12caa24d1455",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "nodeId": "u2",
+          "source": "attachment",
+          "messageId": "m-u2",
+          "role": "user",
+          "attachmentSource": "local",
+          "width": 1,
+          "height": 1
+        },
+        {
+          "nodeId": "u2",
+          "source": "part_asset_pointer",
+          "messageId": "m-u2",
+          "role": "user",
+          "pointer": "sediment://file_up_img?shared_conversation_id=11111111-2222-3333-4444-555555555555",
+          "partType": "image_asset_pointer",
+          "width": 1,
+          "height": 1,
+          "variantRole": "image"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 72,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_img?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.805Z",
+        "completedAt": "2026-12-31T14:22:10.825Z",
+        "etag": "\"etag-file_up_img\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "image/webp"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment",
+          "part_asset_pointer"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0003",
+      "identity": "file:file_up_doc1",
+      "sourceId": "file_up_doc1",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "doc.pdf",
+      "names": [
+        "doc.pdf"
+      ],
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sizeDeclared": 400018,
+      "sizeActual": 400018,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/doc.pdf",
+      "expectedSha256": null,
+      "sha256": "fbe97376d735c81f847a6295e6a9fa88f903ec6b536a865cc003879a42a568c1",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 400018,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_doc1?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.827Z",
+        "completedAt": "2026-12-31T14:22:10.893Z",
+        "etag": "\"etag-file_up_doc1\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "application/pdf"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0004",
+      "identity": "file:file_up_doc2",
+      "sourceId": "file_up_doc2",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "doc.pdf",
+      "names": [
+        "doc.pdf"
+      ],
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sizeDeclared": 200016,
+      "sizeActual": 200016,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/doc (2).pdf",
+      "expectedSha256": null,
+      "sha256": "af50b50e991b334db2719e636a59d27fe7f12030810c4d77dc235536d846bb0c",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 200016,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_doc2?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.835Z",
+        "completedAt": "2026-12-31T14:22:10.894Z",
+        "etag": "\"etag-file_up_doc2\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "application/pdf"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0005",
+      "identity": "file:file_up_blocked",
+      "sourceId": "file_up_blocked",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "blocked.txt",
+      "names": [
+        "blocked.txt"
+      ],
+      "mimeDeclared": "text/plain",
+      "mimeDetected": null,
+      "sizeDeclared": 30,
+      "sizeActual": null,
+      "status": "unavailable",
+      "reasonCode": "source_safety_check_failed",
+      "reason": "Source refused to provide a download URL (safety_check_failed)",
+      "retryable": false,
+      "storagePath": null,
+      "expectedSha256": null,
+      "sha256": null,
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "httpStatus": 200,
+        "completedAt": "2026-12-31T14:22:10.902Z",
+        "errorCode": "source_safety_check_failed",
+        "error": "Source refused to provide a download URL (safety_check_failed)"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {}
+    },
+    {
+      "assetId": "asset-0006",
+      "identity": "file:file_up_missing",
+      "sourceId": "file_up_missing",
+      "category": "uploaded",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "missing.png",
+      "names": [
+        "missing.png"
+      ],
+      "mimeDeclared": "image/png",
+      "mimeDetected": null,
+      "sizeDeclared": 68,
+      "sizeActual": null,
+      "status": "unavailable",
+      "reasonCode": "file_not_found",
+      "reason": "File resource not found in this share (HTTP 404)",
+      "retryable": false,
+      "storagePath": null,
+      "expectedSha256": null,
+      "sha256": null,
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "httpStatus": 404,
+        "completedAt": "2026-12-31T14:22:10.919Z",
+        "errorCode": "file_not_found",
+        "error": "File resource not found in this share (HTTP 404)"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {}
+    },
+    {
+      "assetId": "asset-0007",
+      "identity": "file:file_up_weird",
+      "sourceId": "file_up_weird",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "weird:name?.txt",
+      "names": [
+        "weird:name?.txt"
+      ],
+      "mimeDeclared": "text/plain",
+      "mimeDetected": "text/plain",
+      "sizeDeclared": 14,
+      "sizeActual": 14,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/weird_name_.txt",
+      "expectedSha256": null,
+      "sha256": "edaca1c743a7fd508b648bb4243ede5a0cb52475157135a664bc975451f2b41b",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 14,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_weird?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.905Z",
+        "completedAt": "2026-12-31T14:22:10.917Z",
+        "etag": "\"etag-file_up_weird\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "text/plain"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0008",
+      "identity": "file:file_up_reserved",
+      "sourceId": "file_up_reserved",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "CON.txt",
+      "names": [
+        "CON.txt"
+      ],
+      "mimeDeclared": "text/plain",
+      "mimeDetected": "text/plain",
+      "sizeDeclared": 21,
+      "sizeActual": 21,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/uploaded/_CON.txt",
+      "expectedSha256": null,
+      "sha256": "dcd6f90ecd65e29d6d0b656cc33d7d4d3ddfed16fa2d2364baa10bf4e4e8e0e7",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "u1",
+          "source": "attachment",
+          "messageId": "m-u1",
+          "role": "user",
+          "attachmentSource": "local"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 21,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_up_reserved?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.920Z",
+        "completedAt": "2026-12-31T14:22:10.937Z",
+        "etag": "\"etag-file_up_reserved\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "text/plain"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "attachment"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0009",
+      "identity": "file:file_exec_img",
+      "sourceId": "file_exec_img",
+      "category": "generated",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "code_output_image",
+      "names": [
+        "code_output_image"
+      ],
+      "mimeDeclared": "image/png",
+      "mimeDetected": "image/png",
+      "sizeDeclared": 72,
+      "sizeActual": 72,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/generated/code_output_image.png",
+      "expectedSha256": null,
+      "sha256": "9bb640d81e700fefca1d9923761107b6d1a24de1f52bbfaa2bbcbf387af1ab9d",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "tool1",
+          "source": "execution_output_image",
+          "messageId": "m-tool1",
+          "role": "tool",
+          "pointer": "file-service://file_exec_img",
+          "width": 1,
+          "height": 1,
+          "variantRole": "image"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 72,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_exec_img?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.925Z",
+        "completedAt": "2026-12-31T14:22:10.942Z",
+        "etag": "\"etag-file_exec_img\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "image/png"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "execution_output_image"
+        ]
+      },
+      "extra": {},
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0010",
+      "identity": "file:file_gen_docx",
+      "sourceId": "file_gen_docx",
+      "category": "generated",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "proposal.docx",
+      "names": [
+        "proposal.docx"
+      ],
+      "mimeDeclared": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "mimeDetected": "application/zip",
+      "sizeDeclared": 348,
+      "sizeActual": 348,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "files/generated/proposal.docx",
+      "expectedSha256": null,
+      "sha256": "93f15f3e9ae995e125f8915da99c4c1de5f937ce6aa20cd55fac8d0376c8f4ed",
+      "sizeVerified": true,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "content_reference",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "attachmentSource": "my_files",
+          "referenceType": "file"
+        },
+        {
+          "nodeId": "a1",
+          "source": "sandbox",
+          "sandboxPath": "sandbox:/workspace/out/proposal.docx",
+          "name": "proposal.docx"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 348,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/cdn/file_gen_docx?REDACTED",
+        "startedAt": "2026-12-31T14:22:10.940Z",
+        "completedAt": "2026-12-31T14:22:10.965Z",
+        "etag": "\"etag-file_gen_docx\"",
+        "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT",
+        "contentTypeHeader": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "content_reference",
+          "sandbox"
+        ]
+      },
+      "extra": {
+        "sandboxPaths": [
+          "sandbox:/workspace/out/proposal.docx"
+        ]
+      },
+      "validation": {
+        "size": true,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0011",
+      "identity": "url:a57bfbd4e1026ec8804df5aa",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "thumbnail",
+      "parentMediaId": null,
+      "originalName": "web-0011.webp",
+      "names": [
+        "web-0011.webp"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": "image/webp",
+      "sizeDeclared": null,
+      "sizeActual": 72,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/external-media/images/web-0011.webp",
+      "expectedSha256": null,
+      "sha256": "b03fcdc0cf7e5c0d16fe5f2aee32efda1d00fdf6dfcb390437fd12caa24d1455",
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "content_reference:grouped_webpages:thumbnail_url",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "variantRole": "thumbnail",
+          "label": "Article"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": "http://127.0.0.1:31995/media/thumb.webp",
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 72,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/thumb.webp",
+        "startedAt": "2026-12-31T14:22:10.947Z",
+        "completedAt": "2026-12-31T14:22:10.959Z",
+        "etag": "\"media-thumb.webp\"",
+        "contentTypeHeader": "image/webp"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "content_reference:grouped_webpages:thumbnail_url"
+        ]
+      },
+      "extra": {
+        "variantRole": "thumbnail",
+        "sourceType": "content_reference:grouped_webpages:thumbnail_url",
+        "label": "Article"
+      },
+      "validation": {
+        "size": null,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0012",
+      "identity": "url:c52797ac50a0ce411a2f52cc",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "image",
+      "parentMediaId": null,
+      "originalName": "web-0012.png",
+      "names": [
+        "web-0012.png"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": "image/png",
+      "sizeDeclared": null,
+      "sizeActual": 68,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/external-media/images/web-0012.png",
+      "expectedSha256": null,
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "markdown_image",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "variantRole": "image",
+          "label": "web shot"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": "http://127.0.0.1:31995/media/pic.png",
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 68,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/pic.png",
+        "startedAt": "2026-12-31T14:22:10.963Z",
+        "completedAt": "2026-12-31T14:22:10.973Z",
+        "etag": "\"media-pic.png\"",
+        "contentTypeHeader": "image/png"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "markdown_image"
+        ]
+      },
+      "extra": {
+        "variantRole": "image",
+        "sourceType": "markdown_image",
+        "label": "web shot"
+      },
+      "validation": {
+        "size": null,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0013",
+      "identity": "inline:431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sourceId": null,
+      "category": "inline",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "inline-431ced6916a2.png",
+      "names": [
+        "inline-431ced6916a2.png"
+      ],
+      "mimeDeclared": "image/png",
+      "mimeDetected": "image/png",
+      "sizeDeclared": 68,
+      "sizeActual": 68,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/inline/inline-431ced6916a2.png",
+      "expectedSha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sizeVerified": true,
+      "hashVerified": true,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "markdown_image",
+          "messageId": "m-a1",
+          "role": "assistant"
+        },
+        {
+          "nodeId": "a1",
+          "source": "inline_data_url",
+          "messageId": "m-a1",
+          "role": "assistant"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {
+        "attempts": 1,
+        "httpStatus": null,
+        "bytesDownloaded": 68,
+        "resumed": false,
+        "source": "inline",
+        "completedAt": "2026-12-31T14:22:10.972Z",
+        "startedAt": "2026-12-31T14:22:10.972Z"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "markdown_image",
+          "inline_data_url"
+        ]
+      },
+      "extra": {
+        "inlineSource": "markdown_image",
+        "inlineMime": "image/png",
+        "label": "inline"
+      },
+      "validation": {
+        "size": true,
+        "hash": true,
+        "contentType": true,
+        "method": "inline-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0014",
+      "identity": "url:11fb60560431d35d0cde8d8b",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "search_thumbnail",
+      "parentMediaId": "search:a1:0:0",
+      "originalName": "web-0014.png",
+      "names": [
+        "web-0014.png"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": "image/png",
+      "sizeDeclared": null,
+      "sizeActual": 74,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/external-media/images/web-0014.png",
+      "expectedSha256": null,
+      "sha256": "149cde8756e17a49a339a378b4e237af58d0d0432ee335fec1249a09c97e254e",
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "search_result_thumbnail",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "variantRole": "search_thumbnail",
+          "label": "Search result"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": "http://127.0.0.1:31995/media/search.png",
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 74,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/search.png",
+        "startedAt": "2026-12-31T14:22:10.975Z",
+        "completedAt": "2026-12-31T14:22:10.986Z",
+        "etag": "\"media-search.png\"",
+        "contentTypeHeader": "image/png"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "search_result_thumbnail"
+        ]
+      },
+      "extra": {
+        "variantRole": "search_thumbnail",
+        "sourceType": "search_result_thumbnail",
+        "label": "Search result",
+        "logicalMediaId": "search:a1:0:0",
+        "sourcePageUrl": "https://example.com/result"
+      },
+      "validation": {
+        "size": null,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0015",
+      "identity": "url:a6d72b3c837e364563b16e06",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "full",
+      "parentMediaId": "widget:a1:comp-1:0",
+      "originalName": "web-0015.jpg",
+      "names": [
+        "web-0015.jpg"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": "image/jpeg",
+      "sizeDeclared": null,
+      "sizeActual": 22,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/external-media/images/web-0015.jpg",
+      "expectedSha256": null,
+      "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab",
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "image_widget:content_url",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "variantRole": "full",
+          "label": "Widget image"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": "http://127.0.0.1:31995/media/full.jpg",
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 22,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/full.jpg",
+        "startedAt": "2026-12-31T14:22:10.980Z",
+        "completedAt": "2026-12-31T14:22:10.989Z",
+        "etag": "\"media-full.jpg\"",
+        "contentTypeHeader": "image/jpeg"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "image_widget:content_url"
+        ]
+      },
+      "extra": {
+        "variantRole": "full",
+        "sourceType": "image_widget:content_url",
+        "label": "Widget image",
+        "logicalMediaId": "widget:a1:comp-1:0",
+        "title": "Widget image",
+        "imageSearchQuery": "test query",
+        "sourcePageUrl": "https://source.example/page",
+        "sourceOriginalUrl": "https://source.example/orig.png",
+        "componentName": "AsyncImageGroup",
+        "variantKey": "content_url"
+      },
+      "validation": {
+        "size": null,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0016",
+      "identity": "url:dddd66bd146c310c739bfb58",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "thumbnail",
+      "parentMediaId": "widget:a1:comp-1:0",
+      "originalName": "web-0016.jpg",
+      "names": [
+        "web-0016.jpg"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": "image/jpeg",
+      "sizeDeclared": null,
+      "sizeActual": 27,
+      "status": "verified",
+      "reasonCode": null,
+      "reason": null,
+      "retryable": false,
+      "storagePath": "assets/external-media/images/web-0016.jpg",
+      "expectedSha256": null,
+      "sha256": "d62610189b709e7221f3eaed499e9a397aff7c68c186fa458208d9629e0141a5",
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a1",
+          "source": "image_widget:thumbnail_url",
+          "messageId": "m-a1",
+          "role": "assistant",
+          "variantRole": "thumbnail",
+          "label": "Widget image"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": "http://127.0.0.1:31995/media/thumb.jpg",
+      "download": {
+        "attempts": 1,
+        "httpStatus": 200,
+        "bytesDownloaded": 27,
+        "resumed": false,
+        "rangeSupported": null,
+        "resolvedHost": "127.0.0.1",
+        "resolvedUrlRedacted": "http://127.0.0.1:31995/media/thumb.jpg",
+        "startedAt": "2026-12-31T14:22:10.990Z",
+        "completedAt": "2026-12-31T14:22:11.000Z",
+        "etag": "\"media-thumb.jpg\"",
+        "contentTypeHeader": "image/jpeg"
+      },
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "image_widget:thumbnail_url"
+        ]
+      },
+      "extra": {
+        "variantRole": "thumbnail",
+        "sourceType": "image_widget:thumbnail_url",
+        "label": "Widget image",
+        "logicalMediaId": "widget:a1:comp-1:0",
+        "title": "Widget image",
+        "imageSearchQuery": "test query",
+        "sourcePageUrl": "https://source.example/page",
+        "sourceOriginalUrl": "https://source.example/orig.png",
+        "componentName": "AsyncImageGroup",
+        "variantKey": "thumbnail_url"
+      },
+      "validation": {
+        "size": null,
+        "hash": null,
+        "contentType": true,
+        "method": "streaming-sha256+magic-bytes"
+      }
+    },
+    {
+      "assetId": "asset-0017",
+      "identity": "sandbox:/scratch/unknown/missing.zip",
+      "sourceId": null,
+      "category": "generated",
+      "kind": "archive",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "missing.zip",
+      "names": [
+        "missing.zip"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": null,
+      "sizeDeclared": null,
+      "sizeActual": null,
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "reason": "Sandbox link found but no unique file identity is exposed in the share snapshot",
+      "retryable": false,
+      "storagePath": null,
+      "expectedSha256": null,
+      "sha256": null,
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a2",
+          "source": "sandbox",
+          "sandboxPath": "sandbox:/scratch/unknown/missing.zip",
+          "name": "missing.zip"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {},
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "sandbox"
+        ]
+      },
+      "extra": {
+        "sandbox": true,
+        "sandboxPaths": [
+          "sandbox:/scratch/unknown/missing.zip"
+        ]
+      },
+      "validation": {}
+    },
+    {
+      "assetId": "asset-0018",
+      "identity": "sandbox:/scratch/unknown/other.bin",
+      "sourceId": null,
+      "category": "generated",
+      "kind": "unknown",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "other.bin",
+      "names": [
+        "other.bin"
+      ],
+      "mimeDeclared": null,
+      "mimeDetected": null,
+      "sizeDeclared": null,
+      "sizeActual": null,
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "reason": "Sandbox link found but no unique file identity is exposed in the share snapshot",
+      "retryable": false,
+      "storagePath": null,
+      "expectedSha256": null,
+      "sha256": null,
+      "sizeVerified": null,
+      "hashVerified": null,
+      "references": [
+        {
+          "nodeId": "a2",
+          "source": "sandbox",
+          "sandboxPath": "sandbox:/scratch/unknown/other.bin",
+          "name": "other.bin"
+        }
+      ],
+      "variants": [],
+      "sourceUrl": null,
+      "download": {},
+      "discovery": {
+        "firstSeenAt": null,
+        "sources": [
+          "sandbox"
+        ]
+      },
+      "extra": {
+        "sandbox": true,
+        "sandboxPaths": [
+          "sandbox:/scratch/unknown/other.bin"
+        ]
+      },
+      "validation": {}
+    }
+  ],
+  "logicalMediaGroups": [
+    {
+      "logicalMediaId": "search:a1:0:0",
+      "origin": "search_result_group",
+      "title": "Search result",
+      "sourcePageUrl": "https://example.com/result"
+    },
+    {
+      "logicalMediaId": "widget:a1:comp-1:0",
+      "origin": "generated_image_widget",
+      "componentId": "comp-1",
+      "componentName": "AsyncImageGroup",
+      "index": 0,
+      "title": "Widget image",
+      "imageSearchQuery": "test query",
+      "sourcePageUrl": "https://source.example/page",
+      "sourceOriginalUrl": "https://source.example/orig.png",
+      "sourceOriginalDownloaded": false
+    }
+  ],
+  "links": {
+    "path": "links.json",
+    "schemaVersion": "gpt-full-exporter.links.v1",
+    "occurrences": 6,
+    "uniqueUrls": 6,
+    "fileReferences": 22
+  },
+  "raw": {
+    "path": "raw/share-response.json",
+    "bytes": 6942,
+    "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "exactServerBytes": true,
+    "acquisitionMethod": "structured_public_api",
+    "parserVersion": "chatgpt-share-parser/1",
+    "pageHtml": {
+      "path": "raw/page.html",
+      "bytes": 47,
+      "sha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e"
+    }
+  },
+  "documents": {
+    "conversation": "conversation.json",
+    "visibleMarkdown": "conversation.visible.md",
+    "fullMarkdown": "conversation.md",
+    "html": "conversation.html",
+    "text": "conversation.txt",
+    "pdf": "conversation.pdf",
+    "reportJson": "report.json",
+    "reportMd": "report.md",
+    "links": "links.json",
+    "verification": "verification.json",
+    "checksums": "checksums.sha256"
+  },
+  "notes": [
+    "All paths are relative to the archive root and use forward slashes.",
+    "statusCounts and assets are the authoritative inventory; excluded_by_user and unavailable/reference_only never count as verified.",
+    "Signed URLs are never persisted; sourceUrl for sensitive media is redacted."
+  ]
+}

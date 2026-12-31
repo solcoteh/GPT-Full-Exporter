@@ -1,0 +1,57 @@
+آزمون مصنوعی Share
+====================
+Source: https://chatgpt.com/share/11111111-2222-3333-4444-555555555555
+Model: synthetic-model
+
+[User]
+سلام دنیا 👋
+Second line with **bold** and `code`.
+Attachments / files:
+[report.pdf](files/uploaded/report.pdf) — verified, 390.6 KB
+![image.webp](files/uploaded/image.webp) — [image.webp](files/uploaded/image.webp) — verified, 72 B
+[doc.pdf](files/uploaded/doc.pdf) — verified, 390.6 KB
+[doc.pdf](files/uploaded/doc%20%282%29.pdf) — verified, 195.3 KB
+blocked.txt — unavailable (source_safety_check_failed)
+missing.png — unavailable (file_not_found)
+[weird:name?.txt](files/uploaded/weird_name_.txt) — verified, 14 B
+[CON.txt](files/uploaded/_CON.txt) — verified, 21 B
+
+[Assistant]
+Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)
+
+![web shot](http://127.0.0.1:31995/media/pic.png)
+
+Inline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)
+
+Link: https://example.com/page
+
+Unknown widget below.
+Attachments / files:
+[proposal.docx](files/generated/proposal.docx) — verified, 348 B
+![inline-431ced6916a2.png](assets/inline/inline-431ced6916a2.png) — [inline-431ced6916a2.png](assets/inline/inline-431ced6916a2.png) — verified, 68 B
+
+[User]
+Look at this image and web result
+Attachments / files:
+![image.webp](files/uploaded/image.webp) — [image.webp](files/uploaded/image.webp) — verified, 72 B
+
+[Assistant]
+Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin).
+Attachments / files:
+missing.zip — reference_only (sandbox_path_without_file_id)
+other.bin — reference_only (sandbox_path_without_file_id)
+
+Files inventory:
+- report.pdf | uploaded/document | verified | files/uploaded/report.pdf
+- image.webp | uploaded/image | verified | files/uploaded/image.webp
+- doc.pdf | uploaded/document | verified | files/uploaded/doc.pdf
+- doc.pdf | uploaded/document | verified | files/uploaded/doc (2).pdf
+- blocked.txt | uploaded/text | unavailable | source_safety_check_failed
+- missing.png | uploaded/image | unavailable | file_not_found
+- weird:name?.txt | uploaded/text | verified | files/uploaded/weird_name_.txt
+- CON.txt | uploaded/text | verified | files/uploaded/_CON.txt
+- code_output_image | generated/image | verified | files/generated/code_output_image.png
+- proposal.docx | generated/document | verified | files/generated/proposal.docx
+- inline-431ced6916a2.png | inline/image | verified | assets/inline/inline-431ced6916a2.png
+- missing.zip | generated/archive | reference_only | sandbox_path_without_file_id
+- other.bin | generated/unknown | reference_only | sandbox_path_without_file_id

@@ -1,0 +1,1459 @@
+{
+  "schemaVersion": "gpt-full-exporter.conversation.v1",
+  "exportVersion": "0.2.0",
+  "generatedAt": "2026-12-31T14:22:11.003Z",
+  "documentType": "normalized_conversation",
+  "source": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "originalInputUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "title": "آزمون مصنوعی Share",
+    "model": "synthetic-model",
+    "createTime": 1700000000.0,
+    "updateTime": 1700000100.0,
+    "conversationId": "11111111-2222-3333-4444-555555555555",
+    "isPublic": true,
+    "isTemporaryChat": null,
+    "languageHint": null
+  },
+  "rawSnapshot": {
+    "path": "raw/share-response.json",
+    "bytes": 6942,
+    "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "exactServerBytes": true,
+    "acquisitionMethod": "structured_public_api",
+    "parserVersion": "chatgpt-share-parser/1"
+  },
+  "conversation": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "title": "آزمون مصنوعی Share",
+    "currentNode": "a2",
+    "currentPath": [
+      "client-created-root",
+      "u1",
+      "th1",
+      "rec1",
+      "hidden1",
+      "preamble1",
+      "tool1",
+      "unknown1",
+      "meta1",
+      "a1",
+      "u2",
+      "a2"
+    ],
+    "currentPathLength": 12,
+    "totalNodes": 13,
+    "offPathNodes": 1,
+    "branchCount": 1,
+    "branches": [
+      {
+        "rootNodeId": "alt1",
+        "nodeIds": [
+          "alt1"
+        ],
+        "size": 1,
+        "parentOnPath": "u1",
+        "createTime": 9.0
+      }
+    ],
+    "counts": {
+      "totalNodes": 13,
+      "currentPathNodes": 12,
+      "offPathNodes": 1,
+      "branchCount": 1,
+      "leafNodes": 2,
+      "path": {
+        "nodes": 12,
+        "nodesWithMessage": 11,
+        "userMessages": 2,
+        "visibleUserMessages": 2,
+        "assistantFinal": 2,
+        "assistantInterim": 2,
+        "thoughts": 1,
+        "reasoningRecaps": 1,
+        "toolMessages": 1,
+        "hidden": 2,
+        "metadataContextNodes": 1,
+        "codeNodes": 0,
+        "executionOutputNodes": 0,
+        "unknownContentTypeNodes": 1,
+        "emptyTextNodes": 2,
+        "contentTypes": {
+          "execution_output": 1,
+          "model_editable_context": 1,
+          "multimodal_text": 1,
+          "mystery_card": 1,
+          "reasoning_recap": 1,
+          "text": 5,
+          "thoughts": 1
+        },
+        "categories": {
+          "assistant_final": 2,
+          "assistant_interim": 2,
+          "context_metadata": 1,
+          "other": 1,
+          "reasoning_recap": 1,
+          "thoughts": 1,
+          "tool_message": 1,
+          "user_message": 2
+        }
+      },
+      "all": {
+        "nodes": 13,
+        "nodesWithMessage": 12,
+        "userMessages": 2,
+        "visibleUserMessages": 2,
+        "assistantFinal": 3,
+        "assistantInterim": 2,
+        "thoughts": 1,
+        "reasoningRecaps": 1,
+        "toolMessages": 1,
+        "hidden": 2,
+        "metadataContextNodes": 1,
+        "codeNodes": 0,
+        "executionOutputNodes": 0,
+        "unknownContentTypeNodes": 1,
+        "emptyTextNodes": 2,
+        "contentTypes": {
+          "execution_output": 2,
+          "model_editable_context": 2,
+          "multimodal_text": 2,
+          "mystery_card": 2,
+          "reasoning_recap": 2,
+          "text": 11,
+          "thoughts": 2
+        },
+        "categories": {
+          "assistant_final": 5,
+          "assistant_interim": 4,
+          "context_metadata": 2,
+          "other": 2,
+          "reasoning_recap": 2,
+          "thoughts": 2,
+          "tool_message": 2,
+          "user_message": 4
+        },
+        "unknownContentTypeNames": [
+          "mystery_card"
+        ]
+      },
+      "unknownContentTypes": {
+        "mystery_card": 2
+      },
+      "warnings": []
+    }
+  },
+  "nodes": {
+    "client-created-root": {
+      "nodeId": "client-created-root",
+      "parent": null,
+      "children": [
+        "u1"
+      ],
+      "messageId": "client-created-root",
+      "orderIndex": 0,
+      "onCurrentPath": true,
+      "pathIndex": 0,
+      "role": null,
+      "authorName": null,
+      "recipient": null,
+      "channel": null,
+      "contentType": null,
+      "category": "missing_message",
+      "hidden": false,
+      "isPreamble": false,
+      "status": null,
+      "createTime": null,
+      "updateTime": null,
+      "text": "",
+      "parts": [],
+      "content": null,
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": true
+    },
+    "u1": {
+      "nodeId": "u1",
+      "parent": "client-created-root",
+      "children": [
+        "th1",
+        "alt1"
+      ],
+      "messageId": "m-u1",
+      "orderIndex": 1,
+      "onCurrentPath": true,
+      "pathIndex": 1,
+      "role": "user",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "user_message",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 1.0,
+      "updateTime": 1.0,
+      "text": "سلام دنیا 👋\nSecond line with **bold** and `code`.",
+      "parts": [
+        "سلام دنیا 👋\nSecond line with **bold** and `code`."
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "سلام دنیا 👋\nSecond line with **bold** and `code`."
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [
+          "file_up_pdf",
+          "file_up_img",
+          "file_up_doc1",
+          "file_up_doc2",
+          "file_up_blocked",
+          "file_up_missing",
+          "file_up_weird",
+          "file_up_reserved"
+        ],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [
+        "asset-0001",
+        "asset-0002",
+        "asset-0003",
+        "asset-0004",
+        "asset-0005",
+        "asset-0006",
+        "asset-0007",
+        "asset-0008"
+      ],
+      "unknownContentType": false
+    },
+    "th1": {
+      "nodeId": "th1",
+      "parent": "u1",
+      "children": [
+        "rec1"
+      ],
+      "messageId": "m-th1",
+      "orderIndex": 2,
+      "onCurrentPath": true,
+      "pathIndex": 2,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "thoughts",
+      "category": "thoughts",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 2.0,
+      "updateTime": 2.0,
+      "text": "Thinking **hard**",
+      "parts": [],
+      "content": {
+        "content_type": "thoughts",
+        "thoughts": [
+          {
+            "summary": "Thinking **hard**",
+            "content": "Thinking **hard**"
+          }
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    },
+    "rec1": {
+      "nodeId": "rec1",
+      "parent": "th1",
+      "children": [
+        "hidden1"
+      ],
+      "messageId": "m-rec1",
+      "orderIndex": 3,
+      "onCurrentPath": true,
+      "pathIndex": 3,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "reasoning_recap",
+      "category": "reasoning_recap",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 3.0,
+      "updateTime": 3.0,
+      "text": "Worked for 2s",
+      "parts": [],
+      "content": {
+        "content_type": "reasoning_recap",
+        "content": "Worked for 2s"
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    },
+    "hidden1": {
+      "nodeId": "hidden1",
+      "parent": "rec1",
+      "children": [
+        "preamble1"
+      ],
+      "messageId": "m-hidden1",
+      "orderIndex": 4,
+      "onCurrentPath": true,
+      "pathIndex": 4,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "assistant_interim",
+      "hidden": true,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 4.0,
+      "updateTime": 4.0,
+      "text": "internal hidden message",
+      "parts": [
+        "internal hidden message"
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "internal hidden message"
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": true,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    },
+    "preamble1": {
+      "nodeId": "preamble1",
+      "parent": "hidden1",
+      "children": [
+        "tool1"
+      ],
+      "messageId": "m-preamble1",
+      "orderIndex": 5,
+      "onCurrentPath": true,
+      "pathIndex": 5,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "assistant_interim",
+      "hidden": false,
+      "isPreamble": true,
+      "status": "finished_successfully",
+      "createTime": 4.5,
+      "updateTime": 4.5,
+      "text": "transient preamble",
+      "parts": [
+        "transient preamble"
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "transient preamble"
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": true,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    },
+    "tool1": {
+      "nodeId": "tool1",
+      "parent": "preamble1",
+      "children": [
+        "unknown1"
+      ],
+      "messageId": "m-tool1",
+      "orderIndex": 6,
+      "onCurrentPath": true,
+      "pathIndex": 6,
+      "role": "tool",
+      "authorName": "python",
+      "recipient": "all",
+      "channel": null,
+      "contentType": "execution_output",
+      "category": "tool_message",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 5.0,
+      "updateTime": 5.0,
+      "text": "plot generated",
+      "parts": [
+        "plot generated"
+      ],
+      "content": {
+        "content_type": "execution_output",
+        "text": "plot generated"
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": true,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [
+        "asset-0009"
+      ],
+      "unknownContentType": false
+    },
+    "unknown1": {
+      "nodeId": "unknown1",
+      "parent": "tool1",
+      "children": [
+        "meta1"
+      ],
+      "messageId": "m-unknown1",
+      "orderIndex": 7,
+      "onCurrentPath": true,
+      "pathIndex": 7,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "mystery_card",
+      "category": "other",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 5.5,
+      "updateTime": 5.5,
+      "text": "",
+      "parts": [],
+      "content": {
+        "content_type": "mystery_card",
+        "foo": "bar",
+        "note": "unknown content preserved"
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": true
+    },
+    "meta1": {
+      "nodeId": "meta1",
+      "parent": "unknown1",
+      "children": [
+        "a1"
+      ],
+      "messageId": "m-meta1",
+      "orderIndex": 8,
+      "onCurrentPath": true,
+      "pathIndex": 8,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "model_editable_context",
+      "category": "context_metadata",
+      "hidden": true,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 5.8,
+      "updateTime": 5.8,
+      "text": "",
+      "parts": [],
+      "content": {
+        "content_type": "model_editable_context",
+        "model_set_context": "x"
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": true,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    },
+    "a1": {
+      "nodeId": "a1",
+      "parent": "meta1",
+      "children": [
+        "u2"
+      ],
+      "messageId": "m-a1",
+      "orderIndex": 9,
+      "onCurrentPath": true,
+      "pathIndex": 9,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "assistant_final",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 6.0,
+      "updateTime": 6.0,
+      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
+      "parts": [
+        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [
+          "file",
+          "grouped_webpages"
+        ],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": true,
+        "hasGenuiComponents": true
+      },
+      "assetIds": [
+        "asset-0010",
+        "asset-0011",
+        "asset-0012",
+        "asset-0013",
+        "asset-0014",
+        "asset-0015",
+        "asset-0016"
+      ],
+      "unknownContentType": false
+    },
+    "u2": {
+      "nodeId": "u2",
+      "parent": "a1",
+      "children": [
+        "a2"
+      ],
+      "messageId": "m-u2",
+      "orderIndex": 10,
+      "onCurrentPath": true,
+      "pathIndex": 10,
+      "role": "user",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "multimodal_text",
+      "category": "user_message",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 7.0,
+      "updateTime": 7.0,
+      "text": "Look at this image and web result",
+      "parts": [
+        {
+          "object": true,
+          "contentType": "image_asset_pointer",
+          "assetPointer": "sediment://file_up_img?shared_conversation_id=11111111-2222-3333-4444-555555555555",
+          "fileId": "file_up_img",
+          "assetId": "asset-0002",
+          "width": 1,
+          "height": 1,
+          "size_bytes": 72
+        },
+        "Look at this image and web result"
+      ],
+      "content": {
+        "content_type": "multimodal_text",
+        "parts": [
+          {
+            "content_type": "image_asset_pointer",
+            "asset_pointer": "sediment://file_up_img?shared_conversation_id=11111111-2222-3333-4444-555555555555",
+            "width": 1,
+            "height": 1,
+            "size_bytes": 72
+          },
+          "Look at this image and web result"
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [
+          "file_up_img"
+        ],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [
+        "asset-0002"
+      ],
+      "unknownContentType": false
+    },
+    "a2": {
+      "nodeId": "a2",
+      "parent": "u2",
+      "children": [],
+      "messageId": "m-a2",
+      "orderIndex": 11,
+      "onCurrentPath": true,
+      "pathIndex": 11,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "assistant_final",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 8.0,
+      "updateTime": 8.0,
+      "text": "Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin).",
+      "parts": [
+        "Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin)."
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin)."
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [
+        "asset-0017",
+        "asset-0018"
+      ],
+      "unknownContentType": false
+    },
+    "alt1": {
+      "nodeId": "alt1",
+      "parent": "u1",
+      "children": [],
+      "messageId": "m-alt1",
+      "orderIndex": 12,
+      "onCurrentPath": false,
+      "pathIndex": null,
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "channel": null,
+      "contentType": "text",
+      "category": "assistant_final",
+      "hidden": false,
+      "isPreamble": false,
+      "status": "finished_successfully",
+      "createTime": 9.0,
+      "updateTime": 9.0,
+      "text": "Alternative branch answer",
+      "parts": [
+        "Alternative branch answer"
+      ],
+      "content": {
+        "content_type": "text",
+        "parts": [
+          "Alternative branch answer"
+        ]
+      },
+      "metadataSummary": {
+        "attachmentIds": [],
+        "contentReferenceTypes": [],
+        "isVisuallyHiddenFromConversation": false,
+        "isThinkingPreambleMessage": false,
+        "modelSlug": null,
+        "imageGenTitle": null,
+        "hasAggregateResult": false,
+        "hasSearchResultGroups": false,
+        "hasGenuiComponents": false
+      },
+      "assetIds": [],
+      "unknownContentType": false
+    }
+  },
+  "messages": [
+    {
+      "nodeId": "client-created-root",
+      "messageId": "client-created-root",
+      "role": null,
+      "authorName": null,
+      "recipient": null,
+      "contentType": null,
+      "category": "missing_message",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": null,
+      "updateTime": null,
+      "text": "",
+      "parts": [],
+      "assetIds": []
+    },
+    {
+      "nodeId": "u1",
+      "messageId": "m-u1",
+      "role": "user",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "text",
+      "category": "user_message",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 1.0,
+      "updateTime": 1.0,
+      "text": "سلام دنیا 👋\nSecond line with **bold** and `code`.",
+      "parts": [
+        "سلام دنیا 👋\nSecond line with **bold** and `code`."
+      ],
+      "assetIds": [
+        "asset-0001",
+        "asset-0002",
+        "asset-0003",
+        "asset-0004",
+        "asset-0005",
+        "asset-0006",
+        "asset-0007",
+        "asset-0008"
+      ]
+    },
+    {
+      "nodeId": "th1",
+      "messageId": "m-th1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "thoughts",
+      "category": "thoughts",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 2.0,
+      "updateTime": 2.0,
+      "text": "Thinking **hard**",
+      "parts": [],
+      "assetIds": []
+    },
+    {
+      "nodeId": "rec1",
+      "messageId": "m-rec1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "reasoning_recap",
+      "category": "reasoning_recap",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 3.0,
+      "updateTime": 3.0,
+      "text": "Worked for 2s",
+      "parts": [],
+      "assetIds": []
+    },
+    {
+      "nodeId": "hidden1",
+      "messageId": "m-hidden1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "text",
+      "category": "assistant_interim",
+      "hidden": true,
+      "isPreamble": false,
+      "createTime": 4.0,
+      "updateTime": 4.0,
+      "text": "internal hidden message",
+      "parts": [
+        "internal hidden message"
+      ],
+      "assetIds": []
+    },
+    {
+      "nodeId": "preamble1",
+      "messageId": "m-preamble1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "text",
+      "category": "assistant_interim",
+      "hidden": false,
+      "isPreamble": true,
+      "createTime": 4.5,
+      "updateTime": 4.5,
+      "text": "transient preamble",
+      "parts": [
+        "transient preamble"
+      ],
+      "assetIds": []
+    },
+    {
+      "nodeId": "tool1",
+      "messageId": "m-tool1",
+      "role": "tool",
+      "authorName": "python",
+      "recipient": "all",
+      "contentType": "execution_output",
+      "category": "tool_message",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 5.0,
+      "updateTime": 5.0,
+      "text": "plot generated",
+      "parts": [
+        "plot generated"
+      ],
+      "assetIds": [
+        "asset-0009"
+      ]
+    },
+    {
+      "nodeId": "unknown1",
+      "messageId": "m-unknown1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "mystery_card",
+      "category": "other",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 5.5,
+      "updateTime": 5.5,
+      "text": "",
+      "parts": [],
+      "assetIds": []
+    },
+    {
+      "nodeId": "meta1",
+      "messageId": "m-meta1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "model_editable_context",
+      "category": "context_metadata",
+      "hidden": true,
+      "isPreamble": false,
+      "createTime": 5.8,
+      "updateTime": 5.8,
+      "text": "",
+      "parts": [],
+      "assetIds": []
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "text",
+      "category": "assistant_final",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 6.0,
+      "updateTime": 6.0,
+      "text": "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below.",
+      "parts": [
+        "Here is the proposal: [proposal.docx](sandbox:/workspace/out/proposal.docx)\n\n![web shot](http://127.0.0.1:31995/media/pic.png)\n\nInline: ![inline](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=)\n\nLink: https://example.com/page\n\nUnknown widget below."
+      ],
+      "assetIds": [
+        "asset-0010",
+        "asset-0011",
+        "asset-0012",
+        "asset-0013",
+        "asset-0014",
+        "asset-0015",
+        "asset-0016"
+      ]
+    },
+    {
+      "nodeId": "u2",
+      "messageId": "m-u2",
+      "role": "user",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "multimodal_text",
+      "category": "user_message",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 7.0,
+      "updateTime": 7.0,
+      "text": "Look at this image and web result",
+      "parts": [
+        {
+          "object": true,
+          "contentType": "image_asset_pointer",
+          "assetPointer": "sediment://file_up_img?shared_conversation_id=11111111-2222-3333-4444-555555555555",
+          "fileId": "file_up_img",
+          "assetId": "asset-0002",
+          "width": 1,
+          "height": 1,
+          "size_bytes": 72
+        },
+        "Look at this image and web result"
+      ],
+      "assetIds": [
+        "asset-0002"
+      ]
+    },
+    {
+      "nodeId": "a2",
+      "messageId": "m-a2",
+      "role": "assistant",
+      "authorName": null,
+      "recipient": "all",
+      "contentType": "text",
+      "category": "assistant_final",
+      "hidden": false,
+      "isPreamble": false,
+      "createTime": 8.0,
+      "updateTime": 8.0,
+      "text": "Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin).",
+      "parts": [
+        "Done with sandbox missing [missing.zip](sandbox:/scratch/unknown/missing.zip) and [other](sandbox:/scratch/unknown/other.bin)."
+      ],
+      "assetIds": [
+        "asset-0017",
+        "asset-0018"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "asset-0001",
+      "identity": "file:file_up_pdf",
+      "sourceId": "file_up_pdf",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "report.pdf",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/report.pdf",
+      "sizeDeclared": 400016,
+      "sizeActual": 400016,
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sha256": "74fd756b58d6daa521b3412004bbf18c10f55486146cb44a310c13d761fa0536",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0002",
+      "identity": "file:file_up_img",
+      "sourceId": "file_up_img",
+      "category": "uploaded",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "image.webp",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/image.webp",
+      "sizeDeclared": 72,
+      "sizeActual": 72,
+      "mimeDeclared": "image/webp",
+      "mimeDetected": "image/webp",
+      "sha256": "b03fcdc0cf7e5c0d16fe5f2aee32efda1d00fdf6dfcb390437fd12caa24d1455",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0003",
+      "identity": "file:file_up_doc1",
+      "sourceId": "file_up_doc1",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "doc.pdf",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/doc.pdf",
+      "sizeDeclared": 400018,
+      "sizeActual": 400018,
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sha256": "fbe97376d735c81f847a6295e6a9fa88f903ec6b536a865cc003879a42a568c1",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0004",
+      "identity": "file:file_up_doc2",
+      "sourceId": "file_up_doc2",
+      "category": "uploaded",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "doc.pdf",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/doc (2).pdf",
+      "sizeDeclared": 200016,
+      "sizeActual": 200016,
+      "mimeDeclared": "application/pdf",
+      "mimeDetected": "application/pdf",
+      "sha256": "af50b50e991b334db2719e636a59d27fe7f12030810c4d77dc235536d846bb0c",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0005",
+      "identity": "file:file_up_blocked",
+      "sourceId": "file_up_blocked",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "blocked.txt",
+      "status": "unavailable",
+      "reasonCode": "source_safety_check_failed",
+      "storagePath": null,
+      "sizeDeclared": 30,
+      "sizeActual": null,
+      "mimeDeclared": "text/plain",
+      "mimeDetected": null,
+      "sha256": null,
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0006",
+      "identity": "file:file_up_missing",
+      "sourceId": "file_up_missing",
+      "category": "uploaded",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "missing.png",
+      "status": "unavailable",
+      "reasonCode": "file_not_found",
+      "storagePath": null,
+      "sizeDeclared": 68,
+      "sizeActual": null,
+      "mimeDeclared": "image/png",
+      "mimeDetected": null,
+      "sha256": null,
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0007",
+      "identity": "file:file_up_weird",
+      "sourceId": "file_up_weird",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "weird:name?.txt",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/weird_name_.txt",
+      "sizeDeclared": 14,
+      "sizeActual": 14,
+      "mimeDeclared": "text/plain",
+      "mimeDetected": "text/plain",
+      "sha256": "edaca1c743a7fd508b648bb4243ede5a0cb52475157135a664bc975451f2b41b",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0008",
+      "identity": "file:file_up_reserved",
+      "sourceId": "file_up_reserved",
+      "category": "uploaded",
+      "kind": "text",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "CON.txt",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/uploaded/_CON.txt",
+      "sizeDeclared": 21,
+      "sizeActual": 21,
+      "mimeDeclared": "text/plain",
+      "mimeDetected": "text/plain",
+      "sha256": "dcd6f90ecd65e29d6d0b656cc33d7d4d3ddfed16fa2d2364baa10bf4e4e8e0e7",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0009",
+      "identity": "file:file_exec_img",
+      "sourceId": "file_exec_img",
+      "category": "generated",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "code_output_image",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/generated/code_output_image.png",
+      "sizeDeclared": 72,
+      "sizeActual": 72,
+      "mimeDeclared": "image/png",
+      "mimeDetected": "image/png",
+      "sha256": "9bb640d81e700fefca1d9923761107b6d1a24de1f52bbfaa2bbcbf387af1ab9d",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0010",
+      "identity": "file:file_gen_docx",
+      "sourceId": "file_gen_docx",
+      "category": "generated",
+      "kind": "document",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "proposal.docx",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "files/generated/proposal.docx",
+      "sizeDeclared": 348,
+      "sizeActual": 348,
+      "mimeDeclared": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "mimeDetected": "application/zip",
+      "sha256": "93f15f3e9ae995e125f8915da99c4c1de5f937ce6aa20cd55fac8d0376c8f4ed",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0011",
+      "identity": "url:a57bfbd4e1026ec8804df5aa",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "thumbnail",
+      "parentMediaId": null,
+      "originalName": "web-0011.webp",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/external-media/images/web-0011.webp",
+      "sizeDeclared": null,
+      "sizeActual": 72,
+      "mimeDeclared": null,
+      "mimeDetected": "image/webp",
+      "sha256": "b03fcdc0cf7e5c0d16fe5f2aee32efda1d00fdf6dfcb390437fd12caa24d1455",
+      "sourceUrl": "http://127.0.0.1:31995/media/thumb.webp"
+    },
+    {
+      "assetId": "asset-0012",
+      "identity": "url:c52797ac50a0ce411a2f52cc",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "image",
+      "parentMediaId": null,
+      "originalName": "web-0012.png",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/external-media/images/web-0012.png",
+      "sizeDeclared": null,
+      "sizeActual": 68,
+      "mimeDeclared": null,
+      "mimeDetected": "image/png",
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sourceUrl": "http://127.0.0.1:31995/media/pic.png"
+    },
+    {
+      "assetId": "asset-0013",
+      "identity": "inline:431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sourceId": null,
+      "category": "inline",
+      "kind": "image",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "inline-431ced6916a2.png",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/inline/inline-431ced6916a2.png",
+      "sizeDeclared": 68,
+      "sizeActual": 68,
+      "mimeDeclared": "image/png",
+      "mimeDetected": "image/png",
+      "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0014",
+      "identity": "url:11fb60560431d35d0cde8d8b",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "search_thumbnail",
+      "parentMediaId": "search:a1:0:0",
+      "originalName": "web-0014.png",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/external-media/images/web-0014.png",
+      "sizeDeclared": null,
+      "sizeActual": 74,
+      "mimeDeclared": null,
+      "mimeDetected": "image/png",
+      "sha256": "149cde8756e17a49a339a378b4e237af58d0d0432ee335fec1249a09c97e254e",
+      "sourceUrl": "http://127.0.0.1:31995/media/search.png"
+    },
+    {
+      "assetId": "asset-0015",
+      "identity": "url:a6d72b3c837e364563b16e06",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "full",
+      "parentMediaId": "widget:a1:comp-1:0",
+      "originalName": "web-0015.jpg",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/external-media/images/web-0015.jpg",
+      "sizeDeclared": null,
+      "sizeActual": 22,
+      "mimeDeclared": null,
+      "mimeDetected": "image/jpeg",
+      "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab",
+      "sourceUrl": "http://127.0.0.1:31995/media/full.jpg"
+    },
+    {
+      "assetId": "asset-0016",
+      "identity": "url:dddd66bd146c310c739bfb58",
+      "sourceId": null,
+      "category": "web_media",
+      "kind": "image",
+      "variantRole": "thumbnail",
+      "parentMediaId": "widget:a1:comp-1:0",
+      "originalName": "web-0016.jpg",
+      "status": "verified",
+      "reasonCode": null,
+      "storagePath": "assets/external-media/images/web-0016.jpg",
+      "sizeDeclared": null,
+      "sizeActual": 27,
+      "mimeDeclared": null,
+      "mimeDetected": "image/jpeg",
+      "sha256": "d62610189b709e7221f3eaed499e9a397aff7c68c186fa458208d9629e0141a5",
+      "sourceUrl": "http://127.0.0.1:31995/media/thumb.jpg"
+    },
+    {
+      "assetId": "asset-0017",
+      "identity": "sandbox:/scratch/unknown/missing.zip",
+      "sourceId": null,
+      "category": "generated",
+      "kind": "archive",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "missing.zip",
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "storagePath": null,
+      "sizeDeclared": null,
+      "sizeActual": null,
+      "mimeDeclared": null,
+      "mimeDetected": null,
+      "sha256": null,
+      "sourceUrl": null
+    },
+    {
+      "assetId": "asset-0018",
+      "identity": "sandbox:/scratch/unknown/other.bin",
+      "sourceId": null,
+      "category": "generated",
+      "kind": "unknown",
+      "variantRole": null,
+      "parentMediaId": null,
+      "originalName": "other.bin",
+      "status": "reference_only",
+      "reasonCode": "sandbox_path_without_file_id",
+      "storagePath": null,
+      "sizeDeclared": null,
+      "sizeActual": null,
+      "mimeDeclared": null,
+      "mimeDetected": null,
+      "sha256": null,
+      "sourceUrl": null
+    }
+  ],
+  "logicalMediaGroups": [
+    {
+      "logicalMediaId": "search:a1:0:0",
+      "origin": "search_result_group",
+      "title": "Search result",
+      "sourcePageUrl": "https://example.com/result"
+    },
+    {
+      "logicalMediaId": "widget:a1:comp-1:0",
+      "origin": "generated_image_widget",
+      "componentId": "comp-1",
+      "componentName": "AsyncImageGroup",
+      "index": 0,
+      "title": "Widget image",
+      "imageSearchQuery": "test query",
+      "sourcePageUrl": "https://source.example/page",
+      "sourceOriginalUrl": "https://source.example/orig.png",
+      "sourceOriginalDownloaded": false
+    }
+  ],
+  "assetStats": {
+    "assets": 18,
+    "logicalMediaGroups": 2,
+    "webMediaAssets": 5,
+    "inlineAssets": 1,
+    "fileAssets": 10,
+    "referenceOnlyAssets": 2,
+    "linksOccurrences": 6,
+    "uniqueLinkUrls": 6,
+    "categories": {
+      "generated": 4,
+      "inline": 1,
+      "uploaded": 8,
+      "web_media": 5
+    },
+    "kinds": {
+      "archive": 1,
+      "document": 4,
+      "image": 9,
+      "text": 3,
+      "unknown": 1
+    },
+    "statuses": {
+      "reference_only": 2,
+      "unavailable": 2,
+      "verified": 14
+    },
+    "variantRoles": {
+      "full": 1,
+      "image": 1,
+      "search_thumbnail": 1,
+      "thumbnail": 2
+    },
+    "fileReferenceOccurrences": 12,
+    "sandboxOccurrences": 3
+  },
+  "acquisition": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "method": "structured_public_api",
+    "parserVersion": "chatgpt-share-parser/1",
+    "rawBytes": 6942,
+    "rawSha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+    "rawExactServerBytes": true,
+    "pageHtmlBytes": 47,
+    "pageHtmlSha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+    "attempts": [
+      {
+        "method": "structured_public_api",
+        "attemptedAt": "2026-12-31T14:22:10.773Z",
+        "durationMs": 4,
+        "status": "success",
+        "httpStatus": 200,
+        "errorCode": null,
+        "error": null,
+        "bytes": 6942,
+        "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+        "parserVersion": "chatgpt-share-parser/1",
+        "acquisitionVersion": "chatgpt-share-acquisition/1"
+      },
+      {
+        "method": "html_page_snapshot",
+        "attemptedAt": "2026-12-31T14:22:10.793Z",
+        "durationMs": 20,
+        "status": "success",
+        "httpStatus": 200,
+        "errorCode": null,
+        "error": null,
+        "bytes": 47,
+        "sha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+        "parserVersion": "chatgpt-share-parser/1",
+        "acquisitionVersion": "chatgpt-share-acquisition/1"
+      }
+    ],
+    "warnings": []
+  },
+  "linksDocument": "links.json",
+  "inventoryDocument": "manifest.json",
+  "coverageDocument": "report.json",
+  "notes": [
+    "Raw server bytes are stored separately in raw/share-response.json.",
+    "Normalized nodes keep the exact raw content object; metadataSummary is informational only.",
+    "Signed or sensitive URLs are redacted in reports; transient download URLs are never persisted to manifest."
+  ]
+}

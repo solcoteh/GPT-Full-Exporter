@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "gpt-full-exporter.sources.v1",
+  "exportVersion": "0.2.0",
+  "generatedAt": "2026-12-31T14:22:11.005Z",
+  "source": {
+    "provider": "chatgpt_share",
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555"
+  },
+  "acquisitionVersion": "chatgpt-share-acquisition/1",
+  "parserVersion": "chatgpt-share-parser/1",
+  "method": "structured_public_api",
+  "attempts": [
+    {
+      "method": "structured_public_api",
+      "attemptedAt": "2026-12-31T14:22:10.773Z",
+      "durationMs": 4,
+      "status": "success",
+      "httpStatus": 200,
+      "errorCode": null,
+      "error": null,
+      "bytes": 6942,
+      "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+      "parserVersion": "chatgpt-share-parser/1",
+      "acquisitionVersion": "chatgpt-share-acquisition/1"
+    },
+    {
+      "method": "html_page_snapshot",
+      "attemptedAt": "2026-12-31T14:22:10.793Z",
+      "durationMs": 20,
+      "status": "success",
+      "httpStatus": 200,
+      "errorCode": null,
+      "error": null,
+      "bytes": 47,
+      "sha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+      "parserVersion": "chatgpt-share-parser/1",
+      "acquisitionVersion": "chatgpt-share-acquisition/1"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "share-response",
+      "path": "raw/share-response.json",
+      "kind": "structured_share_payload",
+      "acquisitionMethod": "structured_public_api",
+      "bytes": 6942,
+      "sha256": "df46596ecef0a5fc66ce6bbdc0fcd6e4f89665f05e4126e8d0395df9f1c43ded",
+      "exactServerBytes": true,
+      "parserVersion": "chatgpt-share-parser/1",
+      "acquiredAt": "2026-12-31T14:22:11.005Z"
+    },
+    {
+      "id": "page-html",
+      "path": "raw/page.html",
+      "kind": "public_page_snapshot",
+      "bytes": 47,
+      "sha256": "03fde9f4f4d5c3f5744ae0881abbb5e0f228fdf45d4581be3c81bf6ec3923c8e",
+      "note": "Saved as untrusted raw snapshot for debugging; never rendered as trusted content."
+    }
+  ],
+  "warnings": [],
+  "safetyNotes": [
+    "No account credentials, cookies, Authorization headers or signed URLs are stored here.",
+    "Raw response is local-only; inspect privacy before sharing."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/gpt-full-exporter/schemas/report.schema.json",
+  "title": "GPT-Full-Exporter report.json",
+  "type": "object",
+  "required": ["schemaVersion", "exportVersion", "generatedAt", "run", "source", "resultStatus", "resultReasons", "selection", "counts", "coverage", "conversation", "formats", "limitations", "warnings", "failingSelectedAssets"],
+  "properties": {
+    "schemaVersion": {"const": "gpt-full-exporter.report.v1"},
+    "exportVersion": {"type": "string"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "run": {
+      "type": "object",
+      "required": ["runId", "toolVersion", "startedAt", "completedAt", "formatsRequested", "config"],
+      "properties": {
+        "runId": {"type": "string"},
+        "toolVersion": {"type": "string"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"},
+        "cancelled": {"type": "boolean"},
+        "archiveName": {"type": "string"},
+        "exportDir": {"type": "string"},
+        "formatsRequested": {"type": "array", "items": {"type": "string"}},
+        "config": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": true
+    },
+    "source": {"type": "object", "required": ["provider", "shareId", "shareUrl"], "additionalProperties": true},
+    "resultStatus": {"enum": ["complete_within_discovered_scope", "partial", "unavailable", "failed"]},
+    "resultReasons": {"type": "array", "items": {"type": "string"}},
+    "resultStatusDefinition": {"type": "object", "additionalProperties": {"type": "string"}},
+    "selection": {
+      "type": "object",
+      "required": ["spec"],
+      "properties": {
+        "spec": {
+          "type": "object",
+          "required": ["selected", "excluded"],
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "counts": {
+      "type": "object",
+      "required": ["assetsTotal", "assetsSelected", "assetsExcludedByUser", "assetsVerified", "assetsUnavailable", "assetsFailed", "assetsPartial", "assetsReferenceOnly", "downloadedBytes", "selectedKnownBytes", "selectedUnknownSizeAssets"],
+      "properties": {
+        "assetsTotal": {"type": "integer", "minimum": 0},
+        "assetsSelected": {"type": "integer", "minimum": 0},
+        "assetsExcludedByUser": {"type": "integer", "minimum": 0},
+        "assetsVerified": {"type": "integer", "minimum": 0},
+        "assetsUnavailable": {"type": "integer", "minimum": 0},
+        "assetsFailed": {"type": "integer", "minimum": 0},
+        "assetsPartial": {"type": "integer", "minimum": 0},
+        "assetsReferenceOnly": {"type": "integer", "minimum": 0},
+        "downloadedBytes": {"type": "integer", "minimum": 0},
+        "selectedKnownBytes": {"type": "integer", "minimum": 0},
+        "selectedUnknownSizeAssets": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["formulaAssetCoverage", "formulaDownloadableCoverage", "formulaKnownByteCoverage", "assetCoverage", "downloadableAssetCoverage", "knownByteCoverage"],
+      "properties": {
+        "assetCoverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "downloadableAssetCoverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "knownByteCoverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "conversation": {
+      "type": "object",
+      "required": ["nodes", "currentPathNodes", "offPathNodes", "branches", "messageCounts"],
+      "properties": {
+        "nodes": {"type": "integer", "minimum": 0},
+        "currentPathNodes": {"type": "integer", "minimum": 0},
+        "offPathNodes": {"type": "integer", "minimum": 0},
+        "branches": {"type": "integer", "minimum": 0},
+        "messageCounts": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": true
+    },
+    "formats": {"type": "object", "additionalProperties": {"enum": ["ok", "failed", "skipped"]}},
+    "pdf": {"type": ["object", "null"], "additionalProperties": true},
+    "zip": {"type": ["object", "null"], "additionalProperties": true},
+    "extraction": {"type": ["object", "null"], "additionalProperties": true},
+    "acquisition": {"type": "object", "additionalProperties": true},
+    "limitations": {"type": "array", "items": {"type": "object", "required": ["code"], "additionalProperties": true}},
+    "warnings": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "failingSelectedAssets": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "verification": {"type": ["object", "null"], "additionalProperties": true}
+  },
+  "additionalProperties": true
+}

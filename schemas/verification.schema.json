@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/gpt-full-exporter/schemas/verification.schema.json",
+  "title": "GPT-Full-Exporter verification.json / verify command result",
+  "type": "object",
+  "required": ["schemaVersion", "ok", "target", "mode", "checkedAt", "errors", "warnings", "stats", "zip"],
+  "properties": {
+    "schemaVersion": {"const": "gpt-full-exporter.verification.v1"},
+    "ok": {"type": "boolean"},
+    "target": {"type": "string"},
+    "mode": {"enum": ["folder", "zip", null]},
+    "checkedAt": {"type": "string", "format": "date-time"},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "path": {"type": ["string", "null"]}},
+        "additionalProperties": true
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "stats": {
+      "type": "object",
+      "required": ["filesChecked", "assetsChecked", "assetsVerified", "rawChecked", "checksumsChecked", "localLinksChecked"],
+      "properties": {
+        "filesChecked": {"type": "integer", "minimum": 0},
+        "assetsChecked": {"type": "integer", "minimum": 0},
+        "assetsVerified": {"type": "integer", "minimum": 0},
+        "rawChecked": {"type": "boolean"},
+        "checksumsChecked": {"type": "integer", "minimum": 0},
+        "localLinksChecked": {"type": "integer", "minimum": 0},
+        "zipEntries": {"type": ["integer", "null"]},
+        "totalBytes": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "zip": {"type": ["object", "null"], "additionalProperties": true}
+  },
+  "additionalProperties": true
+}

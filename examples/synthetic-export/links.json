@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "gpt-full-exporter.links.v1",
+  "exportVersion": "0.2.0",
+  "generatedAt": "2026-12-31T14:22:11.003Z",
+  "source": {
+    "shareId": "11111111-2222-3333-4444-555555555555",
+    "shareUrl": "https://chatgpt.com/share/11111111-2222-3333-4444-555555555555",
+    "title": "آزمون مصنوعی Share"
+  },
+  "links": [
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "webpage:grouped_webpages",
+      "url": "https://example.org/article",
+      "sensitive": false,
+      "hidden": false,
+      "source": "content_reference",
+      "label": "Article"
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "text_url",
+      "url": "http://127.0.0.1:31995/media/pic.png",
+      "sensitive": false,
+      "hidden": false,
+      "source": "message_text"
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "text_url",
+      "url": "https://example.com/page",
+      "sensitive": false,
+      "hidden": false,
+      "source": "message_text"
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "search_result",
+      "url": "https://example.com/result",
+      "sensitive": false,
+      "hidden": false,
+      "source": "search_result_groups",
+      "label": "Search result"
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "media_source_page",
+      "url": "https://source.example/page",
+      "sensitive": false,
+      "hidden": false,
+      "source": "image_widget",
+      "label": "Widget image"
+    },
+    {
+      "nodeId": "a1",
+      "messageId": "m-a1",
+      "kind": "media_source_original",
+      "url": "https://source.example/orig.png",
+      "sensitive": false,
+      "hidden": false,
+      "source": "image_widget",
+      "label": "Widget image"
+    }
+  ],
+  "uniqueLinks": [
+    {
+      "url": "http://127.0.0.1:31995/media/pic.png",
+      "sensitive": false,
+      "kinds": [
+        "text_url"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    },
+    {
+      "url": "https://example.com/page",
+      "sensitive": false,
+      "kinds": [
+        "text_url"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    },
+    {
+      "url": "https://example.com/result",
+      "sensitive": false,
+      "kinds": [
+        "search_result"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    },
+    {
+      "url": "https://example.org/article",
+      "sensitive": false,
+      "kinds": [
+        "webpage:grouped_webpages"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    },
+    {
+      "url": "https://source.example/orig.png",
+      "sensitive": false,
+      "kinds": [
+        "media_source_original"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    },
+    {
+      "url": "https://source.example/page",
+      "sensitive": false,
+      "kinds": [
+        "media_source_page"
+      ],
+      "count": 1,
+      "nodes": [
+        "a1"
+      ]
+    }
+  ],
+  "fileReferences": [
+    {
+      "assetId": "asset-0001",
+      "sourceId": "file_up_pdf",
+      "originalName": "report.pdf",
+      "category": "uploaded",
+      "kind": "document",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0002",
+      "sourceId": "file_up_img",
+      "originalName": "image.webp",
+      "category": "uploaded",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0002",
+      "sourceId": "file_up_img",
+      "originalName": "image.webp",
+      "category": "uploaded",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "u2",
+      "source": "attachment",
+      "messageId": "m-u2",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0002",
+      "sourceId": "file_up_img",
+      "originalName": "image.webp",
+      "category": "uploaded",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "u2",
+      "source": "part_asset_pointer",
+      "messageId": "m-u2",
+      "role": "user",
+      "pointer": "sediment://file_up_img?shared_conversation_id=11111111-2222-3333-4444-555555555555",
+      "variantRole": "image"
+    },
+    {
+      "assetId": "asset-0003",
+      "sourceId": "file_up_doc1",
+      "originalName": "doc.pdf",
+      "category": "uploaded",
+      "kind": "document",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0004",
+      "sourceId": "file_up_doc2",
+      "originalName": "doc.pdf",
+      "category": "uploaded",
+      "kind": "document",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0005",
+      "sourceId": "file_up_blocked",
+      "originalName": "blocked.txt",
+      "category": "uploaded",
+      "kind": "text",
+      "status": "unavailable",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0006",
+      "sourceId": "file_up_missing",
+      "originalName": "missing.png",
+      "category": "uploaded",
+      "kind": "image",
+      "status": "unavailable",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0007",
+      "sourceId": "file_up_weird",
+      "originalName": "weird:name?.txt",
+      "category": "uploaded",
+      "kind": "text",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0008",
+      "sourceId": "file_up_reserved",
+      "originalName": "CON.txt",
+      "category": "uploaded",
+      "kind": "text",
+      "status": "verified",
+      "nodeId": "u1",
+      "source": "attachment",
+      "messageId": "m-u1",
+      "role": "user",
+      "attachmentSource": "local"
+    },
+    {
+      "assetId": "asset-0009",
+      "sourceId": "file_exec_img",
+      "originalName": "code_output_image",
+      "category": "generated",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "tool1",
+      "source": "execution_output_image",
+      "messageId": "m-tool1",
+      "role": "tool",
+      "pointer": "file-service://file_exec_img",
+      "variantRole": "image"
+    },
+    {
+      "assetId": "asset-0010",
+      "sourceId": "file_gen_docx",
+      "originalName": "proposal.docx",
+      "category": "generated",
+      "kind": "document",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "content_reference",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "attachmentSource": "my_files"
+    },
+    {
+      "assetId": "asset-0010",
+      "sourceId": "file_gen_docx",
+      "originalName": "proposal.docx",
+      "category": "generated",
+      "kind": "document",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "sandbox",
+      "sandboxPath": "sandbox:/workspace/out/proposal.docx"
+    },
+    {
+      "assetId": "asset-0011",
+      "sourceId": null,
+      "originalName": "web-0011.webp",
+      "category": "web_media",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "content_reference:grouped_webpages:thumbnail_url",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "variantRole": "thumbnail"
+    },
+    {
+      "assetId": "asset-0012",
+      "sourceId": null,
+      "originalName": "web-0012.png",
+      "category": "web_media",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "markdown_image",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "variantRole": "image"
+    },
+    {
+      "assetId": "asset-0013",
+      "sourceId": null,
+      "originalName": "inline-431ced6916a2.png",
+      "category": "inline",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "markdown_image",
+      "messageId": "m-a1",
+      "role": "assistant"
+    },
+    {
+      "assetId": "asset-0013",
+      "sourceId": null,
+      "originalName": "inline-431ced6916a2.png",
+      "category": "inline",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "inline_data_url",
+      "messageId": "m-a1",
+      "role": "assistant"
+    },
+    {
+      "assetId": "asset-0014",
+      "sourceId": null,
+      "originalName": "web-0014.png",
+      "category": "web_media",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "search_result_thumbnail",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "variantRole": "search_thumbnail"
+    },
+    {
+      "assetId": "asset-0015",
+      "sourceId": null,
+      "originalName": "web-0015.jpg",
+      "category": "web_media",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "image_widget:content_url",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "variantRole": "full"
+    },
+    {
+      "assetId": "asset-0016",
+      "sourceId": null,
+      "originalName": "web-0016.jpg",
+      "category": "web_media",
+      "kind": "image",
+      "status": "verified",
+      "nodeId": "a1",
+      "source": "image_widget:thumbnail_url",
+      "messageId": "m-a1",
+      "role": "assistant",
+      "variantRole": "thumbnail"
+    },
+    {
+      "assetId": "asset-0017",
+      "sourceId": null,
+      "originalName": "missing.zip",
+      "category": "generated",
+      "kind": "archive",
+      "status": "reference_only",
+      "nodeId": "a2",
+      "source": "sandbox",
+      "sandboxPath": "sandbox:/scratch/unknown/missing.zip"
+    },
+    {
+      "assetId": "asset-0018",
+      "sourceId": null,
+      "originalName": "other.bin",
+      "category": "generated",
+      "kind": "unknown",
+      "status": "reference_only",
+      "nodeId": "a2",
+      "source": "sandbox",
+      "sandboxPath": "sandbox:/scratch/unknown/other.bin"
+    }
+  ],
+  "logicalMediaGroups": [
+    {
+      "logicalMediaId": "search:a1:0:0",
+      "origin": "search_result_group",
+      "title": "Search result",
+      "sourcePageUrl": "https://example.com/result"
+    },
+    {
+      "logicalMediaId": "widget:a1:comp-1:0",
+      "origin": "generated_image_widget",
+      "componentId": "comp-1",
+      "componentName": "AsyncImageGroup",
+      "index": 0,
+      "title": "Widget image",
+      "imageSearchQuery": "test query",
+      "sourcePageUrl": "https://source.example/page",
+      "sourceOriginalUrl": "https://source.example/orig.png",
+      "sourceOriginalDownloaded": false
+    }
+  ],
+  "notes": [
+    "Links are recorded, not crawled. Only explicit displayed media (inline images, media widgets, search-result thumbnails) are downloaded as assets.",
+    "Sensitive/signed URLs are redacted; transient signed download URLs are never written to report/log files."
+  ]
+}

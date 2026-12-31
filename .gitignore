@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local/private data, exports, live test artifacts and secrets
+.private/
+exports/
+*.zip
+*.part
+.state/
+.work/
+live/
+cookies*.json
+*.log
+!examples/synthetic-export/logs/export.log
+.env
+.env.*
+
+# Reference inputs that must never enter the public repository
+GPT-Full-Exporter-Master-Prompt.fa.md
+message.txt
+create-tools-exporter.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

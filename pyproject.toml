@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpt-full-exporter"
+version = "0.2.0"
+description = "Local-first archival exporter for public ChatGPT Share conversations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "GPT-Full-Exporter contributors" }]
+license = { text = "Free to use" }
+dependencies = [
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+socks = ["PySocks>=1.7.1,<2"]
+browser = ["playwright>=1.40,<2"]
+pdf = ["playwright>=1.40,<2"]
+pdf-text = ["pypdf>=4,<8"]
+7z = ["py7zr>=0.20,<2"]
+media = ["faster-whisper>=1,<2"]
+gui = ["customtkinter>=5.2,<7"]
+all = [
+  "PySocks>=1.7.1,<2",
+  "playwright>=1.40,<2",
+  "pypdf>=4,<8",
+  "py7zr>=0.20,<2",
+  "faster-whisper>=1,<2",
+  "customtkinter>=5.2,<7",
+]
+
+[project.scripts]
+gpt-full-exporter = "gpt_full_exporter.cli:main"
+gpt-full-exporter-gui = "gpt_full_exporter.gui:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

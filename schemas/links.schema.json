@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/gpt-full-exporter/schemas/links.schema.json",
+  "title": "GPT-Full-Exporter links.json",
+  "type": "object",
+  "required": ["schemaVersion", "exportVersion", "generatedAt", "source", "links", "uniqueLinks", "fileReferences"],
+  "properties": {
+    "schemaVersion": {"const": "gpt-full-exporter.links.v1"},
+    "exportVersion": {"type": "string"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "source": {"type": "object", "additionalProperties": true},
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nodeId", "kind", "url", "sensitive"],
+        "properties": {
+          "nodeId": {"type": ["string", "null"]},
+          "messageId": {"type": ["string", "null"]},
+          "kind": {"type": "string"},
+          "url": {"type": "string"},
+          "sensitive": {"type": "boolean"},
+          "hidden": {"type": "boolean"},
+          "source": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "uniqueLinks": {"type": "integer", "minimum": 0},
+    "fileReferences": {"type": "integer", "minimum": 0},
+    "logicalMediaGroups": {"type": "array", "items": {"type": "object", "additionalProperties": true}}
+  },
+  "additionalProperties": true
+}

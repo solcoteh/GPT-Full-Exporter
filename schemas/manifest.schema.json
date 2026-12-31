@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/gpt-full-exporter/schemas/manifest.schema.json",
+  "title": "GPT-Full-Exporter manifest.json",
+  "type": "object",
+  "required": ["schemaVersion", "exportVersion", "generatedAt", "runId", "source", "archive", "selection", "counts", "assets", "raw", "documents"],
+  "properties": {
+    "schemaVersion": {"const": "gpt-full-exporter.manifest.v1"},
+    "exportVersion": {"type": "string"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "runId": {"type": "string"},
+    "source": {"$ref": "#/$defs/source"},
+    "archive": {
+      "type": "object",
+      "required": ["name", "exportDirName", "formats", "outputs", "resultStatus", "resultReasons"],
+      "properties": {
+        "name": {"type": "string"},
+        "exportDirName": {"type": "string"},
+        "formats": {"type": "array", "items": {"enum": ["json", "md", "html", "txt", "zip", "pdf"]}},
+        "outputs": {"type": "array", "items": {"type": "string"}},
+        "resultStatus": {"$ref": "#/$defs/resultStatus"},
+        "resultReasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "selection": {"type": "object", "additionalProperties": true},
+    "counts": {
+      "type": "object",
+      "required": ["conversation", "assets"],
+      "additionalProperties": true
+    },
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "logicalMediaGroups": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "links": {"type": "object", "additionalProperties": true},
+    "raw": {
+      "type": "object",
+      "required": ["path", "bytes", "sha256", "exactServerBytes", "acquisitionMethod", "parserVersion"],
+      "properties": {
+        "path": {"const": "raw/share-response.json"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "exactServerBytes": {"type": "boolean"},
+        "acquisitionMethod": {"type": "string"},
+        "parserVersion": {"type": "string"},
+        "pageHtml": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": true
+    },
+    "documents": {"type": "object", "additionalProperties": {"type": "string"}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "resultStatus": {"enum": ["complete_within_discovered_scope", "partial", "unavailable", "failed"]},
+    "source": {
+      "type": "object",
+      "required": ["provider", "shareId", "shareUrl"],
+      "properties": {
+        "provider": {"const": "chatgpt_share"},
+        "shareId": {"type": "string"},
+        "shareUrl": {"type": "string", "format": "uri"},
+        "title": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "required": ["assetId", "identity", "category", "kind", "status", "references"],
+      "properties": {
+        "assetId": {"type": "string", "pattern": "^asset-[0-9]+$"},
+        "identity": {"type": "string"},
+        "sourceId": {"type": ["string", "null"]},
+        "category": {"enum": ["uploaded", "generated", "web_media", "inline", "other"]},
+        "kind": {"enum": ["image", "video", "audio", "document", "archive", "text", "code", "other", "unknown"]},
+        "variantRole": {"type": ["string", "null"]},
+        "parentMediaId": {"type": ["string", "null"]},
+        "originalName": {"type": ["string", "null"]},
+        "names": {"type": "array", "items": {"type": "string"}},
+        "mimeDeclared": {"type": ["string", "null"]},
+        "mimeDetected": {"type": ["string", "null"]},
+        "sizeDeclared": {"type": ["integer", "null"], "minimum": 0},
+        "sizeActual": {"type": ["integer", "null"], "minimum": 0},
+        "status": {"enum": ["discovered", "selected", "excluded_by_user", "resolving", "unavailable", "redacted", "downloading", "partial", "downloaded", "verified", "failed", "reference_only", "duplicate_content"]},
+        "reasonCode": {"type": ["string", "null"]},
+        "reason": {"type": ["string", "null"]},
+        "retryable": {"type": ["boolean", "null"]},
+        "storagePath": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "sizeVerified": {"type": ["boolean", "null"]},
+        "hashVerified": {"type": ["boolean", "null"]},
+        "references": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+        "sourceUrl": {"type": ["string", "null"]},
+        "download": {"type": "object", "additionalProperties": true},
+        "discovery": {"type": "object", "additionalProperties": true},
+        "validation": {"type": "object", "additionalProperties": true}
+      },
+      "additionalProperties": true
+    }
+  }
+}
